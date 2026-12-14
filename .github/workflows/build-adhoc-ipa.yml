@@ -21,25 +21,15 @@ jobs:
         run: xcodebuild -version
 
       # The upstream main app icon ("Texel") is proprietary and absent from
-      # the public source. Reuse one of the shipped alternate icons so the
-      # asset catalog compiler finds a set named "Texel".
+      # the public source. Reuse a shipped alternate icon under a distinct
+      # name so it does not collide with the Icon Composer bundle Texel.icon.
       - name: Provide app icon
         run: |
           set -euo pipefail
           SRC="Texel/Resources/Assets.xcassets/AppIcons/TexelDaylight.appiconset"
-          DST="Texel/Resources/Assets.xcassets/AppIcons/Texel.appiconset"
+          DST="Texel/Resources/Assets.xcassets/AppIcons/TexelFallback.appiconset"
           test -d "$SRC"
           cp -R "$SRC" "$DST"
-
-      # The Icon Composer bundle fails actool's thinned variant pass
-      # ("Could not open Texel.icon"). The appiconset above supplies the
-      # icon, so remove the .icon resource before XcodeGen picks it up.
-      - name: Drop broken Icon Composer resource
-        run: |
-          set -euo pipefail
-          if [ -d "Texel/Resources/Texel.icon" ]; then
-            mv "Texel/Resources/Texel.icon" "Texel/Resources/Texel.icon.disabled"
-          fi
 
       # project.yml is the source of truth; its preGenCommand writes
       # build/TexelArtwork.xcconfig, which the target references.
@@ -61,7 +51,8 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGN_IDENTITY="" \
             PROVISIONING_PROFILE_SPECIFIER="" \
-            DEVELOPMENT_TEAM=""
+            DEVELOPMENT_TEAM="" \
+            ASSETCATALOG_COMPILER_APPICON_NAME=TexelFallback
 
       # exportArchive requires a signing identity/profile, so wrap the
       # archived .app in the standard IPA container manually.
