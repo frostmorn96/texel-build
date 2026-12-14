@@ -79,13 +79,9 @@ final class ExternalGameSceneDelegate: UIResponder, UIWindowSceneDelegate {
 extension View {
     /// iOS 27 starts the noninteractive scene only after the foreground player registers an accessory.
     @ViewBuilder func gameExternalDisplay() -> some View {
-        if #available(iOS 27.0, *) {
-            sceneAccessory {
-                ExternalNonInteractiveAccessory { ExternalGameAccessoryView() }
-            }
-        } else {
+        
             self
-        }
+        
     }
 }
 
