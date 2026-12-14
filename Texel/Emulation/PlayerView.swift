@@ -284,17 +284,7 @@ struct PlayerView: View {
     /// The camera's column on the folded iPhone Duo held sideways, beside `geo`'s area: how far the screen reaches past
     /// its left and right edges. iOS 27.1 reports the camera housing as an occlusion; earlier, the safe-area insets stand in.
     static func cameraColumns(_ geo: GeometryProxy, fallback: (leading: CGFloat, trailing: CGFloat)) -> (CGFloat, CGFloat) {
-        if #available(iOS 27.1, *) {
-            let cutouts = geo.reservedRegions(kind: .occlusion).map(\.frame)
-            if !cutouts.isEmpty {
-                var lead: CGFloat = 0, trail: CGFloat = 0
-                for cut in cutouts {
-                    if cut.midX < geo.size.width / 2 { lead = max(lead, -cut.minX, cut.maxX > 0 ? cut.maxX : 0) }
-                    else { trail = max(trail, cut.maxX - geo.size.width, cut.minX < geo.size.width ? geo.size.width - cut.minX : 0) }
-                }
-                return (lead, trail)
-            }
-        }
+        
         return (fallback.leading, fallback.trailing)
     }
 
@@ -335,10 +325,7 @@ struct PlayerView: View {
         let column = max(insets.leading, insets.trailing)
         guard size.width > size.height, column > 20 else { return [] }
         let origin = proxy.frame(in: .global).origin
-        if #available(iOS 27.1, *) {
-            let cutouts = proxy.reservedRegions(kind: .occlusion).map(\.frame).filter { $0.width > 1 && $0.height > 1 }
-            if !cutouts.isEmpty { return cutouts.map { $0.offsetBy(dx: origin.x, dy: origin.y) } }
-        }
+        
         let side = column * 0.88
         let hole = insets.leading > insets.trailing
             ? CGRect(x: -insets.leading, y: -insets.top, width: side, height: side)
@@ -355,10 +342,7 @@ struct PlayerView: View {
         // Only upright, with the camera beside the picture on the right.
         guard size.height > size.width, insets.trailing > 20, insets.leading < 1 else { return [0, 0] }
         var housingBottom = insets.trailing
-        if #available(iOS 27.1, *) {
-            let right = proxy.reservedRegions(kind: .occlusion).map(\.frame).filter { $0.midX > size.width / 2 }
-            if let lowest = right.map(\.maxY).max() { housingBottom = lowest }
-        }
+        
         // `proxy` measures inside the safe area: the housing's bottom is counted from its top edge.
         return [insets.trailing, max(0, housingBottom + 6)]
     }
