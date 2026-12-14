@@ -31,6 +31,16 @@ jobs:
           test -d "$SRC"
           cp -R "$SRC" "$DST"
 
+      # The Icon Composer bundle fails actool's thinned variant pass
+      # ("Could not open Texel.icon"). The appiconset above supplies the
+      # icon, so remove the .icon resource before XcodeGen picks it up.
+      - name: Drop broken Icon Composer resource
+        run: |
+          set -euo pipefail
+          if [ -d "Texel/Resources/Texel.icon" ]; then
+            mv "Texel/Resources/Texel.icon" "Texel/Resources/Texel.icon.disabled"
+          fi
+
       # project.yml is the source of truth; its preGenCommand writes
       # build/TexelArtwork.xcconfig, which the target references.
       - name: Install XcodeGen
