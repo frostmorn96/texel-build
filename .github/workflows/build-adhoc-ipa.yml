@@ -20,6 +20,17 @@ jobs:
       - name: Show Xcode version
         run: xcodebuild -version
 
+      # The upstream main app icon ("Texel") is proprietary and absent from
+      # the public source. Reuse one of the shipped alternate icons so the
+      # asset catalog compiler finds a set named "Texel".
+      - name: Provide app icon
+        run: |
+          set -euo pipefail
+          SRC="Texel/Resources/Assets.xcassets/AppIcons/TexelDaylight.appiconset"
+          DST="Texel/Resources/Assets.xcassets/AppIcons/Texel.appiconset"
+          test -d "$SRC"
+          cp -R "$SRC" "$DST"
+
       # project.yml is the source of truth; its preGenCommand writes
       # build/TexelArtwork.xcconfig, which the target references.
       - name: Install XcodeGen
