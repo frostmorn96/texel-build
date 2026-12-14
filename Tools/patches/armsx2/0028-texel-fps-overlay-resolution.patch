@@ -1,0 +1,19 @@
+diff --git a/pcsx2-libretro/Main.cpp b/pcsx2-libretro/Main.cpp
+index b338927..48ca462 100644
+--- a/pcsx2-libretro/Main.cpp
++++ b/pcsx2-libretro/Main.cpp
+@@ -1371,7 +1371,13 @@ static void ApplyCoreOptions(bool startup)
+ 
+ 		var = {"armsx2_show_fps", nullptr};
+ 		if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+-			s_base_settings->SetBoolValue("EmuCore/GS", "OsdShowFPS", !std::strcmp(var.value, "enabled"));
++		{
++			// Texel: the same switch also shows the internal resolution the GS really renders at, so a tester can
++			// see 1x-4x take effect.
++			const bool show = !std::strcmp(var.value, "enabled");
++			s_base_settings->SetBoolValue("EmuCore/GS", "OsdShowFPS", show);
++			s_base_settings->SetBoolValue("EmuCore/GS", "OsdShowResolution", show);
++		}
+ 
+ 		var = {"armsx2_aspect_ratio", nullptr};
+ 		if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)

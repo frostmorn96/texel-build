@@ -1,0 +1,80 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index fee2357..83ea3b7 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -1162,7 +1166,7 @@ if("arm" IN_LIST ARCHITECTURE AND NOT APPLE)
+ 		core/deps/vixl/utils-vixl.cc
+ 		core/deps/vixl/utils-vixl.h)
+ endif()
+-if("arm64" IN_LIST ARCHITECTURE)
++if("arm64" IN_LIST ARCHITECTURE AND NOT TEXEL_NO_JIT)
+ 	if(MSVC)
+ 		target_compile_options(${PROJECT_NAME} PRIVATE "/Zc:__cplusplus")
+ 	endif()
+diff --git a/core/linux/posix_vmem.cpp b/core/linux/posix_vmem.cpp
+index 2d42410..26d03ed 100644
+--- a/core/linux/posix_vmem.cpp
++++ b/core/linux/posix_vmem.cpp
+@@ -73,6 +73,11 @@ bool region_unlock(void *start, size_t len)
+ 
+ bool region_set_exec(void *start, size_t len)
+ {
++#if defined(TARGET_NO_REC)
++	(void)start;
++	(void)len;
++	return false;
++#else
+ 	size_t inpage = (uintptr_t)start & PAGE_MASK;
+     int protFlags = PROT_READ | PROT_EXEC;
+ #ifndef TARGET_IPHONE
+@@ -84,6 +89,7 @@ bool region_set_exec(void *start, size_t len)
+ 		return false;
+ 	}
+ 	return true;
++#endif
+ }
+ 
+ static void *mem_region_reserve(void *start, size_t len)
+@@ -248,6 +254,12 @@ void create_mappings(const Mapping *vmem_maps, unsigned nummaps) {
+ // Prepares the code region for JIT operations, thus marking it as RWX
+ bool prepare_jit_block(void *code_area, size_t size, void **code_area_rwx)
+ {
++#if defined(TARGET_NO_REC)
++	(void)code_area;
++	(void)size;
++	(void)code_area_rwx;
++	return false;
++#else
+     // Try to map is as RWX, this fails apparently on OSX (and perhaps other systems?)
+ 	if (code_area != nullptr && region_set_exec(code_area, size))
+     {
+@@ -279,6 +291,7 @@ bool prepare_jit_block(void *code_area, size_t size, void **code_area_rwx)
+ #endif
+     *code_area_rwx = ret_ptr;
+     return true;
++#endif
+ }
+ 
+ void release_jit_block(void *code_area, size_t size)
+@@ -289,6 +302,13 @@ void release_jit_block(void *code_area, size_t size)
+ // Use two addr spaces: need to remap something twice, therefore use allocate_shared_filemem()
+ bool prepare_jit_block(void *code_area, size_t size, void **code_area_rw, ptrdiff_t *rx_offset)
+ {
++#if defined(TARGET_NO_REC)
++	(void)code_area;
++	(void)size;
++	(void)code_area_rw;
++	(void)rx_offset;
++	return false;
++#else
+ 	int fd = allocate_shared_filemem(size);
+ 	if (fd < 0)
+ 		return false;
+@@ -315,6 +335,7 @@ bool prepare_jit_block(void *code_area, size_t size, void **code_area_rw, ptrdif
+ 	INFO_LOG(DYNAREC, "Info: Using NO_RWX mode, rx ptr: %p, rw ptr: %p, offset: %ld", ptr_rx, ptr_rw, (long)*rx_offset);
+ 
+ 	return (ptr_rw != MAP_FAILED);
++#endif
+ }
+ 
+ void release_jit_block(void *code_area1, void *code_area2, size_t size)

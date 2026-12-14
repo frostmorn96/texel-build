@@ -1,0 +1,20 @@
+diff --git a/Source/Core/Common/ArmFPURoundMode.cpp b/Source/Core/Common/ArmFPURoundMode.cpp
+index d24cecf..b8a1439 100644
+--- a/Source/Core/Common/ArmFPURoundMode.cpp
++++ b/Source/Core/Common/ArmFPURoundMode.cpp
+@@ -49,7 +49,14 @@ void SetSIMDMode(RoundMode rounding_mode, bool non_ieee_mode)
+   // "non-IEEE mode". Unfortunately, FEAT_AFP didn't exist until 2020, so we can't count on setting
+   // AH actually doing anything. But flushing both inputs and outputs seems to cause less problems
+   // than flushing nothing, so let's just set FZ and AH and roll with whatever behavior we get.
+-  const u32 flush_to_zero_bits = (non_ieee_mode ? FZ | AH : 0);
++  // Texel: FZ only, never AH. Texel runs the guest CPU on the interpreters, so every guest
++  // floating-point operation is ordinary compiled C++, which assumes the default handling. On Apple
++  // CPUs AH = 1 takes effect and that code then computes different results: Mario Kart Wii and New
++  // Super Mario Bros. Wii drew characters with stretched body parts (bone matrices scaled 3 to 12
++  // times; reported on iPhone 14 Pro, 16 and 18 Pro, Dec 2026). FZ alone flushes inputs and outputs,
++  // as Dolphin does on CPUs without FEAT_AFP.
++  const u32 flush_to_zero_bits = (non_ieee_mode ? FZ : 0);
++  (void)AH;
+   static bool afp_warning_shown = false;
+   if (!afp_warning_shown && !cpu_info.bAFP && non_ieee_mode)
+   {

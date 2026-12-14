@@ -1,0 +1,52 @@
+diff --git a/src/Ryujinx.Cpu/Jit/MemoryManager.cs b/src/Ryujinx.Cpu/Jit/MemoryManager.cs
+index c5c9b10..f687007 100644
+--- a/src/Ryujinx.Cpu/Jit/MemoryManager.cs
++++ b/src/Ryujinx.Cpu/Jit/MemoryManager.cs
+@@ -124,9 +124,15 @@ namespace Ryujinx.Cpu.Jit
+ 
+             ulong remainingSize = size;
+             ulong oVa = va;
++            bool overwrote = false;
+             while (remainingSize != 0)
+             {
+-                Volatile.Write(ref PageEntry(va / PageSize, create: true), (long)PaToPte(pa));
++                ref long entry = ref PageEntry(va / PageSize, create: true);
++                if (Volatile.Read(ref entry) != 0)
++                {
++                    overwrote = true;
++                }
++                Volatile.Write(ref entry, (long)PaToPte(pa));
+ 
+                 va += PageSize;
+                 pa += PageSize;
+@@ -135,8 +141,11 @@ namespace Ryujinx.Cpu.Jit
+ 
+             _pages.AddMapping(oVa, size);
+             Tracking.Map(oVa, size);
+-            Interpreter.InterpreterExecutionContext.SignalMemoryChanged(oVa, size);
+-            Interlocked.Increment(ref _mappingGeneration);
++            if (overwrote)
++            {
++                Interpreter.InterpreterExecutionContext.SignalMemoryChanged(oVa, size);
++                Interlocked.Increment(ref _mappingGeneration);
++            }
+         }
+ 
+         /// <inheritdoc/>
+diff --git a/src/Ryujinx.HLE/HOS/ArmProcessContextFactory.cs b/src/Ryujinx.HLE/HOS/ArmProcessContextFactory.cs
+index 64c463a..9c23824 100644
+--- a/src/Ryujinx.HLE/HOS/ArmProcessContextFactory.cs
++++ b/src/Ryujinx.HLE/HOS/ArmProcessContextFactory.cs
+@@ -58,7 +58,11 @@ namespace Ryujinx.HLE.HOS
+             int cacheMiB = IsShovelKnightV300 ? 32 : 4;
+             if (IsShovelKnightV300)
+                 Logger.Info?.Print(LogClass.Cpu, $"Shovel Knight v3.00 interpreter cache: {cacheMiB} MiB per guest thread");
+-            bool limitLargeCaches = _titleIdText == "0100633007d48000" && _displayVersion == "1.5.12620";
++            // 32-bit titles run entirely on Unicorn TCI and thrash a 4 MiB TB buffer; give the main thread 32 MiB and
++            // worker threads 12/4 MiB (TEXEL_SWITCH_ARM32_CACHE=small restores 4 MiB).
++            bool arm32Large = !for64Bit && !IsShovelKnightV300 &&
++                Environment.GetEnvironmentVariable("TEXEL_SWITCH_ARM32_CACHE") != "small";
++            bool limitLargeCaches = arm32Large || (_titleIdText == "0100633007d48000" && _displayVersion == "1.5.12620");
+             var engine = new InterpreterEngine(_tickSource, cacheMiB, limitLargeCaches);
+             IArmProcessContext processContext = new ArmProcessContext<MemoryManager>(pid, engine, _gpu, memory, addressSpaceSize, for64Bit);
+ 

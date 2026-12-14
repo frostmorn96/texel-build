@@ -1,0 +1,1462 @@
+{
+ "version": 1,
+ "updated": "2026-12-04",
+ "articles": [
+  {
+   "id": "update-texel",
+   "console": null,
+   "keywords": [
+    "update",
+    "old version",
+    "1.0.2",
+    "1.0.3",
+    "guest cpu error 6",
+    "guest cpu error 7",
+    "guest cpu error 8",
+    "app store update",
+    "version"
+   ],
+   "title": {
+    "en": "Update Texel before reporting a crash",
+    "es": "Actualiza Texel antes de reportar un cierre inesperado",
+    "pt-BR": "Atualize o Texel antes de relatar um travamento",
+    "fr": "Mettez Texel à jour avant de signaler un plantage",
+    "de": "Texel aktualisieren, bevor du einen Absturz meldest",
+    "it": "Aggiorna Texel prima di segnalare un crash",
+    "ja": "クラッシュを報告する前にTexelをアップデートしてください",
+    "ko": "충돌을 보고하기 전에 Texel을 업데이트하세요",
+    "zh-Hans": "报告崩溃前请先更新 Texel",
+    "zh-Hant": "回報當機前請先更新 Texel",
+    "ar": "حدّث Texel قبل الإبلاغ عن توقّفه"
+   },
+   "body": {
+    "en": "Many crash reports come from older versions of Texel. Texel 1.0.4 replaced the Switch engine and fixed most early crashes, including “Guest CPU error 6, 7 or 8”.\n\nUpdate Texel from the App Store and try the game again. Your Texel version is at the bottom of Settings.",
+    "es": "Muchos reportes de cierres inesperados vienen de versiones antiguas de Texel. Texel 1.0.4 reemplazó el motor de Switch y corrigió la mayoría de los primeros cierres, incluido “Guest CPU error 6, 7 or 8”.\n\nActualiza Texel desde la App Store y vuelve a probar el juego. Tu versión de Texel aparece al final de Ajustes.",
+    "pt-BR": "Muitos relatos de travamento vêm de versões antigas do Texel. O Texel 1.0.4 substituiu o motor do Switch e corrigiu a maioria dos primeiros travamentos, incluindo “Guest CPU error 6, 7 or 8”.\n\nAtualize o Texel pela App Store e tente o jogo de novo. A versão do seu Texel aparece no fim de Ajustes.",
+    "fr": "Beaucoup de rapports de plantage viennent d’anciennes versions de Texel. Texel 1.0.4 a remplacé le moteur Switch et corrigé la plupart des premiers plantages, dont « Guest CPU error 6, 7 or 8 ».\n\nMettez Texel à jour depuis l’App Store et réessayez le jeu. Votre version de Texel est indiquée en bas de Réglages.",
+    "de": "Viele Absturzberichte stammen von älteren Texel-Versionen. Texel 1.0.4 hat die Switch-Engine ersetzt und die meisten frühen Abstürze behoben, darunter „Guest CPU error 6, 7 or 8“.\n\nAktualisiere Texel im App Store und versuch das Spiel noch einmal. Deine Texel-Version steht ganz unten in den Einstellungen.",
+    "it": "Molte segnalazioni di crash arrivano da versioni vecchie di Texel. Texel 1.0.4 ha sostituito il motore Switch e ha risolto la maggior parte dei primi crash, compreso “Guest CPU error 6, 7 or 8”.\n\nAggiorna Texel dall’App Store e riprova il gioco. La tua versione di Texel è in fondo a Impostazioni.",
+    "ja": "クラッシュレポートの多くは、古いバージョンのTexelから届いています。Texel 1.0.4ではSwitchエンジンを入れ替え、「Guest CPU error 6, 7 or 8」を含む初期のクラッシュのほとんどを修正しました。\n\nApp StoreでTexelをアップデートしてから、もう一度ゲームを試してください。お使いのTexelのバージョンは「設定」のいちばん下に表示されます。",
+    "ko": "충돌 보고 중 상당수는 이전 버전의 Texel에서 옵니다. Texel 1.0.4에서 Switch 엔진이 바뀌었고, “Guest CPU error 6, 7 or 8”을 비롯한 초기 충돌 대부분이 해결되었습니다.\n\nApp Store에서 Texel을 업데이트한 다음 게임을 다시 실행해 보세요. Texel 버전은 설정 맨 아래에서 확인할 수 있습니다.",
+    "zh-Hans": "很多崩溃报告来自旧版 Texel。Texel 1.0.4 更换了 Switch 引擎，并修复了大部分早期崩溃，包括“Guest CPU error 6, 7 or 8”。\n\n请从 App Store 更新 Texel，然后再试一次游戏。你的 Texel 版本显示在“设置”的最底部。",
+    "zh-Hant": "許多當機報告來自舊版 Texel。Texel 1.0.4 更換了 Switch 引擎，並修正了大部分早期當機問題，包括「Guest CPU error 6, 7 or 8」。\n\n請從 App Store 更新 Texel，然後再試一次遊戲。你的 Texel 版本顯示在「設定」的最下方。",
+    "ar": "تأتي كثير من تقارير التوقف من إصدارات قديمة من Texel. استبدل Texel 1.0.4 محرك Switch وأصلح معظم حالات التوقف المبكرة، ومنها «Guest CPU error 6, 7 or 8».\n\nحدّث Texel من App Store وجرّب اللعبة مرة أخرى. تجد إصدار Texel لديك في أسفل الإعدادات."
+   }
+  },
+  {
+   "id": "switch-error-10",
+   "console": "nintendoSwitch",
+   "keywords": [
+    "error 10",
+    "guest cpu error 10",
+    "guest cpu error",
+    "crash at start",
+    "closes at start",
+    "new super mario bros. u deluxe",
+    "nsmbu deluxe",
+    "mario kart 8 deluxe",
+    "luigi's mansion 2 hd"
+   ],
+   "title": {
+    "en": "Switch: “Guest CPU error 10” when a game starts",
+    "es": "Switch: “Guest CPU error 10” al iniciar un juego",
+    "pt-BR": "Switch: “Guest CPU error 10” ao iniciar um jogo",
+    "fr": "Switch : « Guest CPU error 10 » au lancement d’un jeu",
+    "de": "Switch: „Guest CPU error 10“ beim Start eines Spiels",
+    "it": "Switch: “Guest CPU error 10” all’avvio di un gioco",
+    "ja": "Switch：ゲームの起動時に「Guest CPU error 10」が出る",
+    "ko": "Switch: 게임을 시작할 때 “Guest CPU error 10”이 나와요",
+    "zh-Hans": "Switch：游戏启动时出现“Guest CPU error 10”",
+    "zh-Hant": "Switch：遊戲啟動時出現「Guest CPU error 10」",
+    "ar": "‏Switch: «Guest CPU error 10» عند بدء لعبة"
+   },
+   "body": {
+    "en": "Error 10 right at the start (New Super Mario Bros. U Deluxe, Mario Kart 8 Deluxe, Luigi’s Mansion 2 HD and a few others) is a known limit of Texel’s Switch engine: the game uses an instruction the engine can’t run yet. Your files and keys are not the problem, and every player gets the same error.\n\nA fix is in progress, and Switch is the focus of the next updates. This article will say which version fixes it.\n\nIf you see error 10 in a game not listed here, send it with Report a problem.",
+    "es": "El error 10 justo al empezar (New Super Mario Bros. U Deluxe, Mario Kart 8 Deluxe, Luigi’s Mansion 2 HD y algunos otros) es un límite conocido del motor de Switch de Texel: el juego usa una instrucción que el motor todavía no puede ejecutar. Tus archivos y claves no son el problema, y a todos los jugadores les sale el mismo error.\n\nYa estamos trabajando en una solución, y Switch es el foco de las próximas actualizaciones. Este artículo dirá qué versión lo corrige.\n\nSi ves el error 10 en un juego que no está en esta lista, envíalo con Reportar un problema.",
+    "pt-BR": "O erro 10 logo no início (New Super Mario Bros. U Deluxe, Mario Kart 8 Deluxe, Luigi’s Mansion 2 HD e alguns outros) é um limite conhecido do motor de Switch do Texel: o jogo usa uma instrução que o motor ainda não consegue executar. Seus arquivos e chaves não são o problema, e todos os jogadores recebem o mesmo erro.\n\nUma correção está em andamento, e o Switch é o foco das próximas atualizações. Este artigo vai dizer qual versão corrige o problema.\n\nSe você vir o erro 10 em um jogo que não está nesta lista, envie com Relatar um problema.",
+    "fr": "L’erreur 10 dès le démarrage (New Super Mario Bros. U Deluxe, Mario Kart 8 Deluxe, Luigi’s Mansion 2 HD et quelques autres) est une limite connue du moteur Switch de Texel : le jeu utilise une instruction que le moteur ne sait pas encore exécuter. Vos fichiers et vos clés ne sont pas en cause, et tous les joueurs ont la même erreur.\n\nUn correctif est en cours, et la Switch est la priorité des prochaines mises à jour. Cet article indiquera quelle version la corrige.\n\nSi vous voyez l’erreur 10 dans un jeu qui n’est pas cité ici, envoyez-la avec Signaler un problème.",
+    "de": "Fehler 10 direkt beim Start (New Super Mario Bros. U Deluxe, Mario Kart 8 Deluxe, Luigi’s Mansion 2 HD und ein paar andere) ist eine bekannte Grenze der Switch-Engine von Texel: Das Spiel nutzt einen Befehl, den die Engine noch nicht ausführen kann. Deine Dateien und Schlüssel sind nicht das Problem, und alle Spieler bekommen denselben Fehler.\n\nEine Lösung ist in Arbeit, und Switch steht im Mittelpunkt der nächsten Updates. Dieser Artikel nennt dann die Version, die den Fehler behebt.\n\nWenn du Fehler 10 in einem Spiel siehst, das hier nicht steht, schick ihn über Problem melden.",
+    "it": "L’errore 10 subito all’avvio (New Super Mario Bros. U Deluxe, Mario Kart 8 Deluxe, Luigi’s Mansion 2 HD e pochi altri) è un limite noto del motore Switch di Texel: il gioco usa un’istruzione che il motore non sa ancora eseguire. I tuoi file e le tue chiavi non c’entrano, e tutti i giocatori ricevono lo stesso errore.\n\nUna correzione è in lavorazione, e Switch è al centro dei prossimi aggiornamenti. Questo articolo indicherà la versione che lo risolve.\n\nSe vedi l’errore 10 in un gioco che non è elencato qui, invialo con Segnala un problema.",
+    "ja": "起動直後のエラー10（New Super Mario Bros. U Deluxe、Mario Kart 8 Deluxe、Luigi’s Mansion 2 HDなど一部のゲーム）は、TexelのSwitchエンジンの既知の制限です。エンジンがまだ実行できない命令をゲームが使っています。お使いのファイルやキーの問題ではなく、すべてのプレイヤーで同じエラーが出ます。\n\n現在修正を進めており、今後のアップデートではSwitchを重点的に改善します。どのバージョンで修正されるかは、この記事でお知らせします。\n\nここに挙がっていないゲームでエラー10が出た場合は、「問題を報告」から送ってください。",
+    "ko": "게임을 시작하자마자 나오는 오류 10(New Super Mario Bros. U Deluxe, Mario Kart 8 Deluxe, Luigi’s Mansion 2 HD 등 일부 게임)은 Texel Switch 엔진의 알려진 한계입니다. 게임이 엔진에서 아직 실행할 수 없는 명령어를 사용하기 때문입니다. 파일이나 키의 문제가 아니며, 모든 플레이어에게 같은 오류가 나타납니다.\n\n수정 작업이 진행 중이며, 다음 업데이트들은 Switch에 집중합니다. 어느 버전에서 해결되는지 이 글에서 알려 드리겠습니다.\n\n여기에 없는 게임에서 오류 10이 나타나면 문제 보고로 보내 주세요.",
+    "zh-Hans": "一启动就出现错误 10（New Super Mario Bros. U Deluxe、Mario Kart 8 Deluxe、Luigi’s Mansion 2 HD 等少数游戏）是 Texel Switch 引擎的已知限制：游戏使用了引擎目前还无法运行的指令。问题不在你的文件和密钥，所有玩家都会遇到同样的错误。\n\n修复工作正在进行中，接下来的几次更新都以 Switch 为重点。本文会注明哪个版本修复了此问题。\n\n如果你在这里没有列出的游戏中看到错误 10，请通过“报告问题”发送给我们。",
+    "zh-Hant": "一啟動就出現錯誤 10（New Super Mario Bros. U Deluxe、Mario Kart 8 Deluxe、Luigi’s Mansion 2 HD 等少數遊戲）是 Texel Switch 引擎的已知限制：遊戲使用了引擎目前還無法執行的指令。問題不在你的檔案和金鑰，所有玩家都會遇到同樣的錯誤。\n\n修正工作正在進行中，接下來的幾次更新都會以 Switch 為重點。本文會註明哪個版本修正了這個問題。\n\n如果你在這裡沒有列出的遊戲中看到錯誤 10，請透過「回報問題」傳送給我們。",
+    "ar": "الخطأ 10 مباشرةً عند البدء (New Super Mario Bros. U Deluxe وMario Kart 8 Deluxe وLuigi’s Mansion 2 HD وألعاب قليلة أخرى) حدٌّ معروف في محرك Switch في Texel: تستخدم اللعبة تعليمة لا يستطيع المحرك تنفيذها بعد. المشكلة ليست في ملفاتك ولا في مفاتيحك، ويظهر الخطأ نفسه لكل اللاعبين.\n\nالإصلاح قيد العمل، وSwitch هو محور التحديثات القادمة. ستذكر هذه المقالة الإصدار الذي يصلحه.\n\nإذا ظهر لك الخطأ 10 في لعبة غير مذكورة هنا، فأرسله عبر «الإبلاغ عن مشكلة»."
+   }
+  },
+  {
+   "id": "switch-title-keys-firmware",
+   "console": "nintendoSwitch",
+   "keywords": [
+    "title.keys",
+    "title keys",
+    "prod.keys",
+    "firmware",
+    "missing keys",
+    "no firmware",
+    "this game needs switch firmware",
+    "could not load this switch program",
+    "check the game and its required keys",
+    "system files"
+   ],
+   "title": {
+    "en": "Switch: “title.keys” or “firmware” is missing, or “Could not load this Switch program”",
+    "es": "Switch: falta “title.keys” o el “firmware”, o “Could not load this Switch program”",
+    "pt-BR": "Switch: “title.keys” ou “firmware” está faltando, ou “Could not load this Switch program”",
+    "fr": "Switch : « title.keys » ou « firmware » manquant, ou « Could not load this Switch program »",
+    "de": "Switch: „title.keys“ oder „firmware“ fehlt, oder „Could not load this Switch program“",
+    "it": "Switch: manca “title.keys” o “firmware”, oppure “Could not load this Switch program”",
+    "ja": "Switch：「title.keys」や「firmware」がない、または「Could not load this Switch program」と表示される",
+    "ko": "Switch: “title.keys”나 “firmware”가 없다고 나오거나 “Could not load this Switch program”이 나와요",
+    "zh-Hans": "Switch：提示缺少“title.keys”或“firmware”，或出现“Could not load this Switch program”",
+    "zh-Hant": "Switch：提示缺少「title.keys」或「firmware」，或出現「Could not load this Switch program」",
+    "ar": "‏Switch: «title.keys» أو «firmware» مفقود، أو «Could not load this Switch program»"
+   },
+   "body": {
+    "en": "Most Switch games need three files from your own Switch: prod.keys, title.keys and the firmware. Without them a game may not load, or it closes right after starting.\n\n- Add all three in Settings › System files › Nintendo Switch.\n- Take them from a Switch updated at least as recently as the game.\n- title.keys must come from the console that owns the game.\n\nThen try the game again. If it still stops, send the new report. Texel never includes or downloads these files.",
+    "es": "La mayoría de los juegos de Switch necesitan tres archivos de tu propia Switch: prod.keys, title.keys y el firmware. Sin ellos, un juego puede no cargar o cerrarse justo después de empezar.\n\n- Agrega los tres en Ajustes › Archivos del sistema › Nintendo Switch.\n- Sácalos de una Switch actualizada al menos tan recientemente como el juego.\n- title.keys debe venir de la consola que tiene el juego.\n\nLuego vuelve a probar el juego. Si todavía se detiene, envía el nuevo reporte. Texel nunca incluye ni descarga estos archivos.",
+    "pt-BR": "A maioria dos jogos de Switch precisa de três arquivos do seu próprio Switch: prod.keys, title.keys e o firmware. Sem eles, um jogo pode não carregar ou fechar logo depois de abrir.\n\n- Adicione os três em Ajustes › Arquivos do sistema › Nintendo Switch.\n- Use arquivos de um Switch atualizado pelo menos tão recentemente quanto o jogo.\n- O title.keys precisa vir do console que tem o jogo.\n\nDepois, tente o jogo de novo. Se ainda parar, envie o novo relatório. O Texel nunca inclui nem baixa esses arquivos.",
+    "fr": "La plupart des jeux Switch ont besoin de trois fichiers de votre propre Switch : prod.keys, title.keys et le firmware. Sans eux, un jeu peut ne pas se charger, ou se fermer juste après le démarrage.\n\n- Ajoutez les trois dans Réglages › Fichiers système › Nintendo Switch.\n- Prenez-les sur une Switch mise à jour au moins aussi récemment que le jeu.\n- title.keys doit venir de la console qui possède le jeu.\n\nPuis réessayez le jeu. S’il s’arrête encore, envoyez le nouveau rapport. Texel n’inclut ni ne télécharge jamais ces fichiers.",
+    "de": "Die meisten Switch-Spiele brauchen drei Dateien von deiner eigenen Switch: prod.keys, title.keys und die Firmware. Ohne sie lädt ein Spiel vielleicht nicht oder schließt sich direkt nach dem Start.\n\n- Füge alle drei unter Einstellungen › Systemdateien › Nintendo Switch hinzu.\n- Nimm sie von einer Switch, die mindestens so aktuell ist wie das Spiel.\n- title.keys muss von der Konsole stammen, der das Spiel gehört.\n\nVersuch das Spiel dann noch einmal. Wenn es immer noch stoppt, schick den neuen Bericht. Texel enthält diese Dateien nie und lädt sie nie herunter.",
+    "it": "La maggior parte dei giochi Switch richiede tre file dalla tua Switch: prod.keys, title.keys e il firmware. Senza di essi un gioco potrebbe non caricarsi, o chiudersi subito dopo l’avvio.\n\n- Aggiungili tutti e tre in Impostazioni › File di sistema › Nintendo Switch.\n- Prendili da una Switch aggiornata almeno quanto il gioco.\n- title.keys deve provenire dalla console che possiede il gioco.\n\nPoi riprova il gioco. Se si ferma ancora, invia la nuova segnalazione. Texel non include né scarica mai questi file.",
+    "ja": "ほとんどのSwitchのゲームには、ご自身のSwitchのprod.keys、title.keys、ファームウェアの3つのファイルが必要です。これらがないと、ゲームが読み込めなかったり、起動直後に終了したりすることがあります。\n\n- 3つすべてを「設定」›「システムファイル」›「Nintendo Switch」で追加してください。\n- ゲームと同じかそれ以降の状態にアップデートしたSwitchから取り出してください。\n- title.keysは、そのゲームを持っている本体のものが必要です。\n\nそのうえで、もう一度ゲームを試してください。それでも止まる場合は、新しいレポートを送ってください。Texelがこれらのファイルを同梱したりダウンロードしたりすることはありません。",
+    "ko": "대부분의 Switch 게임에는 본인 Switch의 파일 세 가지, prod.keys, title.keys, 펌웨어가 필요합니다. 이 파일이 없으면 게임이 로드되지 않거나 시작 직후 종료될 수 있습니다.\n\n- 세 가지 모두 설정 › 시스템 파일 › Nintendo Switch에서 추가하세요.\n- 게임만큼 최신으로 업데이트된 Switch에서 가져오세요.\n- title.keys는 그 게임을 가진 콘솔의 것이어야 합니다.\n\n그런 다음 게임을 다시 실행해 보세요. 그래도 멈추면 새 보고서를 보내 주세요. Texel은 이 파일을 포함하거나 다운로드하지 않습니다.",
+    "zh-Hans": "大多数 Switch 游戏需要来自你自己 Switch 的三个文件：prod.keys、title.keys 和固件。缺少它们时，游戏可能无法载入，或在启动后立即关闭。\n\n- 在“设置 › 系统文件 › Nintendo Switch”中添加全部三个文件。\n- 请从系统版本至少与游戏一样新的 Switch 中导出。\n- title.keys 必须来自拥有该游戏的主机。\n\n然后再试一次游戏。如果仍然停止，请发送新的报告。Texel 从不附带或下载这些文件。",
+    "zh-Hant": "大多數 Switch 遊戲需要來自你自己 Switch 的三個檔案：prod.keys、title.keys 和韌體。缺少它們時，遊戲可能無法載入，或在啟動後立刻關閉。\n\n- 在「設定 › 系統檔案 › Nintendo Switch」中加入全部三個檔案。\n- 請從系統版本至少與遊戲一樣新的 Switch 匯出。\n- title.keys 必須來自擁有該遊戲的主機。\n\n然後再試一次遊戲。如果仍然停止，請傳送新的報告。Texel 從不附帶或下載這些檔案。",
+    "ar": "تحتاج معظم ألعاب Switch إلى ثلاثة ملفات من جهاز Switch الخاص بك: prod.keys وtitle.keys والبرنامج الثابت. بدونها قد لا تُحمَّل اللعبة، أو تُغلق مباشرةً بعد بدئها.\n\n- أضف الملفات الثلاثة في الإعدادات › ملفات النظام › Nintendo Switch.\n- خذها من جهاز Switch محدَّث بتاريخ لا يسبق تاريخ اللعبة.\n- يجب أن يأتي title.keys من الجهاز الذي يملك اللعبة.\n\nثم جرّب اللعبة مرة أخرى. إذا استمرت في التوقف، فأرسل التقرير الجديد. لا يتضمن Texel هذه الملفات ولا ينزّلها أبدًا."
+   }
+  },
+  {
+   "id": "switch-ngword-fontstandard",
+   "console": "nintendoSwitch",
+   "keywords": [
+    "ngword",
+    "fontstandard",
+    "font standard",
+    "system archive",
+    "system archive 0100000000000823 not found",
+    "0100000000000823",
+    "sharedfont",
+    "missing archive",
+    "word filter",
+    "naming a character"
+   ],
+   "title": {
+    "en": "Switch: NgWord, FontStandard or “System archive … not found”",
+    "es": "Switch: NgWord, FontStandard o “System archive … not found”",
+    "pt-BR": "Switch: NgWord, FontStandard ou “System archive … not found”",
+    "fr": "Switch : NgWord, FontStandard ou « System archive … not found »",
+    "de": "Switch: NgWord, FontStandard oder „System archive … not found“",
+    "it": "Switch: NgWord, FontStandard o “System archive … not found”",
+    "ja": "Switch：NgWord、FontStandard、または「System archive … not found」",
+    "ko": "Switch: NgWord, FontStandard 또는 “System archive … not found”",
+    "zh-Hans": "Switch：NgWord、FontStandard 或“System archive … not found”",
+    "zh-Hant": "Switch：NgWord、FontStandard 或「System archive … not found」",
+    "ar": "‏Switch: NgWord أو FontStandard أو «System archive … not found»"
+   },
+   "body": {
+    "en": "NgWord (the word filter, often when you name a character) and FontStandard (the system font) come with the Switch firmware. A game that asks for them can’t find the firmware in Texel.\n\nAdd the firmware from your own Switch in Settings › System files › Nintendo Switch, together with prod.keys and title.keys from the same console, then try again. Use a Switch updated at least as recently as the game.",
+    "es": "NgWord (el filtro de palabras, a menudo cuando le pones nombre a un personaje) y FontStandard (la fuente del sistema) vienen con el firmware de Switch. Un juego que los pide no encuentra el firmware en Texel.\n\nAgrega el firmware de tu propia Switch en Ajustes › Archivos del sistema › Nintendo Switch, junto con prod.keys y title.keys de la misma consola, y vuelve a intentarlo. Usa una Switch actualizada al menos tan recientemente como el juego.",
+    "pt-BR": "O NgWord (o filtro de palavras, muitas vezes quando você dá nome a um personagem) e o FontStandard (a fonte do sistema) vêm com o firmware do Switch. Um jogo que pede esses arquivos não está encontrando o firmware no Texel.\n\nAdicione o firmware do seu próprio Switch em Ajustes › Arquivos do sistema › Nintendo Switch, junto com o prod.keys e o title.keys do mesmo console, e tente de novo. Use um Switch atualizado pelo menos tão recentemente quanto o jogo.",
+    "fr": "NgWord (le filtre de mots, souvent quand vous nommez un personnage) et FontStandard (la police du système) font partie du firmware de la Switch. Un jeu qui les demande ne trouve pas le firmware dans Texel.\n\nAjoutez le firmware de votre propre Switch dans Réglages › Fichiers système › Nintendo Switch, avec prod.keys et title.keys de la même console, puis réessayez. Utilisez une Switch mise à jour au moins aussi récemment que le jeu.",
+    "de": "NgWord (der Wortfilter, oft wenn du einer Figur einen Namen gibst) und FontStandard (die Systemschrift) gehören zur Switch-Firmware. Ein Spiel, das danach fragt, findet in Texel keine Firmware.\n\nFüge die Firmware von deiner eigenen Switch unter Einstellungen › Systemdateien › Nintendo Switch hinzu, zusammen mit prod.keys und title.keys von derselben Konsole, und versuch es dann noch einmal. Nimm eine Switch, die mindestens so aktuell ist wie das Spiel.",
+    "it": "NgWord (il filtro delle parole, spesso quando dai un nome a un personaggio) e FontStandard (il carattere di sistema) fanno parte del firmware della Switch. Un gioco che li chiede non trova il firmware in Texel.\n\nAggiungi il firmware della tua Switch in Impostazioni › File di sistema › Nintendo Switch, insieme a prod.keys e title.keys della stessa console, poi riprova. Usa una Switch aggiornata almeno quanto il gioco.",
+    "ja": "NgWord（キャラクターに名前を付けるときなどに使われる単語フィルター）とFontStandard（システムフォント）は、Switchのファームウェアに含まれています。これらを求めるゲームは、Texel内でファームウェアを見つけられていません。\n\nご自身のSwitchのファームウェアを、同じ本体のprod.keys、title.keysと一緒に「設定」›「システムファイル」›「Nintendo Switch」で追加してから、もう一度試してください。ゲームと同じかそれ以降の状態にアップデートしたSwitchを使ってください。",
+    "ko": "NgWord(단어 필터로, 캐릭터 이름을 정할 때 자주 나옵니다)와 FontStandard(시스템 글꼴)는 Switch 펌웨어에 들어 있습니다. 게임이 이를 요구한다면 Texel에서 펌웨어를 찾지 못한 것입니다.\n\n본인 Switch의 펌웨어를 같은 콘솔의 prod.keys, title.keys와 함께 설정 › 시스템 파일 › Nintendo Switch에서 추가한 다음 다시 시도하세요. 게임만큼 최신으로 업데이트된 Switch를 사용하세요.",
+    "zh-Hans": "NgWord（文字过滤器，常在给角色取名时出现）和 FontStandard（系统字体）都包含在 Switch 固件中。游戏要求它们，说明 Texel 中找不到固件。\n\n请在“设置 › 系统文件 › Nintendo Switch”中添加来自你自己 Switch 的固件，以及同一台主机的 prod.keys 和 title.keys，然后重试。请使用系统版本至少与游戏一样新的 Switch。",
+    "zh-Hant": "NgWord（文字過濾器，常在為角色命名時出現）和 FontStandard（系統字型）都包含在 Switch 韌體中。遊戲要求它們，表示 Texel 找不到韌體。\n\n請在「設定 › 系統檔案 › Nintendo Switch」中加入來自你自己 Switch 的韌體，以及同一部主機的 prod.keys 和 title.keys，然後再試一次。請使用系統版本至少與遊戲一樣新的 Switch。",
+    "ar": "يأتي NgWord (مرشّح الكلمات، ويظهر غالبًا عند تسمية شخصية) وFontStandard (خط النظام) مع البرنامج الثابت لجهاز Switch. إذا طلبتهما لعبة، فهذا يعني أنها لا تجد البرنامج الثابت في Texel.\n\nأضف البرنامج الثابت من جهاز Switch الخاص بك في الإعدادات › ملفات النظام › Nintendo Switch، مع prod.keys وtitle.keys من الجهاز نفسه، ثم حاول مرة أخرى. استخدم جهاز Switch محدَّثًا بتاريخ لا يسبق تاريخ اللعبة."
+   }
+  },
+  {
+   "id": "switch-merged-nsp",
+   "console": "nintendoSwitch",
+   "keywords": [
+    "signature",
+    "signature check failed",
+    "partition signature",
+    "invalid signature",
+    "merged",
+    "base+update",
+    "base and update",
+    "nsp",
+    "xci",
+    "nsz"
+   ],
+   "title": {
+    "en": "Switch: “signature check failed” on a big .nsp",
+    "es": "Switch: “signature check failed” en un .nsp grande",
+    "pt-BR": "Switch: “signature check failed” em um .nsp grande",
+    "fr": "Switch : « signature check failed » sur un gros .nsp",
+    "de": "Switch: „signature check failed“ bei einer großen .nsp",
+    "it": "Switch: “signature check failed” con un .nsp grande",
+    "ja": "Switch：大きな.nspで「signature check failed」と表示される",
+    "ko": "Switch: 큰 .nsp에서 “signature check failed”가 나와요",
+    "zh-Hans": "Switch：较大的 .nsp 出现“signature check failed”",
+    "zh-Hant": "Switch：較大的 .nsp 出現「signature check failed」",
+    "ar": "‏Switch: «signature check failed» في ملف ‎.nsp كبير"
+   },
+   "body": {
+    "en": "The file failed the Switch’s own integrity check. This usually happens with a merged file, one that packs the base game and an update (sometimes DLC too) together, or a file that was repacked or is incomplete.\n\n- Import the base game as its own file, made from your own Switch.\n- Then add each update and DLC as separate files, from the game’s page › Updates and DLC.",
+    "es": "El archivo no pasó la comprobación de integridad de la propia Switch. Suele pasar con un archivo combinado, que junta el juego base y una actualización (a veces también DLC), o con un archivo que se volvió a empaquetar o está incompleto.\n\n- Importa el juego base como un archivo aparte, hecho a partir de tu propia Switch.\n- Luego agrega cada actualización y DLC como archivos separados, desde la página del juego › Actualizaciones y DLC.",
+    "pt-BR": "O arquivo não passou na verificação de integridade do próprio Switch. Isso costuma acontecer com um arquivo mesclado, que junta o jogo base e uma atualização (às vezes também DLC), ou com um arquivo reempacotado ou incompleto.\n\n- Importe o jogo base como um arquivo próprio, feito a partir do seu próprio Switch.\n- Depois, adicione cada atualização e DLC como arquivos separados, na página do jogo › Atualizações e DLC.",
+    "fr": "Le fichier n’a pas passé le contrôle d’intégrité de la Switch. Cela arrive souvent avec un fichier fusionné, qui regroupe le jeu de base et une mise à jour (parfois aussi des DLC), ou avec un fichier réempaqueté ou incomplet.\n\n- Importez le jeu de base dans un fichier à part, fait à partir de votre propre Switch.\n- Ajoutez ensuite chaque mise à jour et chaque DLC dans des fichiers séparés, depuis la page du jeu › Mises à jour et DLC.",
+    "de": "Die Datei hat die eigene Integritätsprüfung der Switch nicht bestanden. Das passiert meist bei einer zusammengeführten Datei, die Basisspiel und Update (manchmal auch DLC) zusammen enthält, oder bei einer Datei, die neu gepackt wurde oder unvollständig ist.\n\n- Importiere das Basisspiel als eigene Datei, erstellt von deiner eigenen Switch.\n- Füge dann jedes Update und jeden DLC als separate Datei hinzu, über die Seite des Spiels › Updates und DLC.",
+    "it": "Il file non ha superato il controllo di integrità della Switch. Di solito succede con un file unito, che contiene insieme il gioco base e un aggiornamento (a volte anche i DLC), oppure con un file reimpacchettato o incompleto.\n\n- Importa il gioco base come file a sé, creato dalla tua Switch.\n- Poi aggiungi ogni aggiornamento e DLC come file separati, dalla pagina del gioco › Aggiornamenti e DLC.",
+    "ja": "ファイルがSwitch自身の整合性チェックに通りませんでした。これはたいてい、本編とアップデート（DLCも含む場合があります）を1つにまとめたファイルや、再パックされたファイル、不完全なファイルで起こります。\n\n- 本編は、ご自身のSwitchから作った単独のファイルとして読み込んでください。\n- そのあと、アップデートとDLCをそれぞれ別のファイルとして、ゲームのページ ›「アップデートとDLC」から追加してください。",
+    "ko": "파일이 Switch 자체의 무결성 검사를 통과하지 못했습니다. 보통 본편 게임과 업데이트(때로는 DLC까지)를 하나로 합친 파일이거나, 다시 패키징했거나 불완전한 파일일 때 일어납니다.\n\n- 본인 Switch에서 만든 본편 게임을 단독 파일로 가져오세요.\n- 그런 다음 업데이트와 DLC를 각각 별도 파일로 게임 페이지 › 업데이트 및 DLC에서 추가하세요.",
+    "zh-Hans": "该文件没有通过 Switch 自身的完整性检查。这通常发生在合并文件上，即把游戏本体和更新（有时还有 DLC）打包在一起的文件，或者经过重新打包、不完整的文件。\n\n- 将游戏本体作为单独的文件导入，文件需用你自己的 Switch 制作。\n- 然后在游戏页面的“更新与 DLC”中，把每个更新和 DLC 分别作为单独的文件添加。",
+    "zh-Hant": "這個檔案沒有通過 Switch 本身的完整性檢查。這通常發生在合併檔案上，也就是把遊戲本體和更新檔（有時還有 DLC）打包在一起的檔案，或是經過重新打包、不完整的檔案。\n\n- 將遊戲本體作為單獨的檔案匯入，檔案需用你自己的 Switch 製作。\n- 然後在遊戲頁面的「更新與 DLC」中，把每個更新檔和 DLC 分別作為單獨的檔案加入。",
+    "ar": "لم يجتز الملف فحص السلامة الخاص بجهاز Switch نفسه. يحدث هذا عادةً مع ملف مدمج، أي ملف يجمع اللعبة الأساسية وتحديثًا (وأحيانًا DLC أيضًا) معًا، أو مع ملف أُعيد تجميعه أو غير مكتمل.\n\n- استورد اللعبة الأساسية كملف مستقل، مستخرج من جهاز Switch الخاص بك.\n- ثم أضف كل تحديث وDLC كملفات منفصلة، من صفحة اللعبة › التحديثات وDLC."
+   }
+  },
+  {
+   "id": "switch-updates-dlc",
+   "console": "nintendoSwitch",
+   "keywords": [
+    "update",
+    "dlc",
+    "patch",
+    "add update",
+    "install update",
+    "updates and dlc",
+    "version"
+   ],
+   "title": {
+    "en": "Switch: how do I add a game’s update or DLC?",
+    "es": "Switch: ¿cómo agrego la actualización o el DLC de un juego?",
+    "pt-BR": "Switch: como adiciono a atualização ou o DLC de um jogo?",
+    "fr": "Switch : comment ajouter la mise à jour ou le DLC d’un jeu ?",
+    "de": "Switch: Wie füge ich ein Update oder DLC zu einem Spiel hinzu?",
+    "it": "Switch: come aggiungo un aggiornamento o un DLC di un gioco?",
+    "ja": "Switch：ゲームのアップデートやDLCを追加するには？",
+    "ko": "Switch: 게임의 업데이트나 DLC는 어떻게 추가하나요?",
+    "zh-Hans": "Switch：如何添加游戏的更新或 DLC？",
+    "zh-Hant": "Switch：如何加入遊戲的更新檔或 DLC？",
+    "ar": "‏Switch: كيف أضيف تحديث لعبة أو DLC الخاص بها؟"
+   },
+   "body": {
+    "en": "Add the base game first. Then open the game’s page in Texel and tap Updates and DLC to choose the update or DLC files.\n\nKeep them as separate files: a single file that merges the game with its update fails its signature check.\n\nSome games can’t start without their update and close at launch. If Texel can’t tell which game a file is, keep its title ID in the file name, for example [0100633007D48000].",
+    "es": "Primero agrega el juego base. Luego abre la página del juego en Texel y toca Actualizaciones y DLC para elegir los archivos de la actualización o del DLC.\n\nMantenlos como archivos separados: un solo archivo que combina el juego con su actualización no pasa la comprobación de firma.\n\nAlgunos juegos no arrancan sin su actualización y se cierran al iniciar. Si Texel no sabe qué juego es un archivo, deja su ID de título en el nombre del archivo, por ejemplo [0100633007D48000].",
+    "pt-BR": "Adicione primeiro o jogo base. Depois, abra a página do jogo no Texel e toque em Atualizações e DLC para escolher os arquivos da atualização ou do DLC.\n\nMantenha-os como arquivos separados: um único arquivo que junta o jogo com a atualização falha na verificação de assinatura.\n\nAlguns jogos não iniciam sem a atualização e fecham ao abrir. Se o Texel não souber de qual jogo é um arquivo, mantenha o ID do título no nome do arquivo, por exemplo [0100633007D48000].",
+    "fr": "Ajoutez d’abord le jeu de base. Ouvrez ensuite la page du jeu dans Texel et touchez Mises à jour et DLC pour choisir les fichiers de la mise à jour ou du DLC.\n\nGardez-les dans des fichiers séparés : un fichier unique qui fusionne le jeu et sa mise à jour échoue au contrôle de signature.\n\nCertains jeux ne démarrent pas sans leur mise à jour et se ferment au lancement. Si Texel ne reconnaît pas le jeu d’un fichier, gardez son ID de titre dans le nom du fichier, par exemple [0100633007D48000].",
+    "de": "Füge zuerst das Basisspiel hinzu. Öffne dann die Seite des Spiels in Texel und tippe auf Updates und DLC, um die Update- oder DLC-Dateien zu wählen.\n\nLass sie als separate Dateien: Eine einzelne Datei, die das Spiel mit seinem Update zusammenführt, besteht die Signaturprüfung nicht.\n\nManche Spiele starten ohne ihr Update nicht und schließen sich beim Start. Wenn Texel nicht erkennt, welches Spiel eine Datei ist, lass die Title-ID im Dateinamen, etwa [0100633007D48000].",
+    "it": "Aggiungi prima il gioco base. Poi apri la pagina del gioco in Texel e tocca Aggiornamenti e DLC per scegliere i file dell’aggiornamento o del DLC.\n\nTienili come file separati: un unico file che unisce il gioco al suo aggiornamento non supera il controllo della firma.\n\nAlcuni giochi non si avviano senza il loro aggiornamento e si chiudono all’avvio. Se Texel non riconosce di quale gioco è un file, lascia il suo ID titolo nel nome del file, per esempio [0100633007D48000].",
+    "ja": "まず本編を追加します。次にTexelでゲームのページを開き、「アップデートとDLC」をタップして、アップデートやDLCのファイルを選びます。\n\nファイルは別々のままにしてください。ゲームとアップデートを1つにまとめたファイルは、署名チェックに通りません。\n\nアップデートがないと起動できず、起動時に終了してしまうゲームもあります。Texelがファイルのゲームを判別できない場合は、ファイル名にタイトルIDを残してください（例: [0100633007D48000]）。",
+    "ko": "먼저 본편 게임을 추가하세요. 그런 다음 Texel에서 게임 페이지를 열고 업데이트 및 DLC를 탭해 업데이트나 DLC 파일을 선택하세요.\n\n파일은 따로따로 두세요. 게임과 업데이트를 하나로 합친 파일은 서명 검사를 통과하지 못합니다.\n\n일부 게임은 업데이트 없이는 시작되지 않고 실행 시 종료됩니다. Texel이 파일이 어떤 게임인지 알 수 없다면 파일 이름에 타이틀 ID를 남겨 두세요(예: [0100633007D48000]).",
+    "zh-Hans": "先添加游戏本体。然后在 Texel 中打开游戏页面，轻点“更新与 DLC”，选择更新或 DLC 文件。\n\n请将它们保留为单独的文件：把游戏和更新合并在一起的单个文件无法通过签名检查。\n\n部分游戏没有更新就无法启动，会在启动时关闭。如果 Texel 无法判断文件属于哪个游戏，请在文件名中保留其 Title ID，例如 [0100633007D48000]。",
+    "zh-Hant": "先加入遊戲本體。然後在 Texel 中打開遊戲頁面，點一下「更新與 DLC」，選擇更新檔或 DLC 檔案。\n\n請將它們保留為單獨的檔案：把遊戲和更新檔合併在一起的單一檔案無法通過簽章檢查。\n\n部分遊戲沒有更新檔就無法啟動，會在啟動時關閉。如果 Texel 無法判斷檔案屬於哪個遊戲，請在檔名中保留其 Title ID，例如 [0100633007D48000]。",
+    "ar": "أضف اللعبة الأساسية أولًا. ثم افتح صفحة اللعبة في Texel واضغط على «التحديثات وDLC» لاختيار ملفات التحديث أو DLC.\n\nأبقِها ملفات منفصلة: الملف الواحد الذي يدمج اللعبة مع تحديثها يفشل في فحص التوقيع.\n\nبعض الألعاب لا تبدأ بدون تحديثها وتُغلق عند التشغيل. إذا لم يتمكن Texel من معرفة اللعبة التي يخصها ملف ما، فأبقِ معرّف العنوان في اسم الملف، مثل [0100633007D48000]."
+   }
+  },
+  {
+   "id": "switch-graphics-crash",
+   "console": "nintendoSwitch",
+   "keywords": [
+    "addbinding",
+    "add binding",
+    "indexoutofrange",
+    "setsamplers",
+    "set samplers",
+    "devicelost",
+    "device lost",
+    "vulkan",
+    "graphics crash",
+    "graphics error",
+    "super mario odyssey",
+    "hollow knight",
+    "cuphead"
+   ],
+   "title": {
+    "en": "Switch: a game closes with AddBinding, SetSamplers or DeviceLost",
+    "es": "Switch: un juego se cierra con AddBinding, SetSamplers o DeviceLost",
+    "pt-BR": "Switch: um jogo fecha com AddBinding, SetSamplers ou DeviceLost",
+    "fr": "Switch : un jeu se ferme avec AddBinding, SetSamplers ou DeviceLost",
+    "de": "Switch: Ein Spiel schließt sich mit AddBinding, SetSamplers oder DeviceLost",
+    "it": "Switch: un gioco si chiude con AddBinding, SetSamplers o DeviceLost",
+    "ja": "Switch：AddBinding、SetSamplers、DeviceLostでゲームが終了する",
+    "ko": "Switch: AddBinding, SetSamplers 또는 DeviceLost와 함께 게임이 종료돼요",
+    "zh-Hans": "Switch：游戏因 AddBinding、SetSamplers 或 DeviceLost 关闭",
+    "zh-Hant": "Switch：遊戲因 AddBinding、SetSamplers 或 DeviceLost 而關閉",
+    "ar": "‏Switch: لعبة تُغلق مع AddBinding أو SetSamplers أو DeviceLost"
+   },
+   "body": {
+    "en": "If your keys and firmware are installed and a game still closes with a graphics error, the problem is on our side, not your files.\n\n- AddBinding and SetSamplers are graphics features Texel’s Switch engine doesn’t fully support yet.\n- DeviceLost means the iPhone’s graphics driver reset, most often on older iPhones. Settings › Performance profile › Performance helps in some games.\n\nPlease send it with Report a problem: reports are grouped by message, so the most common ones get fixed first. When a fix ships, this article says so.",
+    "es": "Si tus claves y el firmware están instalados y un juego igual se cierra con un error de gráficos, el problema es nuestro, no de tus archivos.\n\n- AddBinding y SetSamplers son funciones gráficas que el motor de Switch de Texel todavía no admite del todo.\n- DeviceLost significa que el controlador gráfico del iPhone se reinició, casi siempre en iPhone más antiguos. Ajustes › Perfil de rendimiento › Rendimiento ayuda en algunos juegos.\n\nEnvíalo con Reportar un problema: los reportes se agrupan por mensaje, así que los más comunes se corrigen primero. Cuando salga una solución, este artículo lo dirá.",
+    "pt-BR": "Se suas chaves e o firmware estão instalados e um jogo ainda fecha com um erro gráfico, o problema é nosso, não dos seus arquivos.\n\n- AddBinding e SetSamplers são recursos gráficos que o motor de Switch do Texel ainda não suporta por completo.\n- DeviceLost significa que o driver gráfico do iPhone reiniciou, quase sempre em iPhones mais antigos. Ajustes › Perfil de desempenho › Desempenho ajuda em alguns jogos.\n\nEnvie com Relatar um problema: os relatórios são agrupados por mensagem, então os mais comuns são corrigidos primeiro. Quando sair uma correção, este artigo vai avisar.",
+    "fr": "Si vos clés et le firmware sont installés et qu’un jeu se ferme quand même avec une erreur graphique, le problème vient de nous, pas de vos fichiers.\n\n- AddBinding et SetSamplers sont des fonctions graphiques que le moteur Switch de Texel ne prend pas encore entièrement en charge.\n- DeviceLost signifie que le pilote graphique de l’iPhone a redémarré, le plus souvent sur les iPhone plus anciens. Réglages › Profil de performances › Performances aide dans certains jeux.\n\nEnvoyez-le avec Signaler un problème : les rapports sont regroupés par message, donc les plus fréquents sont corrigés en premier. Quand un correctif sortira, cet article l’indiquera.",
+    "de": "Wenn deine Schlüssel und die Firmware installiert sind und sich ein Spiel trotzdem mit einem Grafikfehler schließt, liegt das Problem bei uns, nicht an deinen Dateien.\n\n- AddBinding und SetSamplers sind Grafikfunktionen, die die Switch-Engine von Texel noch nicht vollständig unterstützt.\n- DeviceLost bedeutet, dass der Grafiktreiber des iPhone zurückgesetzt wurde, meistens auf älteren iPhones. Einstellungen › Leistungsprofil › Leistung hilft in manchen Spielen.\n\nBitte schick ihn über Problem melden: Berichte werden nach Fehlermeldung gruppiert, so werden die häufigsten zuerst behoben. Sobald eine Lösung erscheint, steht es in diesem Artikel.",
+    "it": "Se le chiavi e il firmware sono installati e un gioco si chiude comunque con un errore grafico, il problema è nostro, non dei tuoi file.\n\n- AddBinding e SetSamplers sono funzioni grafiche che il motore Switch di Texel non supporta ancora del tutto.\n- DeviceLost significa che il driver grafico dell’iPhone si è riavviato, più spesso sugli iPhone meno recenti. Impostazioni › Profilo prestazioni › Prestazioni aiuta in alcuni giochi.\n\nInvialo con Segnala un problema: le segnalazioni sono raggruppate per messaggio, così i problemi più comuni vengono risolti per primi. Quando esce una correzione, questo articolo lo dice.",
+    "ja": "キーとファームウェアを入れてもグラフィックのエラーでゲームが終了する場合、問題はお使いのファイルではなく、私たちの側にあります。\n\n- AddBindingとSetSamplersは、TexelのSwitchエンジンがまだ完全には対応していないグラフィック機能です。\n- DeviceLostは、iPhoneのグラフィックドライバがリセットされたことを意味します。古いiPhoneでよく起こります。一部のゲームでは「設定」›「パフォーマンスプロファイル」›「パフォーマンス優先」が効果的です。\n\n「問題を報告」から送ってください。レポートはメッセージごとにまとめられ、多いものから先に修正します。修正版が出たら、この記事でお知らせします。",
+    "ko": "키와 펌웨어를 설치했는데도 그래픽 오류로 게임이 종료된다면, 파일이 아니라 저희 쪽 문제입니다.\n\n- AddBinding과 SetSamplers는 Texel의 Switch 엔진이 아직 완전히 지원하지 않는 그래픽 기능입니다.\n- DeviceLost는 iPhone의 그래픽 드라이버가 재설정되었다는 뜻이며, 주로 오래된 iPhone에서 일어납니다. 일부 게임에서는 설정 › 성능 프로필 › 성능이 도움이 됩니다.\n\n문제 보고로 보내 주세요. 보고는 메시지별로 묶이므로 가장 흔한 문제부터 고칩니다. 수정이 배포되면 이 글에서 알려 드립니다.",
+    "zh-Hans": "如果已经安装了密钥和固件，游戏仍然因图形错误而关闭，那是我们这边的问题，不是你的文件。\n\n- AddBinding 和 SetSamplers 是 Texel 的 Switch 引擎尚未完全支持的图形功能。\n- DeviceLost 表示 iPhone 的图形驱动程序重置了，多见于较旧的 iPhone。在部分游戏中，“设置 › 性能配置 › 性能”会有帮助。\n\n请通过“报告问题”发送给我们：报告会按消息归类，最常见的问题会最先修复。修复发布后，本文会注明。",
+    "zh-Hant": "如果已經安裝了金鑰和韌體，遊戲仍因圖形錯誤而關閉，那是我們這邊的問題，不是你的檔案。\n\n- AddBinding 和 SetSamplers 是 Texel 的 Switch 引擎尚未完全支援的圖形功能。\n- DeviceLost 表示 iPhone 的圖形驅動程式重設了，多見於較舊的 iPhone。在部分遊戲中，「設定 › 效能設定檔 › 效能」會有幫助。\n\n請透過「回報問題」傳送給我們：報告會依訊息分類，最常見的問題會最先修正。修正推出後，本文會註明。",
+    "ar": "إذا كانت مفاتيحك والبرنامج الثابت مثبّتة ولا تزال اللعبة تُغلق مع خطأ رسومي، فالمشكلة من جهتنا، وليست في ملفاتك.\n\n- ‏AddBinding وSetSamplers ميزتان رسوميتان لا يدعمهما محرك Switch في Texel بالكامل بعد.\n- ‏DeviceLost يعني أن برنامج تشغيل الرسومات في iPhone أُعيد ضبطه، وغالبًا على أجهزة iPhone الأقدم. يفيد اختيار الإعدادات › ملف تعريف الأداء › الأداء في بعض الألعاب.\n\nيُرجى إرساله عبر «الإبلاغ عن مشكلة»: تُجمَّع التقارير حسب الرسالة، فتُصلَح الأكثر شيوعًا أولًا. عند صدور إصلاح، ستذكر هذه المقالة ذلك."
+   }
+  },
+  {
+   "id": "switch-black-strip",
+   "console": "nintendoSwitch",
+   "keywords": [
+    "black strip",
+    "black bar",
+    "black border",
+    "picture to the side",
+    "off center",
+    "controller",
+    "gamepad"
+   ],
+   "title": {
+    "en": "Switch: a black strip beside the picture with a controller",
+    "es": "Switch: una franja negra junto a la imagen con un control",
+    "pt-BR": "Switch: uma faixa preta ao lado da imagem com um controle",
+    "fr": "Switch : une bande noire à côté de l’image avec une manette",
+    "de": "Switch: Ein schwarzer Streifen neben dem Bild mit einem Controller",
+    "it": "Switch: una striscia nera accanto all’immagine con un controller",
+    "ja": "Switch：コントローラー使用時に映像の横に黒い帯が出る",
+    "ko": "Switch: 컨트롤러를 연결하면 화면 옆에 검은 띠가 생겨요",
+    "zh-Hans": "Switch：连接手柄后画面旁出现黑条",
+    "zh-Hant": "Switch：連接控制器後畫面旁出現黑條",
+    "ar": "‏Switch: شريط أسود بجانب الصورة مع وحدة تحكم"
+   },
+   "body": {
+    "en": "With a game controller connected, Texel should give the Switch picture the whole screen. Some games showed a black strip beside or below the picture instead. It’s a known bug in the Switch screen layout, fixed in Texel 1.0.6.\n\nUpdate Texel from the App Store when 1.0.6 is available.",
+    "es": "Con un control conectado, Texel debería darle toda la pantalla a la imagen de Switch. En algunos juegos aparecía en cambio una franja negra al lado o debajo de la imagen. Es un error conocido en la distribución de la pantalla de Switch, corregido en Texel 1.0.6.\n\nActualiza Texel desde la App Store cuando 1.0.6 esté disponible.",
+    "pt-BR": "Com um controle conectado, o Texel deveria dar a tela inteira à imagem do Switch. Em alguns jogos, aparecia uma faixa preta ao lado ou abaixo da imagem. É um bug conhecido no layout da tela do Switch, corrigido no Texel 1.0.6.\n\nAtualize o Texel pela App Store quando a versão 1.0.6 estiver disponível.",
+    "fr": "Avec une manette connectée, Texel devrait donner tout l’écran à l’image de la Switch. Dans certains jeux, une bande noire apparaissait à la place, à côté ou sous l’image. C’est un bug connu de la mise en page de l’écran Switch, corrigé dans Texel 1.0.6.\n\nMettez Texel à jour depuis l’App Store quand la version 1.0.6 sera disponible.",
+    "de": "Mit einem verbundenen Controller sollte Texel dem Switch-Bild den ganzen Bildschirm geben. Manche Spiele zeigten stattdessen einen schwarzen Streifen neben oder unter dem Bild. Das ist ein bekannter Fehler im Switch-Bildschirmlayout, behoben in Texel 1.0.6.\n\nAktualisiere Texel im App Store, sobald 1.0.6 verfügbar ist.",
+    "it": "Con un controller collegato, Texel dovrebbe dare all’immagine della Switch tutto lo schermo. Alcuni giochi mostravano invece una striscia nera accanto o sotto l’immagine. È un bug noto nella disposizione dello schermo Switch, risolto in Texel 1.0.6.\n\nAggiorna Texel dall’App Store quando sarà disponibile la 1.0.6.",
+    "ja": "ゲームコントローラーを接続すると、TexelはSwitchの映像を画面いっぱいに表示するはずです。一部のゲームでは、代わりに映像の横や下に黒い帯が表示されていました。これはSwitchの画面レイアウトの既知の不具合で、Texel 1.0.6で修正されています。\n\n1.0.6が公開されたら、App StoreでTexelをアップデートしてください。",
+    "ko": "게임 컨트롤러를 연결하면 Texel은 Switch 화면을 전체 화면으로 보여 줘야 합니다. 그런데 일부 게임에서는 화면 옆이나 아래에 검은 띠가 나타났습니다. Switch 화면 레이아웃의 알려진 버그이며, Texel 1.0.6에서 수정됩니다.\n\n1.0.6이 나오면 App Store에서 Texel을 업데이트하세요.",
+    "zh-Hans": "连接游戏手柄后，Texel 应让 Switch 画面占满整个屏幕。但有些游戏的画面旁边或下方出现了黑条。这是 Switch 屏幕布局的已知错误，已在 Texel 1.0.6 中修复。\n\n1.0.6 推出后，请从 App Store 更新 Texel。",
+    "zh-Hant": "連接遊戲控制器後，Texel 應讓 Switch 畫面佔滿整個螢幕。但有些遊戲的畫面旁邊或下方出現了黑條。這是 Switch 螢幕配置的已知錯誤，已在 Texel 1.0.6 中修正。\n\n1.0.6 推出後，請從 App Store 更新 Texel。",
+    "ar": "عند توصيل وحدة تحكم ألعاب، يُفترض أن يمنح Texel صورة Switch الشاشة كلها. لكن بعض الألعاب أظهرت شريطًا أسود بجانب الصورة أو أسفلها بدلًا من ذلك. هذا خطأ معروف في تخطيط شاشة Switch، وقد أُصلح في Texel 1.0.6.\n\nحدّث Texel من App Store عندما يتوفر الإصدار 1.0.6."
+   }
+  },
+  {
+   "id": "vita-missing-function",
+   "console": "vita",
+   "keywords": [
+    "missing function",
+    "needs function",
+    "function 0x",
+    "unimplemented",
+    "nid",
+    "persona 4 golden",
+    "playstation all-stars",
+    "need for speed",
+    "uncharted"
+   ],
+   "title": {
+    "en": "Vita: the game “needs” a missing function",
+    "es": "Vita: el juego “necesita” una función que falta",
+    "pt-BR": "Vita: o jogo “precisa” de uma função que falta",
+    "fr": "Vita : le jeu « a besoin » d’une fonction manquante",
+    "de": "Vita: Das Spiel „braucht“ eine fehlende Funktion",
+    "it": "Vita: il gioco “richiede” una funzione mancante",
+    "ja": "Vita：ゲームに必要な関数がない",
+    "ko": "Vita: 게임에 없는 함수가 필요하다(“needs”)고 나와요",
+    "zh-Hans": "Vita：提示游戏“needs”（需要）一个缺少的函数",
+    "zh-Hant": "Vita：提示遊戲「needs」（需要）一個缺少的函式",
+    "ar": "‏Vita: اللعبة «تحتاج» إلى دالة مفقودة"
+   },
+   "body": {
+    "en": "The game needs a PlayStation Vita system function that Texel doesn’t have yet, so it stops at the start. Your file isn’t the problem.\n\nVita fixes come in later updates. Send it with Report a problem so the game is counted: the functions most games need come first.",
+    "es": "El juego necesita una función del sistema de PlayStation Vita que Texel todavía no tiene, así que se detiene al empezar. Tu archivo no es el problema.\n\nLas correcciones de Vita llegan en próximas actualizaciones. Envíalo con Reportar un problema para que el juego se cuente: primero van las funciones que necesitan más juegos.",
+    "pt-BR": "O jogo precisa de uma função do sistema do PlayStation Vita que o Texel ainda não tem, então ele para logo no início. Seu arquivo não é o problema.\n\nAs correções do Vita vêm em próximas atualizações. Envie com Relatar um problema para que o jogo seja contado: as funções de que mais jogos precisam vêm primeiro.",
+    "fr": "Le jeu a besoin d’une fonction système de la PlayStation Vita que Texel n’a pas encore, donc il s’arrête au démarrage. Votre fichier n’est pas en cause.\n\nLes correctifs Vita arrivent dans les prochaines mises à jour. Envoyez-le avec Signaler un problème pour que le jeu soit compté : les fonctions dont la plupart des jeux ont besoin passent en premier.",
+    "de": "Das Spiel braucht eine Systemfunktion der PlayStation Vita, die Texel noch nicht hat, deshalb stoppt es beim Start. Deine Datei ist nicht das Problem.\n\nVita-Korrekturen kommen in späteren Updates. Schick es über Problem melden, damit das Spiel mitgezählt wird: Die Funktionen, die die meisten Spiele brauchen, kommen zuerst.",
+    "it": "Il gioco richiede una funzione di sistema della PlayStation Vita che Texel non ha ancora, quindi si ferma all’avvio. Il tuo file non è il problema.\n\nLe correzioni per Vita arrivano nei prossimi aggiornamenti. Invialo con Segnala un problema perché il gioco venga contato: le funzioni richieste dalla maggior parte dei giochi vengono prima.",
+    "ja": "このゲームには、Texelがまだ備えていないPlayStation Vitaのシステム関数が必要なため、起動時に止まります。お使いのファイルの問題ではありません。\n\nVitaの修正は今後のアップデートで行います。ゲームが集計されるよう、「問題を報告」から送ってください。多くのゲームが必要とする関数から先に対応します。",
+    "ko": "게임에 Texel에 아직 없는 PlayStation Vita 시스템 함수가 필요해서 시작 단계에서 멈춥니다. 파일의 문제가 아닙니다.\n\nVita 수정은 이후 업데이트에서 이루어집니다. 게임이 집계되도록 문제 보고로 보내 주세요. 가장 많은 게임에 필요한 함수부터 추가합니다.",
+    "zh-Hans": "游戏需要一个 Texel 目前还没有的 PlayStation Vita 系统函数，因此在启动时停止。问题不在你的文件。\n\nVita 的修复会在后续更新中推出。请通过“报告问题”发送，让这款游戏被统计进来：大多数游戏都需要的函数会最先加入。",
+    "zh-Hant": "遊戲需要一個 Texel 目前還沒有的 PlayStation Vita 系統函式，因此在啟動時停止。問題不在你的檔案。\n\nVita 的修正會在之後的更新中推出。請透過「回報問題」傳送，讓這款遊戲被列入統計：大多數遊戲需要的函式會最先加入。",
+    "ar": "تحتاج اللعبة إلى دالة من نظام PlayStation Vita لا يملكها Texel بعد، لذا تتوقف عند البدء. المشكلة ليست في ملفك.\n\nتأتي إصلاحات Vita في تحديثات لاحقة. أرسلها عبر «الإبلاغ عن مشكلة» حتى تُحتسب اللعبة: الدوال التي تحتاجها معظم الألعاب تأتي أولًا."
+   }
+  },
+  {
+   "id": "vita-encrypted",
+   "console": "vita",
+   "keywords": [
+    "encrypted",
+    "eboot.bin",
+    "eboot",
+    "sce_pfs",
+    "pkg",
+    ".pkg",
+    "vpk",
+    "license",
+    "rif",
+    "work.bin",
+    "zrif",
+    "won't start"
+   ],
+   "title": {
+    "en": "Vita: “This Vita game is encrypted” or the game doesn’t start",
+    "es": "Vita: “Este juego de Vita está cifrado” o el juego no arranca",
+    "pt-BR": "Vita: “Este jogo de Vita está criptografado” ou o jogo não abre",
+    "fr": "Vita : « Ce jeu Vita est chiffré » ou le jeu ne démarre pas",
+    "de": "Vita: „Dieses Vita-Spiel ist verschlüsselt“ oder das Spiel startet nicht",
+    "it": "Vita: “Questo gioco Vita è criptato” o il gioco non parte",
+    "ja": "Vita：「このVitaゲームは暗号化されています」と表示される、またはゲームが起動しない",
+    "ko": "Vita: “이 Vita 게임은 암호화되어 있음”이 나오거나 게임이 시작되지 않아요",
+    "zh-Hans": "Vita：提示“此 Vita 游戏已加密”或游戏无法启动",
+    "zh-Hant": "Vita：提示「這款 Vita 遊戲已加密」或遊戲無法啟動",
+    "ar": "‏Vita: «لعبة Vita هذه مشفّرة» أو اللعبة لا تبدأ"
+   },
+   "body": {
+    "en": "Texel plays Vita games from your own Vita as a .vpk, a .zip or .7z archive, or a complete game folder (eboot.bin, sce_sys and all the game’s files together).\n\n- A protected game folder (one with sce_pfs) also needs the game’s license and the keys file from your own Vita. Add the license from the game’s page › Vita options › Add Vita License, and the keys file in Settings › System files › PlayStation Vita.\n- A store package (.pkg) doesn’t open in Texel. It has to be installed on a Vita first.",
+    "es": "Texel ejecuta juegos de tu propia Vita en formato .vpk, en un archivo .zip o .7z, o como una carpeta de juego completa (eboot.bin, sce_sys y todos los archivos del juego juntos).\n\n- Una carpeta de juego protegida (una con sce_pfs) también necesita la licencia del juego y el archivo de claves de tu propia Vita. Agrega la licencia desde la página del juego › Opciones de Vita › Agregar licencia de Vita, y el archivo de claves en Ajustes › Archivos del sistema › PlayStation Vita.\n- Un paquete de la tienda (.pkg) no se abre en Texel. Primero hay que instalarlo en una Vita.",
+    "pt-BR": "O Texel roda jogos do seu próprio Vita como .vpk, como arquivo .zip ou .7z, ou como uma pasta completa do jogo (eboot.bin, sce_sys e todos os arquivos do jogo juntos).\n\n- Uma pasta de jogo protegida (com sce_pfs) também precisa da licença do jogo e do arquivo de chaves do seu próprio Vita. Adicione a licença na página do jogo › Opções do Vita › Adicionar Licença do Vita, e o arquivo de chaves em Ajustes › Arquivos do sistema › PlayStation Vita.\n- Um pacote da loja (.pkg) não abre no Texel. Ele precisa ser instalado em um Vita primeiro.",
+    "fr": "Texel lit les jeux de votre propre Vita au format .vpk, en archive .zip ou .7z, ou sous forme de dossier de jeu complet (eboot.bin, sce_sys et tous les fichiers du jeu ensemble).\n\n- Un dossier de jeu protégé (avec sce_pfs) a aussi besoin de la licence du jeu et du fichier de clés de votre propre Vita. Ajoutez la licence depuis la page du jeu › Options Vita › Ajouter une licence Vita, et le fichier de clés dans Réglages › Fichiers système › PlayStation Vita.\n- Un paquet de la boutique (.pkg) ne s’ouvre pas dans Texel. Il doit d’abord être installé sur une Vita.",
+    "de": "Texel spielt Vita-Spiele von deiner eigenen Vita als .vpk, als .zip- oder .7z-Archiv oder als vollständigen Spielordner (eboot.bin, sce_sys und alle Dateien des Spiels zusammen).\n\n- Ein geschützter Spielordner (einer mit sce_pfs) braucht zusätzlich die Lizenz des Spiels und die Schlüsseldatei von deiner eigenen Vita. Füge die Lizenz über die Seite des Spiels › Vita-Optionen › Vita-Lizenz hinzufügen hinzu und die Schlüsseldatei unter Einstellungen › Systemdateien › PlayStation Vita.\n- Ein Store-Paket (.pkg) lässt sich in Texel nicht öffnen. Es muss zuerst auf einer Vita installiert werden.",
+    "it": "Texel avvia i giochi Vita della tua Vita come .vpk, come archivio .zip o .7z, o come cartella completa del gioco (eboot.bin, sce_sys e tutti i file del gioco insieme).\n\n- Una cartella di gioco protetta (con sce_pfs) richiede anche la licenza del gioco e il file delle chiavi della tua Vita. Aggiungi la licenza dalla pagina del gioco › Opzioni Vita › Aggiungi licenza Vita, e il file delle chiavi in Impostazioni › File di sistema › PlayStation Vita.\n- Un pacchetto dello store (.pkg) non si apre in Texel. Va prima installato su una Vita.",
+    "ja": "Texelでは、ご自身のVitaのゲームを.vpk、.zipまたは.7zのアーカイブ、またはゲームの完全なフォルダ（eboot.bin、sce_sys、ゲームのすべてのファイルをまとめたもの）として遊べます。\n\n- 保護されたゲームフォルダ（sce_pfsがあるもの）には、ゲームのライセンスと、ご自身のVitaのキーファイルも必要です。ライセンスはゲームのページ ›「Vitaオプション」›「Vitaのライセンスを追加」から、キーファイルは「設定」›「システムファイル」›「PlayStation Vita」で追加してください。\n- ストアのパッケージ（.pkg）はTexelでは開けません。先にVitaにインストールする必要があります。",
+    "ko": "Texel은 본인 Vita의 Vita 게임을 .vpk, .zip 또는 .7z 압축 파일, 또는 완전한 게임 폴더(eboot.bin, sce_sys와 게임의 모든 파일이 함께 있는 폴더)로 실행합니다.\n\n- 보호된 게임 폴더(sce_pfs가 있는 폴더)에는 본인 Vita의 게임 라이선스와 키 파일도 필요합니다. 라이선스는 게임 페이지 › Vita 옵션 › Vita 라이선스 추가에서, 키 파일은 설정 › 시스템 파일 › PlayStation Vita에서 추가하세요.\n- 스토어 패키지(.pkg)는 Texel에서 열리지 않습니다. 먼저 Vita에 설치해야 합니다.",
+    "zh-Hans": "Texel 可以运行来自你自己 Vita 的游戏，格式为 .vpk、.zip 或 .7z 压缩包，或完整的游戏文件夹（eboot.bin、sce_sys 和游戏的所有文件放在一起）。\n\n- 受保护的游戏文件夹（含有 sce_pfs）还需要来自你自己 Vita 的游戏许可证和密钥文件。请在游戏页面的“Vita 选项 › 添加 Vita 许可证”中添加许可证，在“设置 › 系统文件 › PlayStation Vita”中添加密钥文件。\n- 商店安装包（.pkg）无法在 Texel 中打开，必须先安装到 Vita 上。",
+    "zh-Hant": "Texel 可以執行來自你自己 Vita 的遊戲，格式為 .vpk、.zip 或 .7z 壓縮檔，或完整的遊戲資料夾（eboot.bin、sce_sys 和遊戲的所有檔案放在一起）。\n\n- 受保護的遊戲資料夾（含有 sce_pfs）還需要來自你自己 Vita 的遊戲授權和金鑰檔案。請在遊戲頁面的「Vita 選項 › 加入 Vita 授權」中加入授權，在「設定 › 系統檔案 › PlayStation Vita」中加入金鑰檔案。\n- 商店套件（.pkg）無法在 Texel 中打開，必須先安裝到 Vita 上。",
+    "ar": "يشغّل Texel ألعاب Vita المأخوذة من جهاز Vita الخاص بك كملف ‎.vpk، أو أرشيف ‎.zip أو ‎.7z، أو مجلد لعبة كامل (eboot.bin وsce_sys وكل ملفات اللعبة معًا).\n\n- يحتاج مجلد اللعبة المحمية (الذي يحتوي على sce_pfs) أيضًا إلى ترخيص اللعبة وملف المفاتيح من جهاز Vita الخاص بك. أضف الترخيص من صفحة اللعبة › خيارات Vita › إضافة ترخيص Vita، وملف المفاتيح في الإعدادات › ملفات النظام › PlayStation Vita.\n- حزمة المتجر (‎.pkg) لا تُفتح في Texel. يجب تثبيتها على جهاز Vita أولًا."
+   }
+  },
+  {
+   "id": "n3ds-cia",
+   "console": "n3ds",
+   "keywords": [
+    ".cia",
+    "cia",
+    "can't open",
+    "this kind of 3ds file",
+    "aes_keys.txt",
+    "seed",
+    "update",
+    "dlc",
+    "dsiware",
+    "encrypted",
+    "decrypted cia",
+    "changed with computer tools"
+   ],
+   "title": {
+    "en": "3DS: a .cia file doesn’t open",
+    "es": "3DS: un archivo .cia no se abre",
+    "pt-BR": "3DS: um arquivo .cia não abre",
+    "fr": "3DS : un fichier .cia ne s’ouvre pas",
+    "de": "3DS: Eine .cia-Datei öffnet sich nicht",
+    "it": "3DS: un file .cia non si apre",
+    "ja": "3DS：.ciaファイルが開かない",
+    "ko": "3DS: .cia 파일이 열리지 않아요",
+    "zh-Hans": "3DS：.cia 文件无法打开",
+    "zh-Hant": "3DS：.cia 檔案無法打開",
+    "ar": "‏3DS: ملف ‎.cia لا يُفتح"
+   },
+   "body": {
+    "en": "Texel opens 3DS games as .3ds, .cci, .cxi and most .cia files. If a .cia doesn’t open:\n\n- Import the game itself first. An update, DLC or DSiWare .cia isn’t a game on its own; add it after the game.\n- Encrypted games need the keys file from your own 3DS (aes_keys.txt), and some eShop games also need their seed file. Add both in Settings › System files › Nintendo 3DS.\n- A .cia that is no longer encrypted (changed with computer tools) opens too: the first time you press Play, Texel turns it into a game file, once. If Texel says the .cia is damaged, copy the game again, or dump it again from your own cartridge or console.\n- Other messages are explained in “3DS: a game doesn’t start”.",
+    "es": "Texel abre juegos de 3DS en formato .3ds, .cci, .cxi y la mayoría de los archivos .cia. Si un .cia no se abre:\n\n- Primero importa el juego en sí. Un .cia de actualización, DLC o DSiWare no es un juego por sí solo; agrégalo después del juego.\n- Los juegos cifrados necesitan el archivo de claves de tu propia 3DS (aes_keys.txt), y algunos juegos de la eShop también necesitan su archivo de semilla. Agrega ambos en Ajustes › Archivos del sistema › Nintendo 3DS.\n- Un .cia que ya no está cifrado (modificado con herramientas de computadora) también se abre: la primera vez que tocas Jugar, Texel lo convierte en un archivo de juego, una sola vez. Si Texel dice que el .cia está dañado, copia el juego de nuevo o vuelve a volcarlo desde tu propio cartucho o consola.\n- Los demás mensajes se explican en “3DS: un juego no se inicia”.",
+    "pt-BR": "O Texel abre jogos de 3DS em .3ds, .cci, .cxi e na maioria dos arquivos .cia. Se um .cia não abrir:\n\n- Importe primeiro o próprio jogo. Um .cia de atualização, DLC ou DSiWare não é um jogo por si só; adicione-o depois do jogo.\n- Jogos criptografados precisam do arquivo de chaves do seu próprio 3DS (aes_keys.txt), e alguns jogos da eShop também precisam do arquivo de seed. Adicione os dois em Ajustes › Arquivos do sistema › Nintendo 3DS.\n- Um .cia que não está mais criptografado (alterado com ferramentas de computador) também abre: na primeira vez que você toca em Jogar, o Texel o transforma em um arquivo de jogo, uma única vez. Se o Texel disser que o .cia está danificado, copie o jogo de novo ou faça o dump de novo a partir do seu próprio cartucho ou console.\n- As outras mensagens são explicadas em “3DS: um jogo não inicia”.",
+    "fr": "Texel ouvre les jeux 3DS aux formats .3ds, .cci, .cxi et la plupart des fichiers .cia. Si un .cia ne s’ouvre pas :\n\n- Importez d’abord le jeu lui-même. Un .cia de mise à jour, de DLC ou de DSiWare n’est pas un jeu à lui seul ; ajoutez-le après le jeu.\n- Les jeux chiffrés ont besoin du fichier de clés de votre propre 3DS (aes_keys.txt), et certains jeux de l’eShop aussi de leur fichier seed. Ajoutez les deux dans Réglages › Fichiers système › Nintendo 3DS.\n- Un .cia qui n’est plus chiffré (modifié avec des outils informatiques) s’ouvre aussi : la première fois que vous touchez Jouer, Texel le transforme en fichier de jeu, une seule fois. Si Texel indique que le .cia est endommagé, copiez à nouveau le jeu, ou refaites-en le dump depuis votre propre cartouche ou console.\n- Les autres messages sont expliqués dans « 3DS : un jeu ne démarre pas ».",
+    "de": "Texel öffnet 3DS-Spiele als .3ds, .cci, .cxi und die meisten .cia-Dateien. Wenn sich eine .cia nicht öffnet:\n\n- Importiere zuerst das Spiel selbst. Eine Update-, DLC- oder DSiWare-.cia ist kein eigenständiges Spiel; füge sie nach dem Spiel hinzu.\n- Verschlüsselte Spiele brauchen die Schlüsseldatei von deinem eigenen 3DS (aes_keys.txt), manche eShop-Spiele zusätzlich ihre Seed-Datei. Füge beides unter Einstellungen › Systemdateien › Nintendo 3DS hinzu.\n- Eine .cia, die nicht mehr verschlüsselt ist (mit Computerprogrammen verändert), öffnet sich auch: Beim ersten Tippen auf „Spielen“ wandelt Texel sie einmalig in eine Spieldatei um. Meldet Texel, dass die .cia beschädigt ist, kopiere das Spiel erneut oder erstelle einen neuen Dump von deinem eigenen Modul oder deiner Konsole.\n- Die übrigen Meldungen erklärt „3DS: Ein Spiel startet nicht“.",
+    "it": "Texel apre i giochi 3DS in formato .3ds, .cci, .cxi e la maggior parte dei file .cia. Se un .cia non si apre:\n\n- Importa prima il gioco stesso. Un .cia di aggiornamento, DLC o DSiWare non è un gioco a sé; aggiungilo dopo il gioco.\n- I giochi crittografati richiedono il file delle chiavi della tua 3DS (aes_keys.txt), e alcuni giochi dell’eShop anche il loro file seed. Aggiungili entrambi in Impostazioni › File di sistema › Nintendo 3DS.\n- Anche un .cia non più crittografato (modificato con programmi per computer) si apre: la prima volta che tocchi Gioca, Texel lo trasforma in un file di gioco, una sola volta. Se Texel dice che il .cia è danneggiato, copia di nuovo il gioco o rifanne il dump dalla tua cartuccia o console.\n- Gli altri messaggi sono spiegati in “3DS: un gioco non si avvia”.",
+    "ja": "Texelは3DSのゲームを.3ds、.cci、.cxi、およびほとんどの.ciaファイルで開けます。.ciaが開かない場合は、次を確認してください。\n\n- まずゲーム本体を読み込んでください。アップデート、DLC、DSiWareの.ciaは、それだけではゲームになりません。ゲームのあとに追加してください。\n- 暗号化されたゲームには、ご自身の3DSのキーファイル（aes_keys.txt）が必要です。一部のニンテンドーeショップのゲームには、シードファイルも必要です。どちらも「設定」›「システムファイル」›「Nintendo 3DS」で追加してください。\n- 暗号化されていない.cia（パソコンのツールで変更されたもの）も開けます。最初に「プレイ」を押したときに、Texelが一度だけゲームファイルに変換します。.ciaが破損していると表示された場合は、ゲームをもう一度コピーするか、ご自身のカートリッジや本体から吸い出し直してください。\n- そのほかのメッセージは「3DS：ゲームが始まらない」で説明しています。",
+    "ko": "Texel은 3DS 게임을 .3ds, .cci, .cxi 파일과 대부분의 .cia 파일로 엽니다. .cia가 열리지 않는다면:\n\n- 먼저 게임 본편을 가져오세요. 업데이트, DLC, DSiWare .cia는 그 자체로는 게임이 아니므로 게임을 추가한 다음에 추가하세요.\n- 암호화된 게임에는 본인 3DS의 키 파일(aes_keys.txt)이 필요하고, 일부 eShop 게임은 시드 파일도 필요합니다. 둘 다 설정 › 시스템 파일 › Nintendo 3DS에서 추가하세요.\n- 더 이상 암호화되어 있지 않은 .cia(컴퓨터 도구로 변경한 파일)도 열립니다. 처음 플레이를 누르면 Texel이 한 번만 게임 파일로 바꿉니다. Texel이 .cia가 손상되었다고 하면 게임을 다시 복사하거나 본인 카트리지나 콘솔에서 다시 덤프하세요.\n- 다른 메시지는 “3DS: 게임이 시작되지 않아요”에서 설명합니다.",
+    "zh-Hans": "Texel 可以打开 .3ds、.cci、.cxi 格式和大多数 .cia 格式的 3DS 游戏。如果某个 .cia 无法打开：\n\n- 先导入游戏本身。更新、DLC 或 DSiWare 的 .cia 本身并不是游戏，请在添加游戏之后再添加。\n- 加密的游戏需要来自你自己 3DS 的密钥文件（aes_keys.txt），有些 eShop 游戏还需要它们的 seed 文件。请在“设置 › 系统文件 › Nintendo 3DS”中添加。\n- 不再加密的 .cia（用电脑工具修改过的）也能打开：第一次轻点“开始游戏”时，Texel 会将其一次性转换为游戏文件。如果 Texel 提示 .cia 已损坏，请重新复制游戏，或从你自己的卡带或主机重新转储。\n- 其他提示请参阅“3DS：游戏无法启动”。",
+    "zh-Hant": "Texel 可以打開 .3ds、.cci、.cxi 格式和大多數 .cia 格式的 3DS 遊戲。如果某個 .cia 無法打開：\n\n- 先匯入遊戲本身。更新檔、DLC 或 DSiWare 的 .cia 本身並不是遊戲，請在加入遊戲之後再加入。\n- 加密的遊戲需要來自你自己 3DS 的金鑰檔案（aes_keys.txt），有些 eShop 遊戲還需要它們的 seed 檔案。請在「設定 › 系統檔案 › Nintendo 3DS」中加入。\n- 不再加密的 .cia（用電腦工具修改過的）也能打開：第一次點一下「遊玩」時，Texel 會將其一次性轉換為遊戲檔案。如果 Texel 提示 .cia 已損毀，請重新複製遊戲，或從你自己的卡帶或主機重新傾印。\n- 其他提示請參閱「3DS：遊戲無法啟動」。",
+    "ar": "يفتح Texel ألعاب 3DS بصيغ ‎.3ds و.cci و.cxi ومعظم ملفات ‎.cia. إذا لم يُفتح ملف ‎.cia:\n\n- استورد اللعبة نفسها أولًا. ملف ‎.cia الخاص بتحديث أو DLC أو DSiWare ليس لعبة بمفرده؛ أضفه بعد اللعبة.\n- تحتاج الألعاب المشفّرة إلى ملف المفاتيح من جهاز 3DS الخاص بك (aes_keys.txt)، وتحتاج بعض ألعاب eShop أيضًا إلى ملف seed الخاص بها. أضف الاثنين في الإعدادات › ملفات النظام › Nintendo 3DS.\n- ملف ‎.cia الذي لم يعد مشفّرًا (عُدِّل بأدوات الكمبيوتر) يُفتح أيضًا: في أول مرة تضغط فيها على «تشغيل»، يحوّله Texel إلى ملف لعبة، مرة واحدة فقط. إذا قال Texel إن ملف ‎.cia تالف، فانسخ اللعبة مرة أخرى، أو استخرجها مرة أخرى من خرطوشتك أو جهازك.\n- الرسائل الأخرى مشروحة في «3DS: لعبة لا تبدأ»."
+   }
+  },
+  {
+   "id": "n3ds-errors",
+   "console": "n3ds",
+   "keywords": [
+    "the core couldn't open this game",
+    "couldn't start",
+    "doesn't start",
+    "won't start",
+    "3ds error",
+    "encrypted",
+    "incomplete",
+    "damaged",
+    "update",
+    "dlc",
+    "virtual console",
+    "3dsx"
+   ],
+   "title": {
+    "en": "3DS: a game doesn’t start",
+    "es": "3DS: un juego no se inicia",
+    "pt-BR": "3DS: um jogo não inicia",
+    "fr": "3DS : un jeu ne démarre pas",
+    "de": "3DS: Ein Spiel startet nicht",
+    "it": "3DS: un gioco non si avvia",
+    "ja": "3DS：ゲームが始まらない",
+    "ko": "3DS: 게임이 시작되지 않아요",
+    "zh-Hans": "3DS：游戏无法启动",
+    "zh-Hant": "3DS：遊戲無法啟動",
+    "ar": "‏3DS: لعبة لا تبدأ"
+   },
+   "body": {
+    "en": "Texel opens 3DS games as .3ds, .cci, .cxi and .cia files, and homebrew as .3dsx. If a game doesn’t start, the message says why:\n\n- “This 3DS game is encrypted”: add aes_keys.txt from your own 3DS in Settings › System files › Nintendo 3DS, then press Play. Texel prepares the game once and starts it. Some eShop games also need their seed file.\n- “This file is an update, DLC or other data”: import the game itself first, then add the update or DLC. Texel adds it to its game instead of showing it in the library.\n- “This game’s file is incomplete or damaged” or “This 3DS file is damaged or isn’t a game”: the copy was cut short or changed. In the Files app, make sure the file is downloaded to the device (a game is hundreds of MB), then copy the game again, or dump it again from your own cartridge or console, and import it.\n- “Texel couldn’t read this game’s file”: delete the game from your library and import it again.\n- “This file isn’t a 3DS game Texel can open”: import the game as a .3ds, .cci, .cxi, .cia or .3dsx file.\n- “This is a Game Boy Advance Virtual Console game”: the 3DS core can’t run these. Play the Game Boy Advance game itself in Texel.\n- “The graphics couldn’t start for this game”: quit and reopen Texel, then try again.\n- A message with an error number: import the game again. If it still doesn’t start, tap Send report on the message.",
+    "es": "Texel abre juegos de 3DS en archivos .3ds, .cci, .cxi y .cia, y homebrew en .3dsx. Si un juego no se inicia, el mensaje dice por qué:\n\n- “Este juego de 3DS está cifrado”: agrega el aes_keys.txt de tu propia 3DS en Ajustes › Archivos del sistema › Nintendo 3DS y toca Jugar. Texel prepara el juego una sola vez y lo inicia. Algunos juegos de la eShop también necesitan su archivo de semilla.\n- “Este archivo es una actualización, un DLC u otros datos”: importa primero el juego en sí y luego agrega la actualización o el DLC. Texel lo añade a su juego en lugar de mostrarlo en la biblioteca.\n- “El archivo de este juego está incompleto o dañado” o “Este archivo de 3DS está dañado o no es un juego”: la copia quedó cortada o se modificó. En la app Archivos, asegúrate de que el archivo esté descargado en el dispositivo (un juego ocupa cientos de MB) y luego copia el juego de nuevo, o vuelve a volcarlo desde tu propio cartucho o consola, e impórtalo.\n- “Texel no pudo leer el archivo de este juego”: elimina el juego de tu biblioteca e impórtalo de nuevo.\n- “Este archivo no es un juego de 3DS que Texel pueda abrir”: importa el juego como archivo .3ds, .cci, .cxi, .cia o .3dsx.\n- “Este es un juego de Game Boy Advance de la Consola Virtual”: el núcleo de 3DS no puede ejecutarlos. Juega el propio juego de Game Boy Advance en Texel.\n- “Los gráficos no pudieron iniciarse para este juego”: cierra y vuelve a abrir Texel, y vuelve a intentarlo.\n- Un mensaje con un número de error: importa el juego de nuevo. Si sigue sin iniciarse, toca Enviar informe en el mensaje.",
+    "pt-BR": "O Texel abre jogos de 3DS em arquivos .3ds, .cci, .cxi e .cia, e homebrew em .3dsx. Se um jogo não iniciar, a mensagem diz o motivo:\n\n- “Este jogo de 3DS está criptografado”: adicione o aes_keys.txt do seu próprio 3DS em Ajustes › Arquivos do sistema › Nintendo 3DS e toque em Jogar. O Texel prepara o jogo uma única vez e o inicia. Alguns jogos da eShop também precisam do arquivo de seed.\n- “Este arquivo é uma atualização, DLC ou outros dados”: importe primeiro o próprio jogo e depois adicione a atualização ou a DLC. O Texel a adiciona ao jogo em vez de mostrá-la na biblioteca.\n- “O arquivo deste jogo está incompleto ou danificado” ou “Este arquivo de 3DS está danificado ou não é um jogo”: a cópia ficou cortada ou foi alterada. No app Arquivos, confira se o arquivo foi baixado para o aparelho (um jogo tem centenas de MB), depois copie o jogo de novo, ou faça o dump de novo a partir do seu próprio cartucho ou console, e importe-o.\n- “O Texel não conseguiu ler o arquivo deste jogo”: apague o jogo da sua biblioteca e importe-o de novo.\n- “Este arquivo não é um jogo de 3DS que o Texel consiga abrir”: importe o jogo como arquivo .3ds, .cci, .cxi, .cia ou .3dsx.\n- “Este é um jogo de Game Boy Advance do Virtual Console”: o núcleo de 3DS não consegue rodá-los. Jogue o próprio jogo de Game Boy Advance no Texel.\n- “Os gráficos não puderam iniciar para este jogo”: feche e abra o Texel de novo e tente outra vez.\n- Uma mensagem com um número de erro: importe o jogo de novo. Se ainda assim não iniciar, toque em Enviar relatório na mensagem.",
+    "fr": "Texel ouvre les jeux 3DS en fichiers .3ds, .cci, .cxi et .cia, et le homebrew en .3dsx. Si un jeu ne démarre pas, le message indique pourquoi :\n\n- « Ce jeu 3DS est chiffré » : ajoutez le fichier aes_keys.txt de votre propre 3DS dans Réglages › Fichiers système › Nintendo 3DS, puis touchez Jouer. Texel prépare le jeu une seule fois et le lance. Certains jeux de l’eShop ont aussi besoin de leur fichier seed.\n- « Ce fichier est une mise à jour, un DLC ou d’autres données » : importez d’abord le jeu lui-même, puis ajoutez la mise à jour ou le DLC. Texel l’ajoute à son jeu au lieu de l’afficher dans la bibliothèque.\n- « Le fichier de ce jeu est incomplet ou endommagé » ou « Ce fichier 3DS est endommagé ou n’est pas un jeu » : la copie a été coupée ou modifiée. Dans l’app Fichiers, vérifiez que le fichier est téléchargé sur l’appareil (un jeu pèse des centaines de Mo), puis copiez à nouveau le jeu, ou refaites-en le dump depuis votre propre cartouche ou console, et importez-le.\n- « Texel n’a pas pu lire le fichier de ce jeu » : supprimez le jeu de votre bibliothèque, puis importez-le à nouveau.\n- « Ce fichier n’est pas un jeu 3DS que Texel peut ouvrir » : importez le jeu en fichier .3ds, .cci, .cxi, .cia ou .3dsx.\n- « C’est un jeu Game Boy Advance de la Console virtuelle » : le cœur 3DS ne peut pas les exécuter. Jouez au jeu Game Boy Advance lui-même dans Texel.\n- « Les graphismes n’ont pas pu démarrer pour ce jeu » : quittez et rouvrez Texel, puis réessayez.\n- Un message avec un numéro d’erreur : importez à nouveau le jeu. S’il ne démarre toujours pas, touchez Envoyer le rapport sur le message.",
+    "de": "Texel öffnet 3DS-Spiele als .3ds-, .cci-, .cxi- und .cia-Dateien und Homebrew als .3dsx. Wenn ein Spiel nicht startet, sagt die Meldung, warum:\n\n- „Dieses 3DS-Spiel ist verschlüsselt“: Füge die aes_keys.txt von deinem eigenen 3DS unter Einstellungen › Systemdateien › Nintendo 3DS hinzu und tippe auf „Spielen“. Texel bereitet das Spiel einmalig vor und startet es. Manche eShop-Spiele brauchen zusätzlich ihre Seed-Datei.\n- „Diese Datei ist ein Update, ein DLC oder andere Daten“: Importiere zuerst das Spiel selbst und füge dann das Update oder den DLC hinzu. Texel fügt es seinem Spiel hinzu, statt es in der Bibliothek zu zeigen.\n- „Die Datei dieses Spiels ist unvollständig oder beschädigt“ oder „Diese 3DS-Datei ist beschädigt oder kein Spiel“: Die Kopie wurde abgeschnitten oder verändert. Prüfe in der Dateien-App, ob die Datei auf das Gerät geladen ist (ein Spiel ist Hunderte MB groß), kopiere das Spiel dann erneut oder erstelle einen neuen Dump von deinem eigenen Modul oder deiner Konsole und importiere es.\n- „Texel konnte die Datei dieses Spiels nicht lesen“: Lösche das Spiel aus deiner Bibliothek und importiere es erneut.\n- „Diese Datei ist kein 3DS-Spiel, das Texel öffnen kann“: Importiere das Spiel als .3ds-, .cci-, .cxi-, .cia- oder .3dsx-Datei.\n- „Das ist ein Game Boy Advance-Spiel der Virtual Console“: Der 3DS-Kern kann diese nicht ausführen. Spiele das Game Boy Advance-Spiel selbst in Texel.\n- „Die Grafik konnte für dieses Spiel nicht starten“: Beende Texel, öffne es erneut und versuch es noch einmal.\n- Eine Meldung mit einer Fehlernummer: Importiere das Spiel erneut. Wenn es dann immer noch nicht startet, tippe in der Meldung auf „Bericht senden“.",
+    "it": "Texel apre i giochi 3DS come file .3ds, .cci, .cxi e .cia, e l’homebrew come .3dsx. Se un gioco non si avvia, il messaggio dice perché:\n\n- “Questo gioco 3DS è crittografato”: aggiungi il file aes_keys.txt della tua 3DS in Impostazioni › File di sistema › Nintendo 3DS, poi tocca Gioca. Texel prepara il gioco una sola volta e lo avvia. Alcuni giochi dell’eShop richiedono anche il loro file seed.\n- “Questo file è un aggiornamento, un DLC o altri dati”: importa prima il gioco stesso, poi aggiungi l’aggiornamento o il DLC. Texel lo aggiunge al suo gioco invece di mostrarlo nella libreria.\n- “Il file di questo gioco è incompleto o danneggiato” o “Questo file 3DS è danneggiato o non è un gioco”: la copia è stata interrotta o modificata. Nell’app File, controlla che il file sia scaricato sul dispositivo (un gioco occupa centinaia di MB), poi copia di nuovo il gioco, o rifanne il dump dalla tua cartuccia o console, e importalo.\n- “Texel non è riuscito a leggere il file di questo gioco”: elimina il gioco dalla libreria e importalo di nuovo.\n- “Questo file non è un gioco 3DS che Texel può aprire”: importa il gioco come file .3ds, .cci, .cxi, .cia o .3dsx.\n- “Questo è un gioco Game Boy Advance della Virtual Console”: il core del 3DS non può eseguirli. Gioca al gioco Game Boy Advance stesso in Texel.\n- “La grafica non è riuscita ad avviarsi per questo gioco”: chiudi e riapri Texel, poi riprova.\n- Un messaggio con un numero di errore: importa di nuovo il gioco. Se ancora non parte, tocca Invia rapporto nel messaggio.",
+    "ja": "Texelは3DSのゲームを.3ds、.cci、.cxi、.ciaファイルで、自作ソフトを.3dsxで開けます。ゲームが始まらない場合は、メッセージに理由が表示されます。\n\n- 「この3DSのゲームは暗号化されています」：ご自身の3DSのaes_keys.txtを「設定」›「システムファイル」›「Nintendo 3DS」で追加して、「プレイ」を押してください。Texelがゲームを一度だけ準備して開始します。一部のニンテンドーeショップのゲームには、シードファイルも必要です。\n- 「このファイルはアップデート、DLC、またはその他のデータで…」：先にゲーム本体を読み込んでから、アップデートやDLCを追加してください。Texelはそれをライブラリに表示せず、ゲームに追加します。\n- 「このゲームのファイルは不完全か破損しています」または「この3DSファイルは破損しているか、ゲームではありません」：コピーが途中で切れたか、変更されています。「ファイル」アプリでファイルがデバイスにダウンロード済みか確認し（ゲームは数百MBあります）、ゲームをもう一度コピーするか、ご自身のカートリッジや本体から吸い出し直して読み込んでください。\n- 「Texelはこのゲームのファイルを読み込めませんでした」：ライブラリからゲームを削除して、もう一度読み込んでください。\n- 「このファイルはTexelで開ける3DSのゲームではありません」：ゲームを.3ds、.cci、.cxi、.cia、.3dsxのいずれかのファイルで読み込んでください。\n- 「これはバーチャルコンソールのゲームボーイアドバンスのゲームで…」：3DSのコアでは動かせません。ゲームボーイアドバンスのゲームそのものをTexelで遊んでください。\n- 「このゲームのグラフィックを開始できませんでした」：Texelを終了して開き直してから、もう一度お試しください。\n- エラー番号のあるメッセージ：ゲームをもう一度読み込んでください。それでも始まらない場合は、メッセージの「レポートを送信」をタップしてください。",
+    "ko": "Texel은 3DS 게임을 .3ds, .cci, .cxi, .cia 파일로, 홈브루를 .3dsx로 엽니다. 게임이 시작되지 않으면 메시지가 이유를 알려 줍니다.\n\n- “이 3DS 게임은 암호화되어 있습니다”: 본인 3DS의 aes_keys.txt를 설정 › 시스템 파일 › Nintendo 3DS에서 추가한 다음 플레이를 누르세요. Texel이 게임을 한 번만 준비하고 시작합니다. 일부 eShop 게임은 시드 파일도 필요합니다.\n- “이 파일은 게임 본편이 아니라 업데이트, DLC 또는 기타 데이터입니다”: 게임 본편을 먼저 가져온 다음 업데이트나 DLC를 추가하세요. Texel은 그것을 보관함에 표시하지 않고 해당 게임에 추가합니다.\n- “이 게임의 파일이 불완전하거나 손상되었습니다” 또는 “이 3DS 파일은 손상되었거나 게임이 아닙니다”: 복사본이 중간에 끊겼거나 변경되었습니다. 파일 앱에서 파일이 기기에 다운로드되었는지 확인한 다음(게임은 수백 MB입니다), 게임을 다시 복사하거나 본인 카트리지나 콘솔에서 다시 덤프해서 가져오세요.\n- “Texel이 이 게임의 파일을 읽을 수 없습니다”: 보관함에서 게임을 삭제한 다음 다시 가져오세요.\n- “이 파일은 Texel이 열 수 있는 3DS 게임이 아닙니다”: 게임을 .3ds, .cci, .cxi, .cia 또는 .3dsx 파일로 가져오세요.\n- “버추얼 콘솔용 게임보이 어드밴스 게임이라…”: 3DS 코어로는 실행할 수 없습니다. 게임보이 어드밴스 게임 자체를 Texel에서 플레이하세요.\n- “이 게임의 그래픽을 시작할 수 없습니다”: Texel을 종료했다가 다시 연 뒤 다시 시도하세요.\n- 오류 번호가 있는 메시지: 게임을 다시 가져오세요. 그래도 시작되지 않으면 메시지에서 보고서 보내기를 탭하세요.",
+    "zh-Hans": "Texel 可以打开 .3ds、.cci、.cxi 和 .cia 格式的 3DS 游戏，以及 .3dsx 格式的自制软件。如果游戏无法启动，提示会说明原因：\n\n- “此 3DS 游戏已加密”：请在“设置 › 系统文件 › Nintendo 3DS”中添加来自你自己 3DS 的 aes_keys.txt，然后轻点“开始游戏”。Texel 会一次性准备好游戏并启动。有些 eShop 游戏还需要它们的 seed 文件。\n- “此文件是更新、DLC 或其他数据”：请先导入游戏本身，然后再添加更新或 DLC。Texel 会把它添加到对应的游戏，而不是显示在游戏库中。\n- “此游戏的文件不完整或已损坏”或“此 3DS 文件已损坏或不是游戏”：副本被截断或被修改过。请在“文件”App 中确认文件已下载到设备上（一款游戏有几百 MB），然后重新复制游戏，或从你自己的卡带或主机重新转储，再导入。\n- “Texel 无法读取此游戏的文件”：请从游戏库中删除该游戏，然后重新导入。\n- “此文件不是 Texel 能打开的 3DS 游戏”：请以 .3ds、.cci、.cxi、.cia 或 .3dsx 文件导入游戏。\n- “这是 Virtual Console 上的 Game Boy Advance 游戏”：3DS 核心无法运行这类游戏。请在 Texel 中游玩 Game Boy Advance 游戏本身。\n- “此游戏的图形无法启动”：请退出并重新打开 Texel，然后再试一次。\n- 带有错误编号的提示：请重新导入游戏。如果仍无法启动，请轻点提示中的“发送报告”。",
+    "zh-Hant": "Texel 可以打開 .3ds、.cci、.cxi 和 .cia 格式的 3DS 遊戲，以及 .3dsx 格式的自製軟體。如果遊戲無法啟動，提示會說明原因：\n\n- 「這款 3DS 遊戲已加密」：請在「設定 › 系統檔案 › Nintendo 3DS」中加入來自你自己 3DS 的 aes_keys.txt，然後點一下「遊玩」。Texel 會一次性準備好遊戲並啟動。有些 eShop 遊戲還需要它們的 seed 檔案。\n- 「這個檔案是更新檔、DLC 或其他資料」：請先匯入遊戲本身，然後再加入更新檔或 DLC。Texel 會把它加入對應的遊戲，而不是顯示在遊戲庫中。\n- 「這款遊戲的檔案不完整或已損毀」或「這個 3DS 檔案已損毀或不是遊戲」：副本被截斷或被修改過。請在「檔案」App 中確認檔案已下載到裝置上（一款遊戲有幾百 MB），然後重新複製遊戲，或從你自己的卡帶或主機重新傾印，再匯入。\n- 「Texel 無法讀取這款遊戲的檔案」：請從遊戲庫中刪除該遊戲，然後重新匯入。\n- 「這個檔案不是 Texel 能打開的 3DS 遊戲」：請以 .3ds、.cci、.cxi、.cia 或 .3dsx 檔案匯入遊戲。\n- 「這是 Virtual Console 上的 Game Boy Advance 遊戲」：3DS 核心無法執行這類遊戲。請在 Texel 中遊玩 Game Boy Advance 遊戲本身。\n- 「這款遊戲的圖形無法啟動」：請結束並重新打開 Texel，然後再試一次。\n- 帶有錯誤編號的提示：請重新匯入遊戲。如果仍無法啟動，請點一下提示中的「傳送報告」。",
+    "ar": "يفتح Texel ألعاب 3DS بصيغ ‎.3ds و.cci و.cxi و.cia، وألعاب homebrew بصيغة ‎.3dsx. إذا لم تبدأ لعبة، فالرسالة توضّح السبب:\n\n- «لعبة 3DS هذه مشفّرة»: أضف aes_keys.txt من جهاز 3DS الخاص بك في الإعدادات › ملفات النظام › Nintendo 3DS، ثم اضغط على «تشغيل». يجهّز Texel اللعبة مرة واحدة ويبدؤها. تحتاج بعض ألعاب eShop أيضًا إلى ملف seed الخاص بها.\n- «هذا الملف تحديث أو DLC أو بيانات أخرى»: استورد اللعبة نفسها أولًا، ثم أضف التحديث أو DLC. يضيفه Texel إلى لعبته بدلًا من عرضه في المكتبة.\n- «ملف هذه اللعبة غير مكتمل أو تالف» أو «ملف 3DS هذا تالف أو ليس لعبة»: النسخة ناقصة أو معدّلة. في تطبيق الملفات، تأكد من أن الملف منزّل على الجهاز (حجم اللعبة مئات الميغابايت)، ثم انسخ اللعبة مرة أخرى، أو استخرجها مرة أخرى من خرطوشتك أو جهازك، واستوردها.\n- «تعذّر على Texel قراءة ملف هذه اللعبة»: احذف اللعبة من مكتبتك واستوردها مرة أخرى.\n- «هذا الملف ليس لعبة 3DS يمكن لـ Texel فتحها»: استورد اللعبة كملف ‎.3ds أو ‎.cci أو ‎.cxi أو ‎.cia أو ‎.3dsx.\n- «هذه لعبة Game Boy Advance من Virtual Console»: لا تستطيع نواة 3DS تشغيل هذه الألعاب. شغّل لعبة Game Boy Advance نفسها في Texel.\n- «تعذّر بدء الرسومات لهذه اللعبة»: أغلق Texel وأعد فتحه، ثم حاول مرة أخرى.\n- رسالة فيها رقم خطأ: استورد اللعبة مرة أخرى. إذا لم تبدأ بعد ذلك، فاضغط على «إرسال التقرير» في الرسالة."
+   }
+  },
+  {
+   "id": "wiiu-formats-errors",
+   "console": "wiiu",
+   "keywords": [
+    "wii u",
+    "wua",
+    ".wua",
+    "wud",
+    "wux",
+    "rpx",
+    "title.tmd",
+    "meta.xml",
+    "game folder",
+    "update",
+    "dlc",
+    "couldn't open this game's files",
+    "couldn't start",
+    "keys.txt",
+    "icloud"
+   ],
+   "title": {
+    "en": "Wii U: game formats and “couldn’t start” messages",
+    "es": "Wii U: formatos de juego y mensajes de “no se pudo iniciar”",
+    "pt-BR": "Wii U: formatos de jogo e mensagens de “não foi possível iniciar”",
+    "fr": "Wii U : formats de jeu et messages « impossible de démarrer »",
+    "de": "Wii U: Spielformate und „Konnte nicht starten“-Meldungen",
+    "it": "Wii U: formati dei giochi e messaggi “impossibile avviare”",
+    "ja": "Wii U：対応するゲーム形式と「起動できません」のメッセージ",
+    "ko": "Wii U: 게임 형식과 ‘시작할 수 없음’ 메시지",
+    "zh-Hans": "Wii U：游戏格式与“无法启动”提示",
+    "zh-Hant": "Wii U：遊戲格式與「無法啟動」訊息",
+    "ar": "‏Wii U: صيغ الألعاب ورسائل «تعذّر البدء»"
+   },
+   "body": {
+    "en": "Texel opens Wii U games in these formats:\n\n- .wua: one file that can hold the game, its update and its DLC. It’s the easiest format and needs no keys.\n- An unpacked game folder with code, content and meta folders. Import the whole folder.\n- An encrypted game folder with title.tmd, title.tik and .app files. Import the whole folder.\n- A .wud or .wux disc image. It needs the disc keys file (keys.txt) from your own Wii U, in Settings › System files › Wii U.\n- A homebrew .rpx.\n\nUpdates and DLC: import them the same way as the game, as a .wua or a folder. Texel adds them to their game instead of showing them in the library. Then open the game itself.\n\nIf a Wii U game doesn’t start, the message says why:\n\n- “This is an update or DLC, not the game itself”: open the game instead. If the update or DLC is in your library, delete it there and import it again.\n- “This game folder is missing its meta files”: the folder lacks meta/meta.xml, code/app.xml or code/cos.xml. Copy the whole game folder again.\n- “This game’s files couldn’t be read”: the file is incomplete, damaged, moved or still in iCloud. In the Files app, download it to the device first (a game is several GB, not a few KB), then import it again.\n- “This game’s update couldn’t be read” or “This game’s DLC couldn’t be read”: import that update or DLC again.\n- “There isn’t enough free memory to start this game”: quit and reopen Texel and close other apps.\n- “The graphics couldn’t start for this game”: quit and reopen Texel, then try again.\n\nIf it still doesn’t start, send a report from the error screen.",
+    "es": "Texel abre juegos de Wii U en estos formatos:\n\n- .wua: un solo archivo que puede contener el juego, su actualización y su DLC. Es el formato más sencillo y no necesita claves.\n- Una carpeta del juego descomprimida, con las carpetas code, content y meta. Importa la carpeta completa.\n- Una carpeta del juego cifrada, con los archivos title.tmd, title.tik y .app. Importa la carpeta completa.\n- Una imagen de disco .wud o .wux. Necesita el archivo de claves del disco (keys.txt) de tu propia Wii U, en Ajustes › Archivos del sistema › Wii U.\n- Un .rpx homebrew.\n\nActualizaciones y DLC: impórtalos igual que el juego, como .wua o como carpeta. Texel los añade a su juego en lugar de mostrarlos en la biblioteca. Luego abre el juego.\n\nSi un juego de Wii U no arranca, el mensaje dice por qué:\n\n- “Esto es una actualización o un DLC, no el juego en sí”: abre el juego. Si la actualización o el DLC está en tu biblioteca, elimínalo de ahí e impórtalo de nuevo.\n- “A esta carpeta del juego le faltan sus archivos meta”: faltan meta/meta.xml, code/app.xml o code/cos.xml. Copia de nuevo la carpeta completa del juego.\n- “No se pudieron leer los archivos de este juego”: el archivo está incompleto, dañado, se movió o sigue en iCloud. En la app Archivos, descárgalo primero al dispositivo (un juego ocupa varios GB, no unos pocos KB) y luego impórtalo de nuevo.\n- “No se pudo leer la actualización de este juego” o “No se pudo leer el DLC de este juego”: importa de nuevo esa actualización o ese DLC.\n- “No hay suficiente memoria libre para iniciar este juego”: cierra y vuelve a abrir Texel, y cierra otras apps.\n- “Los gráficos no pudieron iniciarse para este juego”: cierra y vuelve a abrir Texel, y vuelve a intentarlo.\n\nSi sigue sin arrancar, envía un reporte desde la pantalla del error.",
+    "pt-BR": "O Texel abre jogos de Wii U nestes formatos:\n\n- .wua: um único arquivo que pode conter o jogo, a atualização e o DLC. É o formato mais fácil e não precisa de chaves.\n- Uma pasta do jogo descompactada, com as pastas code, content e meta. Importe a pasta inteira.\n- Uma pasta do jogo criptografada, com os arquivos title.tmd, title.tik e .app. Importe a pasta inteira.\n- Uma imagem de disco .wud ou .wux. Ela precisa do arquivo de chaves do disco (keys.txt) do seu próprio Wii U, em Ajustes › Arquivos do sistema › Wii U.\n- Um .rpx homebrew.\n\nAtualizações e DLC: importe-os do mesmo jeito que o jogo, como .wua ou como pasta. O Texel os adiciona ao jogo em vez de mostrá-los na biblioteca. Depois abra o jogo.\n\nSe um jogo de Wii U não iniciar, a mensagem diz por quê:\n\n- “Isto é uma atualização ou DLC, não o jogo em si”: abra o jogo. Se a atualização ou o DLC estiver na sua biblioteca, apague-o de lá e importe-o de novo.\n- “Faltam nesta pasta do jogo os arquivos meta”: faltam meta/meta.xml, code/app.xml ou code/cos.xml. Copie a pasta inteira do jogo de novo.\n- “Não foi possível ler os arquivos deste jogo”: o arquivo está incompleto, danificado, foi movido ou ainda está no iCloud. No app Arquivos, baixe-o primeiro para o dispositivo (um jogo tem vários GB, não poucos KB) e depois importe-o de novo.\n- “Não foi possível ler a atualização deste jogo” ou “Não foi possível ler o DLC deste jogo”: importe essa atualização ou esse DLC de novo.\n- “Não há memória livre suficiente para iniciar este jogo”: feche e abra o Texel de novo e feche outros apps.\n- “Os gráficos não puderam iniciar para este jogo”: feche e abra o Texel de novo e tente outra vez.\n\nSe ainda não iniciar, envie um relato pela tela do erro.",
+    "fr": "Texel ouvre les jeux Wii U dans ces formats :\n\n- .wua : un seul fichier qui peut contenir le jeu, sa mise à jour et son DLC. C’est le format le plus simple et il ne demande aucune clé.\n- Un dossier de jeu décompressé, avec les dossiers code, content et meta. Importez le dossier complet.\n- Un dossier de jeu chiffré, avec les fichiers title.tmd, title.tik et .app. Importez le dossier complet.\n- Une image disque .wud ou .wux. Elle demande le fichier de clés de disque (keys.txt) de votre propre Wii U, dans Réglages › Fichiers système › Wii U.\n- Un .rpx homebrew.\n\nMises à jour et DLC : importez-les comme le jeu, en .wua ou en dossier. Texel les ajoute à leur jeu au lieu de les afficher dans la bibliothèque. Ouvrez ensuite le jeu lui-même.\n\nSi un jeu Wii U ne démarre pas, le message indique pourquoi :\n\n- « Ceci est une mise à jour ou un DLC, pas le jeu lui-même » : ouvrez plutôt le jeu. Si la mise à jour ou le DLC est dans votre bibliothèque, supprimez-le et importez-le à nouveau.\n- « Il manque à ce dossier de jeu ses fichiers meta » : il manque meta/meta.xml, code/app.xml ou code/cos.xml. Copiez à nouveau le dossier complet du jeu.\n- « Les fichiers de ce jeu n’ont pas pu être lus » : le fichier est incomplet, endommagé, déplacé ou encore dans iCloud. Dans l’app Fichiers, téléchargez-le d’abord sur l’appareil (un jeu pèse plusieurs Go, pas quelques Ko), puis importez-le à nouveau.\n- « La mise à jour de ce jeu n’a pas pu être lue » ou « Le DLC de ce jeu n’a pas pu être lu » : importez à nouveau cette mise à jour ou ce DLC.\n- « Il n’y a pas assez de mémoire libre pour lancer ce jeu » : quittez et rouvrez Texel, et fermez les autres apps.\n- « Les graphismes n’ont pas pu démarrer pour ce jeu » : quittez et rouvrez Texel, puis réessayez.\n\nS’il ne démarre toujours pas, envoyez un rapport depuis l’écran d’erreur.",
+    "de": "Texel öffnet Wii U-Spiele in diesen Formaten:\n\n- .wua: eine einzige Datei, die das Spiel, sein Update und seinen DLC enthalten kann. Das ist das einfachste Format, und es braucht keine Schlüssel.\n- Ein entpackter Spielordner mit den Ordnern code, content und meta. Importiere den ganzen Ordner.\n- Ein verschlüsselter Spielordner mit den Dateien title.tmd, title.tik und .app. Importiere den ganzen Ordner.\n- Ein .wud- oder .wux-Disc-Image. Es braucht die Disc-Schlüsseldatei (keys.txt) deiner eigenen Wii U, unter Einstellungen › Systemdateien › Wii U.\n- Ein Homebrew-.rpx.\n\nUpdates und DLC: Importiere sie wie das Spiel, als .wua oder als Ordner. Texel fügt sie ihrem Spiel hinzu, statt sie in der Mediathek zu zeigen. Öffne dann das Spiel selbst.\n\nWenn ein Wii U-Spiel nicht startet, sagt die Meldung, warum:\n\n- „Das ist ein Update oder DLC, nicht das Spiel selbst“: Öffne stattdessen das Spiel. Wenn das Update oder der DLC in deiner Mediathek ist, lösche es dort und importiere es erneut.\n- „Diesem Spielordner fehlen seine Metadateien“: Es fehlen meta/meta.xml, code/app.xml oder code/cos.xml. Kopiere den ganzen Spielordner erneut.\n- „Die Dateien dieses Spiels konnten nicht gelesen werden“: Die Datei ist unvollständig, beschädigt, verschoben oder noch in iCloud. Lade sie in der Dateien-App zuerst auf das Gerät (ein Spiel ist mehrere GB groß, nicht ein paar KB) und importiere sie dann erneut.\n- „Das Update dieses Spiels konnte nicht gelesen werden“ oder „Der DLC dieses Spiels konnte nicht gelesen werden“: Importiere dieses Update oder diesen DLC erneut.\n- „Es ist nicht genug freier Speicher vorhanden, um dieses Spiel zu starten“: Beende Texel, öffne es erneut und schließe andere Apps.\n- „Die Grafik konnte für dieses Spiel nicht starten“: Beende Texel, öffne es erneut und versuch es noch einmal.\n\nWenn es immer noch nicht startet, sende über den Fehlerbildschirm einen Bericht.",
+    "it": "Texel apre i giochi Wii U in questi formati:\n\n- .wua: un unico file che può contenere il gioco, il suo aggiornamento e il suo DLC. È il formato più semplice e non richiede chiavi.\n- Una cartella del gioco non compressa, con le cartelle code, content e meta. Importa l’intera cartella.\n- Una cartella del gioco crittografata, con i file title.tmd, title.tik e .app. Importa l’intera cartella.\n- Un’immagine disco .wud o .wux. Richiede il file delle chiavi del disco (keys.txt) della tua Wii U, in Impostazioni › File di sistema › Wii U.\n- Un .rpx homebrew.\n\nAggiornamenti e DLC: importali come il gioco, come .wua o come cartella. Texel li aggiunge al loro gioco invece di mostrarli nella libreria. Poi apri il gioco.\n\nSe un gioco Wii U non si avvia, il messaggio dice perché:\n\n- “Questo è un aggiornamento o un DLC, non il gioco”: apri invece il gioco. Se l’aggiornamento o il DLC è nella libreria, eliminalo da lì e importalo di nuovo.\n- “In questa cartella del gioco mancano i file meta”: mancano meta/meta.xml, code/app.xml o code/cos.xml. Copia di nuovo l’intera cartella del gioco.\n- “Non è stato possibile leggere i file di questo gioco”: il file è incompleto, danneggiato, spostato o ancora su iCloud. Nell’app File, scaricalo prima sul dispositivo (un gioco pesa diversi GB, non pochi KB), poi importalo di nuovo.\n- “Non è stato possibile leggere l’aggiornamento di questo gioco” o “Non è stato possibile leggere il DLC di questo gioco”: importa di nuovo quell’aggiornamento o quel DLC.\n- “Non c’è abbastanza memoria libera per avviare questo gioco”: chiudi e riapri Texel e chiudi le altre app.\n- “La grafica non è riuscita ad avviarsi per questo gioco”: chiudi e riapri Texel, poi riprova.\n\nSe ancora non si avvia, invia una segnalazione dalla schermata dell’errore.",
+    "ja": "TexelはWii Uのゲームを次の形式で開きます。\n\n- .wua：ゲーム本体、アップデート、DLCをまとめて入れられる1つのファイルです。いちばん簡単な形式で、キーは必要ありません。\n- code、content、metaフォルダがある展開済みのゲームフォルダ。フォルダ全体を読み込んでください。\n- title.tmd、title.tik、.appファイルがある暗号化されたゲームフォルダ。フォルダ全体を読み込んでください。\n- .wudまたは.wuxのディスクイメージ。ご自分のWii Uのディスクキーファイル（keys.txt）が必要です。設定 › システムファイル › Wii Uで追加してください。\n- 自作ソフトの.rpx。\n\nアップデートとDLC：ゲームと同じように、.wuaまたはフォルダとして読み込んでください。Texelはそれらをライブラリに表示せず、対応するゲームに追加します。そのあとゲーム本体を開いてください。\n\nWii Uのゲームが起動しないときは、メッセージに理由が表示されます。\n\n- 「これはアップデートまたはDLCで、ゲーム本体ではありません」：ゲーム本体を開いてください。アップデートやDLCがライブラリにある場合は、そこから削除してもう一度読み込んでください。\n- 「このゲームフォルダにはメタファイルがありません」：meta/meta.xml、code/app.xml、code/cos.xmlのいずれかがありません。ゲームフォルダ全体をもう一度コピーしてください。\n- 「このゲームのファイルを読み込めませんでした」：ファイルが不完全か、破損しているか、移動されたか、まだiCloudにあります。まず「ファイル」アプリでデバイスにダウンロードしてから（ゲームは数KBではなく数GBあります）、もう一度読み込んでください。\n- 「このゲームのアップデートを読み込めませんでした」または「このゲームのDLCを読み込めませんでした」：そのアップデートやDLCをもう一度読み込んでください。\n- 「このゲームを起動するための空きメモリが足りません」：Texelを終了して開き直し、ほかのアプリを閉じてください。\n- 「このゲームのグラフィックを開始できませんでした」：Texelを終了して開き直してから、もう一度お試しください。\n\nそれでも起動しない場合は、エラー画面からレポートを送信してください。",
+    "ko": "Texel은 다음 형식의 Wii U 게임을 열 수 있습니다.\n\n- .wua: 게임, 업데이트, DLC를 한 파일에 담을 수 있습니다. 가장 쉬운 형식이며 키가 필요 없습니다.\n- code, content, meta 폴더가 있는 압축 해제된 게임 폴더. 폴더 전체를 가져오세요.\n- title.tmd, title.tik, .app 파일이 있는 암호화된 게임 폴더. 폴더 전체를 가져오세요.\n- .wud 또는 .wux 디스크 이미지. 본인의 Wii U에서 얻은 디스크 키 파일(keys.txt)이 필요하며, 설정 › 시스템 파일 › Wii U에서 추가합니다.\n- 홈브류 .rpx.\n\n업데이트와 DLC: 게임과 같은 방법으로 .wua나 폴더로 가져오세요. Texel은 이를 보관함에 표시하지 않고 해당 게임에 추가합니다. 그런 다음 게임 본편을 여세요.\n\nWii U 게임이 시작되지 않으면 메시지가 이유를 알려 줍니다.\n\n- ‘이것은 게임 본편이 아니라 업데이트 또는 DLC입니다’: 게임 본편을 여세요. 업데이트나 DLC가 보관함에 있다면 거기서 삭제한 뒤 다시 가져오세요.\n- ‘이 게임 폴더에 메타 파일이 없습니다’: meta/meta.xml, code/app.xml 또는 code/cos.xml이 없습니다. 게임 폴더 전체를 다시 복사하세요.\n- ‘이 게임의 파일을 읽을 수 없습니다’: 파일이 불완전하거나 손상되었거나 이동되었거나 아직 iCloud에 있습니다. 먼저 파일 앱에서 기기로 다운로드한 뒤(게임은 몇 KB가 아니라 몇 GB입니다) 다시 가져오세요.\n- ‘이 게임의 업데이트를 읽을 수 없습니다’ 또는 ‘이 게임의 DLC를 읽을 수 없습니다’: 해당 업데이트나 DLC를 다시 가져오세요.\n- ‘이 게임을 시작할 여유 메모리가 부족합니다’: Texel을 종료했다가 다시 열고 다른 앱을 닫으세요.\n- ‘이 게임의 그래픽을 시작할 수 없습니다’: Texel을 종료했다가 다시 연 뒤 다시 시도하세요.\n\n그래도 시작되지 않으면 오류 화면에서 리포트를 보내 주세요.",
+    "zh-Hans": "Texel 可以打开以下格式的 Wii U 游戏：\n\n- .wua：一个文件即可包含游戏、更新和 DLC。这是最简单的格式，不需要密钥。\n- 已解包的游戏文件夹，包含 code、content 和 meta 文件夹。请导入整个文件夹。\n- 加密的游戏文件夹，包含 title.tmd、title.tik 和 .app 文件。请导入整个文件夹。\n- .wud 或 .wux 光盘镜像。需要来自你自己 Wii U 的光盘密钥文件（keys.txt），在“设置 › 系统文件 › Wii U”中添加。\n- 自制 .rpx 程序。\n\n更新和 DLC：像导入游戏一样，以 .wua 或文件夹的形式导入。Texel 会把它们添加到对应的游戏中，而不是显示在游戏库里。然后打开游戏本体。\n\n如果 Wii U 游戏无法启动，提示会说明原因：\n\n- “这是更新或 DLC，不是游戏本体”：请打开游戏本体。如果更新或 DLC 在你的游戏库中，请从库中删除后重新导入。\n- “此游戏文件夹缺少元数据文件”：缺少 meta/meta.xml、code/app.xml 或 code/cos.xml。请重新复制完整的游戏文件夹。\n- “无法读取此游戏的文件”：文件不完整、已损坏、已被移动或仍在 iCloud 中。请先在“文件”App 中将它下载到设备（游戏有好几 GB，而不是几 KB），然后重新导入。\n- “无法读取此游戏的更新”或“无法读取此游戏的 DLC”：请重新导入该更新或 DLC。\n- “可用内存不足，无法启动此游戏”：请退出并重新打开 Texel，并关闭其他 App。\n- “此游戏的图形无法启动”：请退出并重新打开 Texel，然后再试一次。\n\n如果仍然无法启动，请在错误画面中发送报告。",
+    "zh-Hant": "Texel 可以打開以下格式的 Wii U 遊戲：\n\n- .wua：一個檔案即可包含遊戲、更新檔和 DLC。這是最簡單的格式，不需要金鑰。\n- 已解開的遊戲資料夾，包含 code、content 和 meta 資料夾。請匯入整個資料夾。\n- 加密的遊戲資料夾，包含 title.tmd、title.tik 和 .app 檔案。請匯入整個資料夾。\n- .wud 或 .wux 光碟映像檔。需要來自你自己 Wii U 的光碟金鑰檔案（keys.txt），在「設定 › 系統檔案 › Wii U」中加入。\n- 自製 .rpx 程式。\n\n更新檔和 DLC：像匯入遊戲一樣，以 .wua 或資料夾的形式匯入。Texel 會把它們加入對應的遊戲，而不是顯示在遊戲庫裡。然後打開遊戲本體。\n\n如果 Wii U 遊戲無法啟動，訊息會說明原因：\n\n- 「這是更新檔或 DLC，不是遊戲本體」：請打開遊戲本體。如果更新檔或 DLC 在你的遊戲庫中，請從庫中刪除後重新匯入。\n- 「這個遊戲資料夾缺少中繼資料檔案」：缺少 meta/meta.xml、code/app.xml 或 code/cos.xml。請重新複製完整的遊戲資料夾。\n- 「無法讀取這款遊戲的檔案」：檔案不完整、已損毀、已被移動或仍在 iCloud 中。請先在「檔案」App 中將它下載到裝置（遊戲有好幾 GB，而不是幾 KB），再重新匯入。\n- 「無法讀取這款遊戲的更新檔」或「無法讀取這款遊戲的 DLC」：請重新匯入該更新檔或 DLC。\n- 「可用記憶體不足，無法啟動這款遊戲」：請結束並重新打開 Texel，並關閉其他 App。\n- 「這款遊戲的圖形無法啟動」：請結束並重新打開 Texel，然後再試一次。\n\n如果仍然無法啟動，請在錯誤畫面中傳送報告。",
+    "ar": "يفتح Texel ألعاب Wii U بهذه الصيغ:\n\n- صيغة ‎.wua: ملف واحد يمكن أن يضم اللعبة وتحديثها وDLC الخاص بها. إنها أسهل صيغة ولا تحتاج إلى مفاتيح.\n- مجلد لعبة غير محزوم يحتوي على مجلدات code وcontent وmeta. استورد المجلد كاملًا.\n- مجلد لعبة مشفّر يحتوي على title.tmd وtitle.tik وملفات ‎.app. استورد المجلد كاملًا.\n- صورة قرص ‎.wud أو ‎.wux. تحتاج إلى ملف مفاتيح الأقراص (keys.txt) من جهاز Wii U الخاص بك، في الإعدادات › ملفات النظام › Wii U.\n- ملف homebrew بصيغة ‎.rpx.\n\nالتحديثات وDLC: استوردها بالطريقة نفسها مثل اللعبة، كملف ‎.wua أو مجلد. يضيفها Texel إلى لعبتها بدلًا من عرضها في المكتبة. ثم افتح اللعبة نفسها.\n\nإذا لم تبدأ لعبة Wii U، فالرسالة توضّح السبب:\n\n- «هذا تحديث أو محتوى DLC، وليس اللعبة نفسها»: افتح اللعبة بدلًا من ذلك. إذا كان التحديث أو DLC في مكتبتك، فاحذفه منها واستورده مرة أخرى.\n- «ينقص مجلد هذه اللعبة ملفات meta»: ينقص المجلد meta/meta.xml أو code/app.xml أو code/cos.xml. انسخ مجلد اللعبة كاملًا مرة أخرى.\n- «تعذّرت قراءة ملفات هذه اللعبة»: الملف غير مكتمل أو تالف أو نُقل أو لا يزال في iCloud. في تطبيق الملفات، نزّله إلى الجهاز أولًا (حجم اللعبة عدة غيغابايت، لا بضعة كيلوبايت)، ثم استورده مرة أخرى.\n- «تعذّرت قراءة تحديث هذه اللعبة» أو «تعذّرت قراءة محتوى DLC لهذه اللعبة»: استورد ذلك التحديث أو DLC مرة أخرى.\n- «لا توجد ذاكرة متاحة كافية لبدء هذه اللعبة»: أغلق Texel وأعد فتحه، وأغلق التطبيقات الأخرى.\n- «تعذّر بدء الرسومات لهذه اللعبة»: أغلق Texel وأعد فتحه، ثم حاول مرة أخرى.\n\nإذا لم تبدأ بعد ذلك، فأرسل تقريرًا من شاشة الخطأ."
+   }
+  },
+  {
+   "id": "wii-stretched-models",
+   "console": "wii",
+   "keywords": [
+    "stretched",
+    "stretched models",
+    "broken models",
+    "spiky",
+    "polygons",
+    "graphics glitch",
+    "new super mario bros. wii",
+    "nsmb wii",
+    "mario kart wii"
+   ],
+   "title": {
+    "en": "Wii: characters or models look stretched",
+    "es": "Wii: los personajes o modelos se ven estirados",
+    "pt-BR": "Wii: personagens ou modelos aparecem esticados",
+    "fr": "Wii : les personnages ou les modèles semblent étirés",
+    "de": "Wii: Figuren oder Modelle wirken gestreckt",
+    "it": "Wii: personaggi o modelli sembrano allungati",
+    "ja": "Wii：キャラクターやモデルが引き伸ばされて見える",
+    "ko": "Wii: 캐릭터나 모델이 늘어나 보여요",
+    "zh-Hans": "Wii：角色或模型看起来被拉伸",
+    "zh-Hant": "Wii：角色或模型看起來被拉長",
+    "ar": "‏Wii: الشخصيات أو المجسّمات تبدو ممدودة"
+   },
+   "body": {
+    "en": "In some Wii games (for example New Super Mario Bros. Wii and Mario Kart Wii) characters and objects can look stretched or warped. It’s a known graphics bug in Texel, and it’s on the fix list.\n\nThe fix comes in a Texel update. This article will say which one. A screenshot sent with Report a problem helps.",
+    "es": "En algunos juegos de Wii (por ejemplo, New Super Mario Bros. Wii y Mario Kart Wii), los personajes y objetos pueden verse estirados o deformados. Es un error gráfico conocido de Texel y está en la lista de correcciones.\n\nLa solución llegará en una actualización de Texel. Este artículo dirá en cuál. Ayuda que envíes una captura de pantalla con Reportar un problema.",
+    "pt-BR": "Em alguns jogos de Wii (por exemplo, New Super Mario Bros. Wii e Mario Kart Wii), personagens e objetos podem aparecer esticados ou deformados. É um bug gráfico conhecido do Texel e está na lista de correções.\n\nA correção vem em uma atualização do Texel. Este artigo vai dizer em qual. Uma captura de tela enviada com Relatar um problema ajuda.",
+    "fr": "Dans certains jeux Wii (par exemple New Super Mario Bros. Wii et Mario Kart Wii), les personnages et les objets peuvent sembler étirés ou déformés. C’est un bug graphique connu de Texel, et il est sur la liste des corrections.\n\nLe correctif arrivera dans une mise à jour de Texel. Cet article indiquera laquelle. Une capture d’écran envoyée avec Signaler un problème nous aide.",
+    "de": "In manchen Wii-Spielen (zum Beispiel New Super Mario Bros. Wii und Mario Kart Wii) können Figuren und Objekte gestreckt oder verzerrt aussehen. Das ist ein bekannter Grafikfehler in Texel und steht auf unserer Liste der Korrekturen.\n\nDie Lösung kommt mit einem Texel-Update. Dieser Artikel nennt dann die Version. Ein Screenshot, den du über Problem melden schickst, hilft.",
+    "it": "In alcuni giochi Wii (per esempio New Super Mario Bros. Wii e Mario Kart Wii) personaggi e oggetti possono sembrare allungati o deformati. È un bug grafico noto di Texel, ed è nella lista delle correzioni.\n\nLa correzione arriverà con un aggiornamento di Texel. Questo articolo dirà quale. Uno screenshot inviato con Segnala un problema aiuta.",
+    "ja": "一部のWiiのゲーム（New Super Mario Bros. WiiやMario Kart Wiiなど）では、キャラクターや物体が引き伸ばされたり、ゆがんだりして見えることがあります。これはTexelの既知のグラフィックの不具合で、修正予定に入っています。\n\n修正はTexelのアップデートで行います。どのバージョンかは、この記事でお知らせします。「問題を報告」でスクリーンショットを送っていただけると助かります。",
+    "ko": "일부 Wii 게임(예: New Super Mario Bros. Wii, Mario Kart Wii)에서 캐릭터와 물체가 늘어나거나 일그러져 보일 수 있습니다. Texel의 알려진 그래픽 버그이며, 수정 목록에 올라 있습니다.\n\n수정은 Texel 업데이트로 제공됩니다. 어느 업데이트인지 이 글에서 알려 드리겠습니다. 문제 보고로 스크린샷을 보내 주시면 도움이 됩니다.",
+    "zh-Hans": "在部分 Wii 游戏中（例如 New Super Mario Bros. Wii 和 Mario Kart Wii），角色和物体可能看起来被拉伸或变形。这是 Texel 的已知图形错误，已列入修复清单。\n\n修复会随 Texel 更新推出，本文会注明是哪个版本。通过“报告问题”附上截图会很有帮助。",
+    "zh-Hant": "在部分 Wii 遊戲中（例如 New Super Mario Bros. Wii 和 Mario Kart Wii），角色和物體可能看起來被拉長或變形。這是 Texel 的已知圖形錯誤，已列入修正清單。\n\n修正會隨 Texel 更新推出，本文會註明是哪個版本。透過「回報問題」附上截圖會很有幫助。",
+    "ar": "في بعض ألعاب Wii (مثل New Super Mario Bros. Wii وMario Kart Wii) قد تبدو الشخصيات والأجسام ممدودة أو مشوّهة. هذا خطأ رسومي معروف في Texel، وهو على قائمة الإصلاحات.\n\nيأتي الإصلاح في أحد تحديثات Texel، وستذكر هذه المقالة أيّها. تساعدنا لقطة شاشة ترسلها عبر «الإبلاغ عن مشكلة»."
+   }
+  },
+  {
+   "id": "older-iphone-memory",
+   "console": null,
+   "keywords": [
+    "memory",
+    "out of memory",
+    "ram",
+    "4 gb",
+    "iphone 13",
+    "iphone 12",
+    "iphone 11",
+    "closes",
+    "no error",
+    "quits",
+    "older iphone",
+    "warm",
+    "hot"
+   ],
+   "title": {
+    "en": "Texel closes with no error on an iPhone 12, 13 or older",
+    "es": "Texel se cierra sin error en un iPhone 12, 13 o anterior",
+    "pt-BR": "O Texel fecha sem erro em um iPhone 12, 13 ou anterior",
+    "fr": "Texel se ferme sans erreur sur un iPhone 12, 13 ou plus ancien",
+    "de": "Texel schließt sich ohne Fehlermeldung auf einem iPhone 12, 13 oder älter",
+    "it": "Texel si chiude senza errori su un iPhone 12, 13 o precedente",
+    "ja": "iPhone 12、13以前でTexelがエラーなしで終了する",
+    "ko": "iPhone 12, 13 또는 이전 기기에서 Texel이 오류 없이 종료돼요",
+    "zh-Hans": "Texel 在 iPhone 12、13 或更早机型上无提示关闭",
+    "zh-Hant": "Texel 在 iPhone 12、13 或更舊機型上沒有提示就關閉",
+    "ar": "يُغلق Texel دون أي خطأ على iPhone 12 أو 13 أو أقدم"
+   },
+   "body": {
+    "en": "iPhones with 4 GB of memory (iPhone 12, iPhone 13 and older) can run out of memory in PlayStation 2, Wii U and the biggest Switch games. iOS then closes Texel without an error.\n\n- Close other apps before you play.\n- Try Settings › Performance profile › Performance.\n- Let a hot iPhone cool down.\n\nThese help a little, but those systems are meant for newer iPhones. We’re working on using less memory. Older consoles run well on these iPhones.",
+    "es": "Los iPhone con 4 GB de memoria (iPhone 12, iPhone 13 y anteriores) pueden quedarse sin memoria en los juegos de PlayStation 2, Wii U y los juegos de Switch más grandes. Entonces iOS cierra Texel sin mostrar un error.\n\n- Cierra otras apps antes de jugar.\n- Prueba Ajustes › Perfil de rendimiento › Rendimiento.\n- Deja que un iPhone caliente se enfríe.\n\nEsto ayuda un poco, pero esas consolas están pensadas para iPhone más nuevos. Estamos trabajando para usar menos memoria. Las consolas más antiguas funcionan bien en estos iPhone.",
+    "pt-BR": "iPhones com 4 GB de memória (iPhone 12, iPhone 13 e anteriores) podem ficar sem memória em jogos de PlayStation 2, Wii U e nos maiores jogos de Switch. Aí o iOS fecha o Texel sem mostrar erro.\n\n- Feche outros apps antes de jogar.\n- Tente Ajustes › Perfil de desempenho › Desempenho.\n- Deixe um iPhone quente esfriar.\n\nIsso ajuda um pouco, mas esses consoles são pensados para iPhones mais novos. Estamos trabalhando para usar menos memória. Consoles mais antigos rodam bem nesses iPhones.",
+    "fr": "Les iPhone avec 4 Go de mémoire (iPhone 12, iPhone 13 et plus anciens) peuvent manquer de mémoire dans les jeux PlayStation 2, Wii U et les plus gros jeux Switch. iOS ferme alors Texel sans afficher d’erreur.\n\n- Fermez les autres apps avant de jouer.\n- Essayez Réglages › Profil de performances › Performances.\n- Laissez refroidir un iPhone chaud.\n\nCela aide un peu, mais ces consoles sont prévues pour des iPhone plus récents. Nous travaillons à utiliser moins de mémoire. Les consoles plus anciennes tournent bien sur ces iPhone.",
+    "de": "iPhones mit 4 GB Arbeitsspeicher (iPhone 12, iPhone 13 und älter) kann bei PlayStation 2, Wii U und den größten Switch-Spielen der Speicher ausgehen. iOS schließt Texel dann ohne Fehlermeldung.\n\n- Schließe andere Apps, bevor du spielst.\n- Probier Einstellungen › Leistungsprofil › Leistung.\n- Lass ein heißes iPhone abkühlen.\n\nDas hilft ein wenig, aber diese Systeme sind für neuere iPhones gedacht. Wir arbeiten daran, weniger Speicher zu brauchen. Ältere Konsolen laufen auf diesen iPhones gut.",
+    "it": "Gli iPhone con 4 GB di memoria (iPhone 12, iPhone 13 e precedenti) possono esaurire la memoria con PlayStation 2, Wii U e i giochi Switch più grandi. iOS allora chiude Texel senza mostrare un errore.\n\n- Chiudi le altre app prima di giocare.\n- Prova Impostazioni › Profilo prestazioni › Prestazioni.\n- Lascia raffreddare un iPhone caldo.\n\nQuesti accorgimenti aiutano un po’, ma questi sistemi sono pensati per iPhone più recenti. Stiamo lavorando per usare meno memoria. Le console più vecchie girano bene su questi iPhone.",
+    "ja": "メモリが4GBのiPhone（iPhone 12、iPhone 13以前）では、PlayStation 2、Wii U、大型のSwitchのゲームでメモリが足りなくなることがあります。その場合、iOSがエラーを出さずにTexelを終了します。\n\n- 遊ぶ前にほかのアプリを閉じてください。\n- 「設定」›「パフォーマンスプロファイル」›「パフォーマンス優先」を試してください。\n- iPhoneが熱くなっていたら、冷ましてください。\n\nこれらで多少は改善しますが、これらの本体は新しいiPhone向けです。メモリの使用量を減らす作業を進めています。古い本体のゲームは、これらのiPhoneでも快適に動きます。",
+    "ko": "메모리가 4GB인 iPhone(iPhone 12, iPhone 13 및 이전 모델)은 PlayStation 2, Wii U, 가장 큰 Switch 게임에서 메모리가 부족해질 수 있습니다. 그러면 iOS가 오류 없이 Texel을 종료합니다.\n\n- 플레이하기 전에 다른 앱을 닫으세요.\n- 설정 › 성능 프로필 › 성능을 사용해 보세요.\n- iPhone이 뜨거우면 식혀 주세요.\n\n조금은 도움이 되지만, 이 콘솔들은 최신 iPhone에 맞춰져 있습니다. 메모리 사용량을 줄이는 작업을 하고 있습니다. 오래된 콘솔은 이 iPhone에서도 잘 돌아갑니다.",
+    "zh-Hans": "内存为 4 GB 的 iPhone（iPhone 12、iPhone 13 及更早机型）在运行 PlayStation 2、Wii U 和最大型的 Switch 游戏时可能内存不足。这时 iOS 会直接关闭 Texel，不显示错误。\n\n- 游玩前关闭其他 App。\n- 试试“设置 › 性能配置 › 性能”。\n- iPhone 发烫时先让它冷却。\n\n这些方法有一点帮助，但这些主机主要面向较新的 iPhone。我们正在努力减少内存占用。较老的主机在这些 iPhone 上运行良好。",
+    "zh-Hant": "記憶體為 4 GB 的 iPhone（iPhone 12、iPhone 13 及更舊機型）在執行 PlayStation 2、Wii U 和最大型的 Switch 遊戲時可能記憶體不足。這時 iOS 會直接關閉 Texel，不顯示錯誤。\n\n- 遊玩前關閉其他 App。\n- 試試「設定 › 效能設定檔 › 效能」。\n- iPhone 發燙時先讓它降溫。\n\n這些方法有一點幫助，但這些主機主要是為較新的 iPhone 設計的。我們正在努力減少記憶體用量。較舊的主機在這些 iPhone 上都能順暢執行。",
+    "ar": "أجهزة iPhone ذات الذاكرة 4 GB ‏(iPhone 12 وiPhone 13 والأقدم) قد تنفد ذاكرتها في ألعاب PlayStation 2 وWii U وأكبر ألعاب Switch. عندها يُغلق iOS تطبيق Texel دون أي خطأ.\n\n- أغلق التطبيقات الأخرى قبل أن تلعب.\n- جرّب الإعدادات › ملف تعريف الأداء › الأداء.\n- اترك iPhone الساخن حتى يبرد.\n\nتساعد هذه الخطوات قليلًا، لكن هذه الأنظمة مخصّصة لأجهزة iPhone الأحدث. نعمل على تقليل استهلاك الذاكرة. تعمل أجهزة الألعاب الأقدم جيدًا على أجهزة iPhone هذه."
+   }
+  },
+  {
+   "id": "icloud-file-tiny",
+   "console": null,
+   "keywords": [
+    "icloud",
+    "not downloaded",
+    "file too small",
+    "bytes",
+    "190 bytes",
+    "won't import",
+    "empty file",
+    "files app"
+   ],
+   "title": {
+    "en": "The game file is only a few hundred bytes",
+    "es": "El archivo del juego pesa solo unos cientos de bytes",
+    "pt-BR": "O arquivo do jogo tem só algumas centenas de bytes",
+    "fr": "Le fichier du jeu ne fait que quelques centaines d’octets",
+    "de": "Die Spieldatei ist nur ein paar hundert Bytes groß",
+    "it": "Il file del gioco è di poche centinaia di byte",
+    "ja": "ゲームファイルが数百バイトしかない",
+    "ko": "게임 파일 크기가 몇백 바이트밖에 안 돼요",
+    "zh-Hans": "游戏文件只有几百字节",
+    "zh-Hant": "遊戲檔案只有幾百位元組",
+    "ar": "ملف اللعبة لا يتجاوز بضع مئات من البايتات"
+   },
+   "body": {
+    "en": "If Texel says a game file is tiny (a few hundred bytes), the file is still in iCloud and wasn’t downloaded: the real game is much bigger.\n\nIn the Files app, tap the file (or the cloud icon) to download it fully, then add it to Texel again.",
+    "es": "Si Texel dice que un archivo de juego es diminuto (unos cientos de bytes), el archivo sigue en iCloud y no se descargó: el juego real es mucho más grande.\n\nEn la app Archivos, toca el archivo (o el ícono de la nube) para descargarlo por completo y luego vuelve a agregarlo a Texel.",
+    "pt-BR": "Se o Texel diz que um arquivo de jogo é minúsculo (algumas centenas de bytes), o arquivo ainda está no iCloud e não foi baixado: o jogo de verdade é bem maior.\n\nNo app Arquivos, toque no arquivo (ou no ícone de nuvem) para baixá-lo por completo e depois adicione-o ao Texel de novo.",
+    "fr": "Si Texel indique qu’un fichier de jeu est minuscule (quelques centaines d’octets), le fichier est encore dans iCloud et n’a pas été téléchargé : le vrai jeu est bien plus gros.\n\nDans l’app Fichiers, touchez le fichier (ou l’icône de nuage) pour le télécharger entièrement, puis ajoutez-le de nouveau à Texel.",
+    "de": "Wenn Texel meldet, dass eine Spieldatei winzig ist (ein paar hundert Bytes), liegt die Datei noch in iCloud und wurde nicht heruntergeladen: Das echte Spiel ist viel größer.\n\nTippe in der App „Dateien“ auf die Datei (oder das Wolkensymbol), um sie vollständig herunterzuladen, und füge sie dann erneut zu Texel hinzu.",
+    "it": "Se Texel dice che un file di gioco è minuscolo (poche centinaia di byte), il file è ancora su iCloud e non è stato scaricato: il gioco vero è molto più grande.\n\nNell’app File, tocca il file (o l’icona della nuvola) per scaricarlo del tutto, poi aggiungilo di nuovo a Texel.",
+    "ja": "ゲームファイルがとても小さい（数百バイト）とTexelに表示される場合、ファイルはまだiCloud上にあり、ダウンロードされていません。実際のゲームはもっと大きなサイズです。\n\n「ファイル」Appでファイル（または雲のアイコン）をタップして完全にダウンロードしてから、もう一度Texelに追加してください。",
+    "ko": "Texel에서 게임 파일이 아주 작다고(몇백 바이트) 나오면, 그 파일은 아직 iCloud에 있고 다운로드되지 않은 것입니다. 실제 게임은 훨씬 큽니다.\n\n파일 앱에서 파일(또는 구름 아이콘)을 탭해 끝까지 다운로드한 다음, Texel에 다시 추가하세요.",
+    "zh-Hans": "如果 Texel 提示游戏文件很小（只有几百字节），说明该文件仍在 iCloud 中，还没有下载：真正的游戏要大得多。\n\n在“文件”App 中轻点该文件（或云朵图标）将其完整下载，然后再次添加到 Texel。",
+    "zh-Hant": "如果 Texel 提示遊戲檔案很小（只有幾百位元組），表示該檔案仍在 iCloud 中，還沒有下載：真正的遊戲大得多。\n\n在「檔案」App 中點一下該檔案（或雲朵圖像）將它完整下載，然後再次加入 Texel。",
+    "ar": "إذا قال Texel إن ملف اللعبة صغير جدًا (بضع مئات من البايتات)، فالملف لا يزال في iCloud ولم يُنزَّل: اللعبة الحقيقية أكبر بكثير.\n\nفي تطبيق الملفات، اضغط على الملف (أو على أيقونة السحابة) لتنزيله بالكامل، ثم أضفه إلى Texel مرة أخرى."
+   }
+  },
+  {
+   "id": "heavy-new-games",
+   "console": null,
+   "keywords": [
+    "hogwarts legacy",
+    "lego horizon adventures",
+    "no man's sky",
+    "big games",
+    "new games",
+    "will it run",
+    "heavy",
+    "demanding",
+    "slow"
+   ],
+   "title": {
+    "en": "Will big new games like Hogwarts Legacy run?",
+    "es": "¿Funcionarán juegos grandes y nuevos como Hogwarts Legacy?",
+    "pt-BR": "Jogos grandes e novos, como Hogwarts Legacy, vão rodar?",
+    "fr": "Les gros jeux récents comme Hogwarts Legacy fonctionneront-ils ?",
+    "de": "Laufen große neue Spiele wie Hogwarts Legacy?",
+    "it": "I giochi nuovi e pesanti come Hogwarts Legacy funzioneranno?",
+    "ja": "Hogwarts Legacyのような大型の新作は動きますか？",
+    "ko": "Hogwarts Legacy 같은 대형 신작도 돌아가나요?",
+    "zh-Hans": "Hogwarts Legacy 这样的大型新游戏能运行吗？",
+    "zh-Hant": "Hogwarts Legacy 這類大型新遊戲能執行嗎？",
+    "ar": "هل ستعمل الألعاب الجديدة الكبيرة مثل Hogwarts Legacy؟"
+   },
+   "body": {
+    "en": "Very large recent games (Hogwarts Legacy, LEGO Horizon Adventures, No Man’s Sky) are beyond what an iPhone can run today without the speed-up tricks the App Store doesn’t allow. Some start but run too slowly to play.\n\nLighter 2D games and older 3D games are the best bet. The Tested games page shows how games run on our test iPhones and what players report. If you try one, tell us how it runs from “How does it run for you?” on the game’s page.",
+    "es": "Los juegos recientes muy grandes (Hogwarts Legacy, LEGO Horizon Adventures, No Man’s Sky) superan lo que un iPhone puede ejecutar hoy sin los trucos de velocidad que la App Store no permite. Algunos arrancan, pero van demasiado lentos para jugar.\n\nLos juegos 2D más ligeros y los 3D más antiguos son la mejor opción. La página de Juegos probados muestra cómo funcionan los juegos en nuestros iPhone de prueba y lo que cuentan los jugadores. Si pruebas uno, cuéntanos cómo va desde “¿Cómo te funciona a ti?” en la página del juego.",
+    "pt-BR": "Jogos recentes muito grandes (Hogwarts Legacy, LEGO Horizon Adventures, No Man’s Sky) vão além do que um iPhone consegue rodar hoje sem os truques de velocidade que a App Store não permite. Alguns abrem, mas ficam lentos demais para jogar.\n\nJogos 2D mais leves e jogos 3D mais antigos são a melhor aposta. A página Jogos testados mostra como os jogos rodam nos nossos iPhones de teste e o que os jogadores relatam. Se testar algum, conte como roda em “Como roda para você?” na página do jogo.",
+    "fr": "Les très gros jeux récents (Hogwarts Legacy, LEGO Horizon Adventures, No Man’s Sky) dépassent ce qu’un iPhone peut faire tourner aujourd’hui sans les techniques d’accélération que l’App Store interdit. Certains démarrent, mais tournent trop lentement pour être jouables.\n\nLes jeux 2D légers et les jeux 3D plus anciens sont le meilleur choix. La page Jeux testés montre comment les jeux tournent sur nos iPhone de test et ce que signalent les joueurs. Si vous en essayez un, dites-nous comment il tourne avec « Comment fonctionne-t-il chez vous ? » sur la page du jeu.",
+    "de": "Sehr große aktuelle Spiele (Hogwarts Legacy, LEGO Horizon Adventures, No Man’s Sky) übersteigen, was ein iPhone heute ohne die Beschleunigungstricks schafft, die der App Store nicht erlaubt. Manche starten, laufen aber zu langsam zum Spielen.\n\nLeichtere 2D-Spiele und ältere 3D-Spiele sind die beste Wahl. Die Seite Getestete Spiele zeigt, wie Spiele auf unseren Test-iPhones laufen und was Spieler berichten. Wenn du eins ausprobierst, sag uns über „Wie läuft es bei dir?“ auf der Seite des Spiels, wie es läuft.",
+    "it": "I giochi recenti molto grandi (Hogwarts Legacy, LEGO Horizon Adventures, No Man’s Sky) vanno oltre ciò che un iPhone può eseguire oggi senza i trucchi di accelerazione che l’App Store non consente. Alcuni partono ma sono troppo lenti per giocarci.\n\nI giochi 2D più leggeri e quelli 3D più vecchi sono la scelta migliore. La pagina Giochi testati mostra come girano i giochi sui nostri iPhone di prova e cosa segnalano i giocatori. Se ne provi uno, dicci come va con “Come funziona per te?” nella pagina del gioco.",
+    "ja": "非常に大きな最近のゲーム（Hogwarts Legacy、LEGO Horizon Adventures、No Man’s Sky）は、App Storeが認めていない高速化の仕組みを使わずに今のiPhoneで動かせる範囲を超えています。起動はしても、遊べないほど遅いものもあります。\n\n軽めの2Dゲームや古めの3Dゲームがおすすめです。「テスト済みのゲーム」のページで、テスト用iPhoneでの動作とプレイヤーの報告を確認できます。試したときは、ゲームのページの「あなたの環境ではどうですか？」から動作を教えてください。",
+    "ko": "아주 큰 최신 게임(Hogwarts Legacy, LEGO Horizon Adventures, No Man’s Sky)은 App Store가 허용하지 않는 가속 기법 없이는 지금의 iPhone이 실행할 수 있는 범위를 넘어섭니다. 일부는 시작되지만 플레이하기에는 너무 느립니다.\n\n가벼운 2D 게임과 오래된 3D 게임이 가장 좋습니다. 테스트한 게임 페이지에서 테스트용 iPhone에서의 실행 결과와 플레이어 보고를 볼 수 있습니다. 직접 해 보셨다면 게임 페이지의 “내 기기에서는 어떤가요?”에서 어떻게 돌아가는지 알려 주세요.",
+    "zh-Hans": "非常大型的新游戏（Hogwarts Legacy、LEGO Horizon Adventures、No Man’s Sky）超出了 iPhone 目前在不使用 App Store 不允许的加速手段时所能运行的范围。有些能启动，但运行太慢，无法游玩。\n\n较轻量的 2D 游戏和较早的 3D 游戏最合适。已测试的游戏页面列出了游戏在我们测试用 iPhone 上的表现和玩家的反馈。如果你试玩了某款游戏，请通过游戏页面上的“在你这里运行得如何？”告诉我们运行情况。",
+    "zh-Hant": "非常大型的新遊戲（Hogwarts Legacy、LEGO Horizon Adventures、No Man’s Sky）超出了 iPhone 目前在不使用 App Store 不允許的加速手法時所能執行的範圍。有些能啟動，但執行太慢，無法遊玩。\n\n較輕量的 2D 遊戲和較早的 3D 遊戲最合適。已測試的遊戲頁面列出了遊戲在我們測試用 iPhone 上的表現與玩家的回報。如果你試玩了某款遊戲，請透過遊戲頁面上的「在你這裡執行得如何？」告訴我們執行情況。",
+    "ar": "الألعاب الحديثة الكبيرة جدًا (Hogwarts Legacy وLEGO Horizon Adventures وNo Man’s Sky) تفوق ما يستطيع iPhone تشغيله اليوم بدون حيل التسريع التي لا يسمح بها App Store. بعضها يبدأ لكنه يعمل ببطء شديد لا يسمح باللعب.\n\nالألعاب ثنائية الأبعاد الأخف والألعاب ثلاثية الأبعاد الأقدم هي الخيار الأفضل. تعرض صفحة «الألعاب المُختبرة» كيف تعمل الألعاب على أجهزة iPhone التي نختبر عليها وما يبلغ عنه اللاعبون. إذا جرّبت لعبة، فأخبرنا كيف تعمل عبر «كيف تعمل لديك؟» في صفحة اللعبة."
+   }
+  },
+  {
+   "id": "game-runs-slowly",
+   "console": null,
+   "keywords": [
+    "slow",
+    "lag",
+    "fps",
+    "frame rate",
+    "stutter",
+    "performance",
+    "speed",
+    "ps2",
+    "wii u",
+    "god of war"
+   ],
+   "title": {
+    "en": "A game runs slowly",
+    "es": "Un juego va lento",
+    "pt-BR": "Um jogo está rodando lento",
+    "fr": "Un jeu est lent",
+    "de": "Ein Spiel läuft langsam",
+    "it": "Un gioco è lento",
+    "ja": "ゲームの動作が遅い",
+    "ko": "게임이 느리게 실행돼요",
+    "zh-Hans": "游戏运行缓慢",
+    "zh-Hant": "遊戲執行緩慢",
+    "ar": "لعبة تعمل ببطء"
+   },
+   "body": {
+    "en": "PlayStation 2, Wii U and Switch games are the most demanding, and they need a recent iPhone or iPad.\n\n- Try Settings › Performance profile › Performance. Each game can also choose its own profile in its settings.\n- Keep the iPhone cool and charged: a warm iPhone slows down.\n- Close other apps before you play.\n\nThe Tested games page shows the speed we measured on our test iPhones.",
+    "es": "Los juegos de PlayStation 2, Wii U y Switch son los más exigentes y necesitan un iPhone o iPad reciente.\n\n- Prueba Ajustes › Perfil de rendimiento › Rendimiento. Cada juego también puede elegir su propio perfil en sus ajustes.\n- Mantén el iPhone fresco y con carga: un iPhone caliente se vuelve más lento.\n- Cierra otras apps antes de jugar.\n\nLa página de Juegos probados muestra la velocidad que medimos en nuestros iPhone de prueba.",
+    "pt-BR": "Jogos de PlayStation 2, Wii U e Switch são os mais exigentes e precisam de um iPhone ou iPad recente.\n\n- Tente Ajustes › Perfil de desempenho › Desempenho. Cada jogo também pode escolher o próprio perfil nos ajustes dele.\n- Mantenha o iPhone fresco e carregado: um iPhone quente fica mais lento.\n- Feche outros apps antes de jogar.\n\nA página Jogos testados mostra a velocidade que medimos nos nossos iPhones de teste.",
+    "fr": "Les jeux PlayStation 2, Wii U et Switch sont les plus exigeants et demandent un iPhone ou un iPad récent.\n\n- Essayez Réglages › Profil de performances › Performances. Chaque jeu peut aussi choisir son propre profil dans ses réglages.\n- Gardez l’iPhone au frais et chargé : un iPhone chaud ralentit.\n- Fermez les autres apps avant de jouer.\n\nLa page Jeux testés montre la vitesse que nous avons mesurée sur nos iPhone de test.",
+    "de": "Spiele für PlayStation 2, Wii U und Switch sind am anspruchsvollsten und brauchen ein aktuelles iPhone oder iPad.\n\n- Probier Einstellungen › Leistungsprofil › Leistung. Jedes Spiel kann in seinen Einstellungen auch ein eigenes Profil wählen.\n- Halte das iPhone kühl und geladen: Ein warmes iPhone wird langsamer.\n- Schließe andere Apps, bevor du spielst.\n\nDie Seite Getestete Spiele zeigt die Geschwindigkeit, die wir auf unseren Test-iPhones gemessen haben.",
+    "it": "I giochi PlayStation 2, Wii U e Switch sono i più impegnativi e richiedono un iPhone o un iPad recente.\n\n- Prova Impostazioni › Profilo prestazioni › Prestazioni. Ogni gioco può anche scegliere il proprio profilo nelle sue impostazioni.\n- Tieni l’iPhone fresco e carico: un iPhone caldo rallenta.\n- Chiudi le altre app prima di giocare.\n\nLa pagina Giochi testati mostra la velocità che abbiamo misurato sui nostri iPhone di prova.",
+    "ja": "PlayStation 2、Wii U、Switchのゲームは最も負荷が高く、新しいiPhoneやiPadが必要です。\n\n- 「設定」›「パフォーマンスプロファイル」›「パフォーマンス優先」を試してください。各ゲームの設定で、ゲームごとにプロファイルを選ぶこともできます。\n- iPhoneを涼しく保ち、充電しておいてください。熱くなったiPhoneは遅くなります。\n- 遊ぶ前にほかのアプリを閉じてください。\n\n「テスト済みのゲーム」のページで、テスト用iPhoneで測定した速度を確認できます。",
+    "ko": "PlayStation 2, Wii U, Switch 게임은 가장 높은 성능을 요구하며, 최신 iPhone이나 iPad가 필요합니다.\n\n- 설정 › 성능 프로필 › 성능을 사용해 보세요. 게임마다 게임 설정에서 별도의 프로필을 고를 수도 있습니다.\n- iPhone을 시원하고 충전된 상태로 유지하세요. iPhone이 뜨거워지면 느려집니다.\n- 플레이하기 전에 다른 앱을 닫으세요.\n\n테스트한 게임 페이지에서 테스트용 iPhone에서 측정한 속도를 볼 수 있습니다.",
+    "zh-Hans": "PlayStation 2、Wii U 和 Switch 游戏要求最高，需要较新的 iPhone 或 iPad。\n\n- 试试“设置 › 性能配置 › 性能”。每款游戏也可以在自己的设置中选择单独的配置。\n- 让 iPhone 保持凉爽并有充足电量：iPhone 发热时会变慢。\n- 游玩前关闭其他 App。\n\n已测试的游戏页面列出了我们在测试用 iPhone 上测得的速度。",
+    "zh-Hant": "PlayStation 2、Wii U 和 Switch 遊戲的要求最高，需要較新的 iPhone 或 iPad。\n\n- 試試「設定 › 效能設定檔 › 效能」。每款遊戲也可以在自己的設定中選擇專屬的設定檔。\n- 讓 iPhone 保持涼爽並維持充足電量：iPhone 發熱時會變慢。\n- 遊玩前關閉其他 App。\n\n已測試的遊戲頁面列出了我們在測試用 iPhone 上測得的速度。",
+    "ar": "ألعاب PlayStation 2 وWii U وSwitch هي الأكثر تطلبًا، وتحتاج إلى iPhone أو iPad حديث.\n\n- جرّب الإعدادات › ملف تعريف الأداء › الأداء. ويمكن لكل لعبة أيضًا اختيار ملف التعريف الخاص بها في إعداداتها.\n- أبقِ iPhone باردًا ومشحونًا: يتباطأ iPhone عندما يسخن.\n- أغلق التطبيقات الأخرى قبل أن تلعب.\n\nتعرض صفحة «الألعاب المُختبرة» السرعة التي قسناها على أجهزة iPhone التي نختبر عليها."
+   }
+  },
+  {
+   "id": "add-games",
+   "console": null,
+   "keywords": [
+    "add games",
+    "import",
+    "files app",
+    "zip",
+    "7z",
+    "library",
+    "how to start"
+   ],
+   "title": {
+    "en": "How do I add games?",
+    "es": "¿Cómo agrego juegos?",
+    "pt-BR": "Como adiciono jogos?",
+    "fr": "Comment ajouter des jeux ?",
+    "de": "Wie füge ich Spiele hinzu?",
+    "it": "Come aggiungo i giochi?",
+    "ja": "ゲームを追加するには？",
+    "ko": "게임은 어떻게 추가하나요?",
+    "zh-Hans": "如何添加游戏？",
+    "zh-Hant": "如何加入遊戲？",
+    "ar": "كيف أضيف الألعاب؟"
+   },
+   "body": {
+    "en": "Texel comes with no games. Put game files you made from your own cartridges and discs in the Files app, then in Texel tap + › Add games › Choose files. ZIP and 7z archives work too. Texel picks the console and adds each game to your library.",
+    "es": "Texel no incluye juegos. Guarda en la app Archivos los juegos que hiciste a partir de tus propios cartuchos y discos y, en Texel, toca + › Agregar juegos › Elegir archivos. También funcionan archivos ZIP y 7z. Texel elige la consola y agrega cada juego a tu biblioteca.",
+    "pt-BR": "O Texel não vem com jogos. Coloque no app Arquivos os jogos que você fez a partir dos seus próprios cartuchos e discos e, no Texel, toque em + › Adicionar jogos › Escolher arquivos. Arquivos ZIP e 7z também funcionam. O Texel escolhe o console e adiciona cada jogo à sua biblioteca.",
+    "fr": "Texel ne contient aucun jeu. Placez dans l’app Fichiers les jeux que vous avez faits à partir de vos propres cartouches et disques, puis dans Texel touchez + › Ajouter des jeux › Choisir des fichiers. Les archives ZIP et 7z fonctionnent aussi. Texel choisit la console et ajoute chaque jeu à votre bibliothèque.",
+    "de": "Texel enthält keine Spiele. Lege Spieldateien, die du von deinen eigenen Modulen und Discs erstellt hast, in der App „Dateien“ ab und tippe in Texel auf + › Spiele hinzufügen › Dateien wählen. ZIP- und 7z-Archive funktionieren auch. Texel erkennt die Konsole und fügt jedes Spiel deiner Bibliothek hinzu.",
+    "it": "Texel non include giochi. Metti nell’app File i giochi che hai creato dalle tue cartucce e dai tuoi dischi, poi in Texel tocca + › Aggiungi giochi › Scegli file. Funzionano anche gli archivi ZIP e 7z. Texel sceglie la console e aggiunge ogni gioco alla tua libreria.",
+    "ja": "Texelにゲームは含まれていません。ご自身のカートリッジやディスクから作ったゲームファイルを「ファイル」Appに置き、Texelで+ › ゲームを追加 › ファイルを選択をタップします。ZIPや7zのアーカイブも使えます。Texelが本体を判別して、各ゲームをライブラリに追加します。",
+    "ko": "Texel에는 게임이 들어 있지 않습니다. 직접 가진 카트리지와 디스크로 만든 게임 파일을 파일 앱에 넣은 다음, Texel에서 + › 게임 추가 › 파일 선택을 탭하세요. ZIP과 7z 압축 파일도 됩니다. Texel이 콘솔을 알아보고 각 게임을 보관함에 추가합니다.",
+    "zh-Hans": "Texel 不附带任何游戏。将你用自己的卡带和光盘制作的游戏文件放进“文件”App，然后在 Texel 中轻点 + › 添加游戏 › 选择文件。也支持 ZIP 和 7z 压缩包。Texel 会识别主机，并把每个游戏加入你的游戏库。",
+    "zh-Hant": "Texel 不附帶任何遊戲。將你用自己的卡帶和光碟製作的遊戲檔案放進「檔案」App，然後在 Texel 中點一下 + › 加入遊戲 › 選擇檔案。也支援 ZIP 和 7z 壓縮檔。Texel 會辨識主機，並將每款遊戲加入你的遊戲庫。",
+    "ar": "لا يأتي Texel مع أي ألعاب. ضع ملفات الألعاب التي نسختها من خراطيشك وأقراصك في تطبيق الملفات، ثم اضغط في Texel على + › إضافة ألعاب › اختيار ملفات. تعمل أيضًا أرشيفات ZIP و7z. يحدد Texel الجهاز ويضيف كل لعبة إلى مكتبتك."
+   }
+  },
+  {
+   "id": "system-files",
+   "console": null,
+   "keywords": [
+    "bios",
+    "keys",
+    "firmware",
+    "system files",
+    "ps2 bios",
+    "needs bios"
+   ],
+   "title": {
+    "en": "A game asks for a BIOS, keys or firmware",
+    "es": "Un juego pide un BIOS, claves o firmware.",
+    "pt-BR": "Um jogo pede uma BIOS, chaves ou firmware.",
+    "fr": "Un jeu demande un BIOS, des clés ou un firmware.",
+    "de": "Ein Spiel verlangt ein BIOS, Schlüssel oder Firmware.",
+    "it": "Un gioco chiede un BIOS, delle chiavi o il firmware.",
+    "ja": "ゲームがBIOS、キー、ファームウェアを求めてきます。",
+    "ko": "게임이 BIOS, 키, 펌웨어를 요구해요.",
+    "zh-Hans": "游戏要求 BIOS、密钥或固件。",
+    "zh-Hant": "遊戲要求 BIOS、金鑰或韌體。",
+    "ar": "لعبة تطلب BIOS أو مفاتيح أو برنامجًا ثابتًا"
+   },
+   "body": {
+    "en": "Some consoles need system files from your own console. Add them in Settings › System files, which lists what each console needs. Texel never includes or downloads these files. PlayStation 2 games need a BIOS from your own PS2.",
+    "es": "Algunas consolas necesitan archivos del sistema de tu propia consola. Agrégalos en Ajustes › Archivos del sistema, donde verás lo que necesita cada consola. Texel nunca incluye ni descarga estos archivos. Los juegos de PlayStation 2 necesitan un BIOS de tu propia PS2.",
+    "pt-BR": "Alguns consoles precisam de arquivos do sistema do seu próprio console. Adicione-os em Ajustes › Arquivos do sistema, que mostra o que cada console precisa. O Texel nunca inclui nem baixa esses arquivos. Jogos de PlayStation 2 precisam de uma BIOS do seu próprio PS2.",
+    "fr": "Certaines consoles ont besoin de fichiers système de votre propre console. Ajoutez-les dans Réglages › Fichiers système, qui indique ce qu’il faut pour chaque console. Texel n’inclut ni ne télécharge jamais ces fichiers. Les jeux PlayStation 2 demandent le BIOS de votre propre PS2.",
+    "de": "Manche Konsolen brauchen Systemdateien von deiner eigenen Konsole. Füge sie unter Einstellungen › Systemdateien hinzu; dort steht, was jede Konsole braucht. Texel enthält diese Dateien nie und lädt sie nie herunter. PlayStation-2-Spiele brauchen ein BIOS von deiner eigenen PS2.",
+    "it": "Alcune console richiedono file di sistema della tua console. Aggiungili in Impostazioni › File di sistema, dove trovi cosa serve per ogni console. Texel non include né scarica mai questi file. I giochi PlayStation 2 richiedono il BIOS della tua PS2.",
+    "ja": "一部の本体では、ご自身の本体のシステムファイルが必要です。設定 › システムファイルで追加してください。本体ごとに必要なものが表示されます。Texelがこれらのファイルを同梱したりダウンロードしたりすることはありません。PlayStation 2のゲームには、ご自身のPS2のBIOSが必要です。",
+    "ko": "일부 콘솔은 본인 콘솔의 시스템 파일이 필요합니다. 설정 › 시스템 파일에서 추가하세요. 콘솔마다 필요한 것이 표시됩니다. Texel은 이 파일을 포함하거나 다운로드하지 않습니다. PlayStation 2 게임에는 본인 PS2의 BIOS가 필요합니다.",
+    "zh-Hans": "有些主机需要你自己主机的系统文件。在 设置 › 系统文件 中添加，那里列出了每台主机需要什么。Texel 从不附带或下载这些文件。PlayStation 2 游戏需要你自己 PS2 的 BIOS。",
+    "zh-Hant": "有些主機需要你自己主機的系統檔案。請在 設定 › 系統檔案 中加入，那裡列出了每台主機需要什麼。Texel 從不附帶或下載這些檔案。PlayStation 2 遊戲需要你自己 PS2 的 BIOS。",
+    "ar": "تحتاج بعض أجهزة الألعاب إلى ملفات نظام من جهازك الخاص. أضفها في الإعدادات › ملفات النظام، التي تعرض ما يحتاجه كل جهاز. لا يتضمن Texel هذه الملفات ولا ينزّلها أبدًا. تحتاج ألعاب PlayStation 2 إلى BIOS من جهاز PS2 الخاص بك."
+   }
+  },
+  {
+   "id": "switch-setup",
+   "console": "nintendoSwitch",
+   "keywords": [
+    "switch setup",
+    "prod.keys",
+    "title.keys",
+    "firmware",
+    "how to play switch"
+   ],
+   "title": {
+    "en": "How do I set up Switch games?",
+    "es": "¿Cómo preparo los juegos de Switch?",
+    "pt-BR": "Como preparo os jogos de Switch?",
+    "fr": "Comment préparer les jeux Switch ?",
+    "de": "Wie richte ich Switch-Spiele ein?",
+    "it": "Come preparo i giochi Switch?",
+    "ja": "Switchのゲームを準備するには？",
+    "ko": "Switch 게임은 어떻게 준비하나요?",
+    "zh-Hans": "如何准备 Switch 游戏？",
+    "zh-Hant": "如何準備 Switch 遊戲？",
+    "ar": "كيف أُعِدّ ألعاب Switch؟"
+   },
+   "body": {
+    "en": "Add three things from your own Switch in Settings › System files › Nintendo Switch: prod.keys, title.keys and the firmware. Many games need all three; without the firmware some close right after starting.\n\nTake them from a Switch updated at least as recently as the game, and make sure title.keys comes from the console that owns the game. Import each game’s base file, and add its update from the game’s page › Updates and DLC.",
+    "es": "Agrega tres cosas de tu propia Switch en Ajustes › Archivos del sistema › Nintendo Switch: prod.keys, title.keys y el firmware. Muchos juegos necesitan los tres; sin el firmware, algunos se cierran nada más empezar.\n\nSácalos de una Switch actualizada al menos tan recientemente como el juego, y asegúrate de que title.keys venga de la consola que tiene el juego. Importa el archivo base de cada juego y agrega su actualización desde la página del juego › Actualizaciones y DLC.",
+    "pt-BR": "Adicione três coisas do seu próprio Switch em Ajustes › Arquivos do sistema › Nintendo Switch: prod.keys, title.keys e o firmware. Muitos jogos precisam dos três; sem o firmware, alguns fecham logo depois de abrir.\n\nUse arquivos de um Switch atualizado pelo menos tão recentemente quanto o jogo, e o title.keys do console que tem o jogo. Importe o arquivo base de cada jogo e adicione a atualização na página do jogo › Atualizações e DLC.",
+    "fr": "Ajoutez trois éléments de votre propre Switch dans Réglages › Fichiers système › Nintendo Switch : prod.keys, title.keys et le firmware. Beaucoup de jeux ont besoin des trois ; sans le firmware, certains se ferment juste après le démarrage.\n\nPrenez-les sur une Switch mise à jour au moins aussi récemment que le jeu, et le title.keys de la console qui possède le jeu. Importez le fichier de base de chaque jeu, et ajoutez sa mise à jour depuis la page du jeu › Mises à jour et DLC.",
+    "de": "Füge drei Dinge von deiner eigenen Switch unter Einstellungen › Systemdateien › Nintendo Switch hinzu: prod.keys, title.keys und die Firmware. Viele Spiele brauchen alle drei; ohne Firmware schließen sich manche direkt nach dem Start.\n\nNimm sie von einer Switch, die mindestens so aktuell ist wie das Spiel, und achte darauf, dass title.keys von der Konsole stammt, der das Spiel gehört. Importiere die Basisdatei jedes Spiels und füge sein Update über die Seite des Spiels › Updates und DLC hinzu.",
+    "it": "Aggiungi tre cose dalla tua Switch in Impostazioni › File di sistema › Nintendo Switch: prod.keys, title.keys e il firmware. Molti giochi richiedono tutti e tre; senza il firmware alcuni si chiudono subito dopo l’avvio.\n\nPrendili da una Switch aggiornata almeno quanto il gioco, e assicurati che title.keys provenga dalla console che possiede il gioco. Importa il file base di ogni gioco e aggiungi il suo aggiornamento dalla pagina del gioco › Aggiornamenti e DLC.",
+    "ja": "ご自身のSwitchから、prod.keys、title.keys、ファームウェアの3つを「設定」›「システムファイル」›「Nintendo Switch」で追加します。多くのゲームは3つすべてが必要で、ファームウェアがないと起動直後に終了するものもあります。\n\nゲームと同じかそれ以降の状態にアップデートしたSwitchから取り出し、title.keysはそのゲームを持っている本体のものを使ってください。各ゲームは本編のファイルを読み込み、アップデートはゲームのページ ›「アップデートとDLC」から追加します。",
+    "ko": "본인 Switch에서 가져온 세 가지, prod.keys, title.keys, 펌웨어를 설정 › 시스템 파일 › Nintendo Switch에서 추가하세요. 많은 게임이 세 가지 모두 필요하며, 펌웨어가 없으면 시작 직후 종료되는 게임도 있습니다.\n\n게임만큼 최신으로 업데이트된 Switch에서 가져오고, title.keys는 그 게임을 가진 콘솔의 것인지 확인하세요. 각 게임의 본편 파일을 가져오고, 업데이트는 게임 페이지 › 업데이트 및 DLC에서 추가하세요.",
+    "zh-Hans": "在“设置 › 系统文件 › Nintendo Switch”中添加来自你自己 Switch 的三样东西：prod.keys、title.keys 和固件。很多游戏三样都需要；没有固件时，有些游戏会在启动后立即关闭。\n\n请从系统版本至少与游戏一样新的 Switch 中导出，并确保 title.keys 来自拥有该游戏的主机。导入每款游戏的本体文件，并在游戏页面的“更新与 DLC”中添加它的更新。",
+    "zh-Hant": "在「設定 › 系統檔案 › Nintendo Switch」中加入來自你自己 Switch 的三樣東西：prod.keys、title.keys 和韌體。很多遊戲三樣都需要；沒有韌體時，有些遊戲會在啟動後立刻關閉。\n\n請從系統版本至少與遊戲一樣新的 Switch 匯出，並確認 title.keys 來自擁有該遊戲的主機。匯入每款遊戲的本體檔案，並在遊戲頁面的「更新與 DLC」中加入它的更新檔。",
+    "ar": "أضف ثلاثة أشياء من جهاز Switch الخاص بك في الإعدادات › ملفات النظام › Nintendo Switch: ملف prod.keys وملف title.keys والبرنامج الثابت. تحتاج ألعاب كثيرة إلى الثلاثة كلها؛ وبدون البرنامج الثابت يُغلق بعضها مباشرةً بعد البدء.\n\nخذها من جهاز Switch محدَّث بتاريخ لا يسبق تاريخ اللعبة، وتأكد من أن title.keys يأتي من الجهاز الذي يملك اللعبة. استورد الملف الأساسي لكل لعبة، وأضف تحديثها من صفحة اللعبة › التحديثات وDLC."
+   }
+  },
+  {
+   "id": "n3ds-setup",
+   "console": "n3ds",
+   "keywords": [
+    "3ds setup",
+    "aes_keys.txt",
+    "seed",
+    "seeddb",
+    "cia",
+    "how to play 3ds"
+   ],
+   "title": {
+    "en": "How do I play 3DS games?",
+    "es": "¿Cómo juego a juegos de 3DS?",
+    "pt-BR": "Como jogo jogos de 3DS?",
+    "fr": "Comment jouer aux jeux 3DS ?",
+    "de": "Wie spiele ich 3DS-Spiele?",
+    "it": "Come gioco ai giochi 3DS?",
+    "ja": "3DSのゲームを遊ぶには？",
+    "ko": "3DS 게임은 어떻게 하나요?",
+    "zh-Hans": "如何玩 3DS 游戏？",
+    "zh-Hant": "如何玩 3DS 遊戲？",
+    "ar": "كيف ألعب ألعاب 3DS؟"
+   },
+   "body": {
+    "en": "Add the game like any other. Some 3DS games also need the keys file from your own 3DS (aes_keys.txt), and some eShop games need their seed file; add both in Settings › System files › Nintendo 3DS. Add a game’s update or DLC (.cia) the same way you add a game.",
+    "es": "Agrega el juego como cualquier otro. Algunos juegos de 3DS también necesitan el archivo de claves de tu propia 3DS (aes_keys.txt), y algunos juegos de la eShop necesitan su archivo de semilla; agrega ambos en Ajustes › Archivos del sistema › Nintendo 3DS. Las actualizaciones y DLC de un juego (.cia) se agregan igual que un juego.",
+    "pt-BR": "Adicione o jogo como qualquer outro. Alguns jogos de 3DS também precisam do arquivo de chaves do seu próprio 3DS (aes_keys.txt), e alguns jogos da eShop precisam do seu arquivo de seed; adicione os dois em Ajustes › Arquivos do sistema › Nintendo 3DS. Atualizações e DLC de um jogo (.cia) são adicionadas do mesmo jeito que um jogo.",
+    "fr": "Ajoutez le jeu comme les autres. Certains jeux 3DS ont aussi besoin du fichier de clés de votre propre 3DS (aes_keys.txt), et certains jeux de l’eShop de leur fichier seed ; ajoutez-les dans Réglages › Fichiers système › Nintendo 3DS. Les mises à jour et DLC d’un jeu (.cia) s’ajoutent comme un jeu.",
+    "de": "Füge das Spiel wie jedes andere hinzu. Manche 3DS-Spiele brauchen zusätzlich die Schlüsseldatei deines eigenen 3DS (aes_keys.txt), manche eShop-Spiele ihre Seed-Datei; füge beides unter Einstellungen › Systemdateien › Nintendo 3DS hinzu. Updates und DLC eines Spiels (.cia) fügst du wie ein Spiel hinzu.",
+    "it": "Aggiungi il gioco come gli altri. Alcuni giochi 3DS richiedono anche il file di chiavi della tua 3DS (aes_keys.txt), e alcuni giochi dell’eShop il loro file seed; aggiungili in Impostazioni › File di sistema › Nintendo 3DS. Aggiornamenti e DLC di un gioco (.cia) si aggiungono come un gioco.",
+    "ja": "ほかのゲームと同じように追加します。一部の3DSゲームには、ご自身の3DSのキーファイル（aes_keys.txt）も必要で、一部のニンテンドーeショップのゲームにはシードファイルが必要です。どちらも設定 › システムファイル › Nintendo 3DSで追加します。ゲームの更新データやDLC（.cia）も、ゲームと同じ方法で追加できます。",
+    "ko": "다른 게임처럼 추가하세요. 일부 3DS 게임은 본인 3DS의 키 파일(aes_keys.txt)도 필요하고, 일부 eShop 게임은 시드 파일이 필요합니다. 둘 다 설정 › 시스템 파일 › Nintendo 3DS에서 추가하세요. 게임의 업데이트와 DLC(.cia)도 게임과 같은 방법으로 추가합니다.",
+    "zh-Hans": "像其他游戏一样添加。有些 3DS 游戏还需要你自己 3DS 的密钥文件（aes_keys.txt），有些 eShop 游戏需要它们的 seed 文件；请在 设置 › 系统文件 › Nintendo 3DS 中添加。游戏的更新和 DLC（.cia）与游戏的添加方式相同。",
+    "zh-Hant": "像其他遊戲一樣加入。有些 3DS 遊戲還需要你自己 3DS 的金鑰檔案（aes_keys.txt），有些 eShop 遊戲需要它們的 seed 檔案；請在 設定 › 系統檔案 › Nintendo 3DS 中加入。遊戲的更新和 DLC（.cia）與遊戲的加入方式相同。",
+    "ar": "أضف اللعبة كأي لعبة أخرى. تحتاج بعض ألعاب 3DS أيضًا إلى ملف المفاتيح من جهاز 3DS الخاص بك (aes_keys.txt)، وتحتاج بعض ألعاب eShop إلى ملف seed الخاص بها؛ أضف الاثنين في الإعدادات › ملفات النظام › Nintendo 3DS. أضف تحديث اللعبة أو DLC الخاص بها (‎.cia) بالطريقة نفسها التي تضيف بها لعبة."
+   }
+  },
+  {
+   "id": "vita-setup",
+   "console": "vita",
+   "keywords": [
+    "vita setup",
+    "vpk",
+    "how to play vita",
+    "game folder",
+    "eboot.bin"
+   ],
+   "title": {
+    "en": "How do I play Vita games?",
+    "es": "¿Cómo juego a los juegos de Vita?",
+    "pt-BR": "Como jogo jogos de Vita?",
+    "fr": "Comment jouer aux jeux Vita ?",
+    "de": "Wie spiele ich Vita-Spiele?",
+    "it": "Come gioco ai giochi Vita?",
+    "ja": "Vitaのゲームを遊ぶには？",
+    "ko": "Vita 게임은 어떻게 하나요?",
+    "zh-Hans": "如何玩 Vita 游戏？",
+    "zh-Hant": "如何玩 Vita 遊戲？",
+    "ar": "كيف ألعب ألعاب Vita؟"
+   },
+   "body": {
+    "en": "Import a Vita game from your own Vita as a .vpk, a .zip or .7z archive, or a complete game folder. Keep eboot.bin, sce_sys and all the game’s files together.\n\nSome games also need the system files from your own Vita, added in Settings › System files › PlayStation Vita. See “This Vita game is encrypted” if Texel says so.",
+    "es": "Importa un juego de tu propia Vita en formato .vpk, en un archivo .zip o .7z, o como una carpeta de juego completa. Mantén eboot.bin, sce_sys y todos los archivos del juego juntos.\n\nAlgunos juegos también necesitan los archivos del sistema de tu propia Vita, que se agregan en Ajustes › Archivos del sistema › PlayStation Vita. Consulta “Este juego de Vita está cifrado” si Texel muestra ese mensaje.",
+    "pt-BR": "Importe um jogo do seu próprio Vita como .vpk, como arquivo .zip ou .7z, ou como uma pasta completa do jogo. Mantenha eboot.bin, sce_sys e todos os arquivos do jogo juntos.\n\nAlguns jogos também precisam dos arquivos do sistema do seu próprio Vita, adicionados em Ajustes › Arquivos do sistema › PlayStation Vita. Veja “Este jogo de Vita está criptografado” se o Texel mostrar essa mensagem.",
+    "fr": "Importez un jeu de votre propre Vita au format .vpk, en archive .zip ou .7z, ou sous forme de dossier de jeu complet. Gardez eboot.bin, sce_sys et tous les fichiers du jeu ensemble.\n\nCertains jeux ont aussi besoin des fichiers système de votre propre Vita, à ajouter dans Réglages › Fichiers système › PlayStation Vita. Consultez « Ce jeu Vita est chiffré » si Texel affiche ce message.",
+    "de": "Importiere ein Vita-Spiel von deiner eigenen Vita als .vpk, als .zip- oder .7z-Archiv oder als vollständigen Spielordner. Lass eboot.bin, sce_sys und alle Dateien des Spiels zusammen.\n\nManche Spiele brauchen zusätzlich die Systemdateien deiner eigenen Vita, die du unter Einstellungen › Systemdateien › PlayStation Vita hinzufügst. Wenn Texel „Dieses Vita-Spiel ist verschlüsselt“ meldet, lies den Artikel dazu.",
+    "it": "Importa un gioco Vita dalla tua Vita come .vpk, come archivio .zip o .7z, o come cartella completa del gioco. Tieni insieme eboot.bin, sce_sys e tutti i file del gioco.\n\nAlcuni giochi richiedono anche i file di sistema della tua Vita, da aggiungere in Impostazioni › File di sistema › PlayStation Vita. Se Texel dice “Questo gioco Vita è criptato”, leggi l’articolo dedicato.",
+    "ja": "ご自身のVitaのゲームを、.vpk、.zipまたは.7zのアーカイブ、またはゲームの完全なフォルダとして読み込みます。eboot.bin、sce_sys、ゲームのすべてのファイルをまとめておいてください。\n\n一部のゲームでは、ご自身のVitaのシステムファイルも必要です。「設定」›「システムファイル」›「PlayStation Vita」で追加してください。Texelに「このVitaゲームは暗号化されています」と表示された場合は、その記事をご覧ください。",
+    "ko": "본인 Vita의 Vita 게임을 .vpk, .zip 또는 .7z 압축 파일, 또는 완전한 게임 폴더로 가져오세요. eboot.bin, sce_sys와 게임의 모든 파일을 함께 두세요.\n\n일부 게임은 본인 Vita의 시스템 파일도 필요하며, 설정 › 시스템 파일 › PlayStation Vita에서 추가합니다. Texel에 “이 Vita 게임은 암호화되어 있음”이 나오면 같은 제목의 글을 참고하세요.",
+    "zh-Hans": "导入来自你自己 Vita 的游戏，格式为 .vpk、.zip 或 .7z 压缩包，或完整的游戏文件夹。请将 eboot.bin、sce_sys 和游戏的所有文件放在一起。\n\n有些游戏还需要来自你自己 Vita 的系统文件，请在“设置 › 系统文件 › PlayStation Vita”中添加。如果 Texel 提示“此 Vita 游戏已加密”，请参阅同名文章。",
+    "zh-Hant": "匯入來自你自己 Vita 的遊戲，格式為 .vpk、.zip 或 .7z 壓縮檔，或完整的遊戲資料夾。請將 eboot.bin、sce_sys 和遊戲的所有檔案放在一起。\n\n有些遊戲還需要來自你自己 Vita 的系統檔案，請在「設定 › 系統檔案 › PlayStation Vita」中加入。如果 Texel 提示「這款 Vita 遊戲已加密」，請參閱同名文章。",
+    "ar": "استورد لعبة Vita من جهاز Vita الخاص بك كملف ‎.vpk، أو أرشيف ‎.zip أو ‎.7z، أو مجلد لعبة كامل. أبقِ eboot.bin وsce_sys وكل ملفات اللعبة معًا.\n\nتحتاج بعض الألعاب أيضًا إلى ملفات النظام من جهاز Vita الخاص بك، وتُضاف في الإعدادات › ملفات النظام › PlayStation Vita. راجع «لعبة Vita هذه مشفّرة» إذا قال Texel ذلك."
+   }
+  },
+  {
+   "id": "game-crashed",
+   "console": null,
+   "keywords": [
+    "crash",
+    "crashed",
+    "closes",
+    "quits",
+    "freeze",
+    "black screen",
+    "glitch",
+    "doesn't look right",
+    "bug",
+    "send report"
+   ],
+   "title": {
+    "en": "A game crashed or doesn’t look right",
+    "es": "Un juego se cerró o no se ve bien",
+    "pt-BR": "Um jogo fechou ou não aparece direito",
+    "fr": "Un jeu a planté ou s’affiche mal",
+    "de": "Ein Spiel ist abgestürzt oder sieht falsch aus",
+    "it": "Un gioco si è chiuso o non si vede bene",
+    "ja": "ゲームが落ちた、または表示がおかしい",
+    "ko": "게임이 꺼지거나 화면이 이상해요",
+    "zh-Hans": "游戏崩溃了或画面不对",
+    "zh-Hant": "遊戲當機了或畫面不對",
+    "ar": "توقفت لعبة أو لا تبدو بشكل صحيح"
+   },
+   "body": {
+    "en": "When a game stops, Texel offers to send a report with the details we need: the game, console, device, Texel version and the error. Please send it and add what you were doing.\n\nYou can also send one any time from Settings › Help and feedback › Report a problem, or with the form at the bottom of this page. If the problem is already known, you see the answer before you send.",
+    "es": "Cuando un juego se detiene, Texel ofrece enviar un reporte con los datos que necesitamos: el juego, la consola, el dispositivo, la versión de Texel y el error. Envíalo y cuéntanos qué estabas haciendo.\n\nTambién puedes enviar uno en cualquier momento desde Ajustes › Ayuda y comentarios › Reportar un problema, o con el formulario al final de esta página. Si el problema ya es conocido, verás la respuesta antes de enviarlo.",
+    "pt-BR": "Quando um jogo para, o Texel oferece enviar um relatório com os dados de que precisamos: o jogo, o console, o aparelho, a versão do Texel e o erro. Envie e conte o que você estava fazendo.\n\nVocê também pode enviar um a qualquer momento em Ajustes › Ajuda e feedback › Relatar um problema, ou pelo formulário no fim desta página. Se o problema já for conhecido, você vê a resposta antes de enviar.",
+    "fr": "Quand un jeu s’arrête, Texel propose d’envoyer un rapport avec les informations dont nous avons besoin : le jeu, la console, l’appareil, la version de Texel et l’erreur. Envoyez-le en précisant ce que vous faisiez.\n\nVous pouvez aussi en envoyer un à tout moment depuis Réglages › Aide et commentaires › Signaler un problème, ou avec le formulaire en bas de cette page. Si le problème est déjà connu, vous voyez la réponse avant d’envoyer.",
+    "de": "Wenn ein Spiel stoppt, bietet Texel an, einen Bericht mit den Angaben zu senden, die wir brauchen: Spiel, Konsole, Gerät, Texel-Version und Fehler. Schick ihn bitte ab und schreib dazu, was du gerade gemacht hast.\n\nDu kannst auch jederzeit einen über Einstellungen › Hilfe und Feedback › Problem melden senden oder mit dem Formular unten auf dieser Seite. Ist das Problem schon bekannt, siehst du die Antwort, bevor du sendest.",
+    "it": "Quando un gioco si ferma, Texel propone di inviare una segnalazione con i dati che ci servono: gioco, console, dispositivo, versione di Texel ed errore. Inviala e aggiungi cosa stavi facendo.\n\nPuoi anche inviarne una in qualsiasi momento da Impostazioni › Aiuto e feedback › Segnala un problema, o con il modulo in fondo a questa pagina. Se il problema è già noto, vedi la risposta prima di inviare.",
+    "ja": "ゲームが止まると、Texelが必要な情報（ゲーム、本体、デバイス、Texelのバージョン、エラー）を含むレポートの送信を提案します。何をしていたかを書き添えて送ってください。\n\n「設定」›「ヘルプとフィードバック」›「問題を報告」や、このページの下にあるフォームから、いつでも送ることもできます。既知の問題であれば、送信する前に回答が表示されます。",
+    "ko": "게임이 멈추면 Texel이 필요한 정보(게임, 콘솔, 기기, Texel 버전, 오류)가 담긴 보고서를 보내도록 안내합니다. 보내 주시고, 무엇을 하고 있었는지 덧붙여 주세요.\n\n언제든지 설정 › 도움말 및 피드백 › 문제 보고에서, 또는 이 페이지 아래의 양식으로 보낼 수도 있습니다. 이미 알려진 문제라면 보내기 전에 답변이 표시됩니다.",
+    "zh-Hans": "游戏停止时，Texel 会提供发送报告，其中包含我们需要的信息：游戏、主机、设备、Texel 版本和错误。请发送，并补充你当时在做什么。\n\n你也可以随时在“设置 › 帮助与反馈 › 报告问题”中发送，或使用本页底部的表单。如果是已知问题，发送前就会看到解答。",
+    "zh-Hant": "遊戲停止時，Texel 會提供傳送報告，其中包含我們需要的資訊：遊戲、主機、裝置、Texel 版本和錯誤。請傳送，並補充你當時在做什麼。\n\n你也可以隨時在「設定 › 說明與意見回饋 › 回報問題」中傳送，或使用本頁底部的表單。如果是已知問題，傳送前就會看到解答。",
+    "ar": "عندما تتوقف لعبة، يعرض Texel إرسال تقرير بالتفاصيل التي نحتاجها: اللعبة، وجهاز الألعاب، وجهازك، وإصدار Texel، والخطأ. يُرجى إرساله وإضافة ما كنت تفعله.\n\nيمكنك أيضًا إرسال تقرير في أي وقت من الإعدادات › المساعدة والملاحظات › الإبلاغ عن مشكلة، أو عبر النموذج في أسفل هذه الصفحة. إذا كانت المشكلة معروفة بالفعل، فسترى الإجابة قبل أن ترسل."
+   }
+  },
+  {
+   "id": "report-problem",
+   "console": null,
+   "keywords": [
+    "report a problem",
+    "bug report",
+    "contact",
+    "support",
+    "help",
+    "error message"
+   ],
+   "title": {
+    "en": "How do I report a problem?",
+    "es": "¿Cómo reporto un problema?",
+    "pt-BR": "Como relato um problema?",
+    "fr": "Comment signaler un problème ?",
+    "de": "Wie melde ich ein Problem?",
+    "it": "Come segnalo un problema?",
+    "ja": "問題を報告するには？",
+    "ko": "문제는 어떻게 보고하나요?",
+    "zh-Hans": "如何报告问题？",
+    "zh-Hant": "如何回報問題？",
+    "ar": "كيف أبلغ عن مشكلة؟"
+   },
+   "body": {
+    "en": "In Texel, open Settings › Help and feedback › Report a problem, or tap Send report when a game stops. On the web, use the Report a problem form at the bottom of this page.\n\nInclude the exact error message: reports with the same message are grouped, so we see how many players hit it. If there’s already an answer, it shows before you send.",
+    "es": "En Texel, abre Ajustes › Ayuda y comentarios › Reportar un problema, o toca Enviar informe cuando un juego se detenga. En la web, usa el formulario Reportar un problema al final de esta página.\n\nIncluye el mensaje de error exacto: los reportes con el mismo mensaje se agrupan, así vemos cuántos jugadores se topan con él. Si ya hay una respuesta, aparece antes de que lo envíes.",
+    "pt-BR": "No Texel, abra Ajustes › Ajuda e feedback › Relatar um problema, ou toque em Enviar relatório quando um jogo parar. Na web, use o formulário Relatar um problema no fim desta página.\n\nInclua a mensagem de erro exata: relatórios com a mesma mensagem são agrupados, assim vemos quantos jogadores passam por ela. Se já houver uma resposta, ela aparece antes de você enviar.",
+    "fr": "Dans Texel, ouvrez Réglages › Aide et commentaires › Signaler un problème, ou touchez Envoyer le rapport quand un jeu s’arrête. Sur le web, utilisez le formulaire Signaler un problème en bas de cette page.\n\nIndiquez le message d’erreur exact : les rapports avec le même message sont regroupés, ce qui nous montre combien de joueurs le rencontrent. Si une réponse existe déjà, elle s’affiche avant l’envoi.",
+    "de": "Öffne in Texel Einstellungen › Hilfe und Feedback › Problem melden, oder tippe auf Bericht senden, wenn ein Spiel stoppt. Im Web nutzt du das Formular Problem melden unten auf dieser Seite.\n\nGib die genaue Fehlermeldung an: Berichte mit derselben Meldung werden gruppiert, so sehen wir, wie viele Spieler betroffen sind. Gibt es schon eine Antwort, erscheint sie, bevor du sendest.",
+    "it": "In Texel, apri Impostazioni › Aiuto e feedback › Segnala un problema, oppure tocca Invia rapporto quando un gioco si ferma. Sul web, usa il modulo Segnala un problema in fondo a questa pagina.\n\nIncludi il messaggio di errore esatto: le segnalazioni con lo stesso messaggio vengono raggruppate, così vediamo quanti giocatori lo incontrano. Se c’è già una risposta, appare prima dell’invio.",
+    "ja": "Texelで「設定」›「ヘルプとフィードバック」›「問題を報告」を開くか、ゲームが止まったときに「レポートを送信」をタップします。Webでは、このページの下にある「問題を報告」のフォームを使ってください。\n\nエラーメッセージは正確に書いてください。同じメッセージのレポートはまとめられるので、何人のプレイヤーに起きているかがわかります。すでに回答がある場合は、送信前に表示されます。",
+    "ko": "Texel에서 설정 › 도움말 및 피드백 › 문제 보고를 열거나, 게임이 멈췄을 때 보고서 보내기를 탭하세요. 웹에서는 이 페이지 아래의 문제 보고 양식을 사용하세요.\n\n정확한 오류 메시지를 적어 주세요. 같은 메시지의 보고는 하나로 묶이므로 몇 명의 플레이어가 겪고 있는지 알 수 있습니다. 이미 답변이 있다면 보내기 전에 표시됩니다.",
+    "zh-Hans": "在 Texel 中打开“设置 › 帮助与反馈 › 报告问题”，或在游戏停止时轻点“发送报告”。在网页上，请使用本页底部的“报告问题”表单。\n\n请写上完整的错误信息：相同信息的报告会归为一组，让我们知道有多少玩家遇到。如果已经有解答，发送前就会显示。",
+    "zh-Hant": "在 Texel 中打開「設定 › 說明與意見回饋 › 回報問題」，或在遊戲停止時點一下「傳送報告」。在網頁上，請使用本頁底部的「回報問題」表單。\n\n請寫上完整的錯誤訊息：相同訊息的報告會歸為一組，讓我們知道有多少玩家遇到。如果已經有解答，傳送前就會顯示。",
+    "ar": "في Texel، افتح الإعدادات › المساعدة والملاحظات › الإبلاغ عن مشكلة، أو اضغط على «إرسال التقرير» عندما تتوقف لعبة. على الويب، استخدم نموذج «الإبلاغ عن مشكلة» في أسفل هذه الصفحة.\n\nضمّن رسالة الخطأ كما هي بالضبط: تُجمَّع التقارير التي تحمل الرسالة نفسها، فنرى عدد اللاعبين الذين واجهوها. إذا كانت هناك إجابة بالفعل، فستظهر قبل أن ترسل."
+   }
+  },
+  {
+   "id": "report-game",
+   "console": null,
+   "keywords": [
+    "game report",
+    "how does it run",
+    "compatibility",
+    "tested games",
+    "rating",
+    "works",
+    "playable"
+   ],
+   "title": {
+    "en": "How do I tell you how a game runs?",
+    "es": "¿Cómo les cuento cómo funciona un juego?",
+    "pt-BR": "Como conto para vocês como um jogo roda?",
+    "fr": "Comment vous dire comment tourne un jeu ?",
+    "de": "Wie sage ich euch, wie ein Spiel läuft?",
+    "it": "Come vi dico come gira un gioco?",
+    "ja": "ゲームの動作を伝えるには？",
+    "ko": "게임이 어떻게 돌아가는지 어떻게 알려 주나요?",
+    "zh-Hans": "如何告诉你们游戏运行得怎么样？",
+    "zh-Hant": "如何告訴你們遊戲執行得如何？",
+    "ar": "كيف أخبركم بأداء لعبة؟"
+   },
+   "body": {
+    "en": "Open the game’s page in Texel and tap “How does it run for you?”. It sends your rating with your device and the game’s speed, and the game appears in the community results and on the Tested games page.\n\nWhat helps most: your device, the Texel version, and what goes wrong (speed, sound, graphics or controls). One line is enough.",
+    "es": "Abre la página del juego en Texel y toca “¿Cómo te funciona a ti?”. Se envía tu calificación junto con tu dispositivo y la velocidad del juego, y el juego aparece en los resultados de la comunidad y en la página de Juegos probados.\n\nLo que más ayuda: tu dispositivo, la versión de Texel y qué falla (velocidad, sonido, gráficos o controles). Basta con una línea.",
+    "pt-BR": "Abra a página do jogo no Texel e toque em “Como roda para você?”. Sua avaliação é enviada com seu aparelho e a velocidade do jogo, e o jogo aparece nos resultados da comunidade e na página Jogos testados.\n\nO que mais ajuda: seu aparelho, a versão do Texel e o que dá errado (velocidade, som, gráficos ou controles). Uma linha já basta.",
+    "fr": "Ouvrez la page du jeu dans Texel et touchez « Comment fonctionne-t-il chez vous ? ». Votre note est envoyée avec votre appareil et la vitesse du jeu, et le jeu apparaît dans les résultats de la communauté et sur la page Jeux testés.\n\nCe qui aide le plus : votre appareil, la version de Texel et ce qui ne va pas (vitesse, son, graphismes ou commandes). Une ligne suffit.",
+    "de": "Öffne die Seite des Spiels in Texel und tippe auf „Wie läuft es bei dir?“. Deine Bewertung wird zusammen mit deinem Gerät und der Geschwindigkeit des Spiels gesendet, und das Spiel erscheint in den Ergebnissen der Community und auf der Seite Getestete Spiele.\n\nAm meisten hilft: dein Gerät, die Texel-Version und was nicht stimmt (Geschwindigkeit, Ton, Grafik oder Steuerung). Eine Zeile reicht.",
+    "it": "Apri la pagina del gioco in Texel e tocca “Come funziona per te?”. La tua valutazione viene inviata con il tuo dispositivo e la velocità del gioco, e il gioco compare nei risultati della community e nella pagina Giochi testati.\n\nCiò che aiuta di più: il tuo dispositivo, la versione di Texel e cosa non va (velocità, audio, grafica o controlli). Basta una riga.",
+    "ja": "Texelでゲームのページを開き、「あなたの環境ではどうですか？」をタップします。評価がお使いのデバイスとゲームの速度と一緒に送信され、そのゲームがコミュニティの結果と「テスト済みのゲーム」のページに表示されます。\n\n特に役立つのは、お使いのデバイス、Texelのバージョン、うまくいかない点（速度、音、グラフィック、操作）です。1行で十分です。",
+    "ko": "Texel에서 게임 페이지를 열고 “내 기기에서는 어떤가요?”를 탭하세요. 기기와 게임 속도가 평가와 함께 전송되며, 게임이 커뮤니티 결과와 테스트한 게임 페이지에 표시됩니다.\n\n가장 도움이 되는 정보는 기기, Texel 버전, 그리고 무엇이 잘못되는지(속도, 소리, 그래픽 또는 조작)입니다. 한 줄이면 충분합니다.",
+    "zh-Hans": "在 Texel 中打开游戏页面，轻点“在你这里运行得如何？”。它会将你的评价连同设备和游戏速度一起发送，游戏会出现在社区结果和已测试的游戏页面上。\n\n最有帮助的是：你的设备、Texel 版本，以及出了什么问题（速度、声音、画面或操作）。一句话就够了。",
+    "zh-Hant": "在 Texel 中打開遊戲頁面，點一下「在你這裡執行得如何？」。它會將你的評價連同裝置和遊戲速度一起傳送，遊戲會出現在社群結果和已測試的遊戲頁面上。\n\n最有幫助的是：你的裝置、Texel 版本，以及出了什麼問題（速度、聲音、畫面或操作）。一句話就夠了。",
+    "ar": "افتح صفحة اللعبة في Texel واضغط على «كيف تعمل لديك؟». يُرسل ذلك تقييمك مع جهازك وسرعة اللعبة، وتظهر اللعبة في نتائج المجتمع وفي صفحة «الألعاب المُختبرة».\n\nأكثر ما يساعد: جهازك، وإصدار Texel، وما الذي لا يعمل جيدًا (السرعة أو الصوت أو الرسومات أو التحكم). يكفي سطر واحد."
+   }
+  },
+  {
+   "id": "suggest-feature",
+   "console": null,
+   "keywords": [
+    "feature request",
+    "idea",
+    "suggest",
+    "vote",
+    "request",
+    "wish",
+    "retroachievements",
+    "romm",
+    "rumble"
+   ],
+   "title": {
+    "en": "How do I ask for a feature?",
+    "es": "¿Cómo pido una función?",
+    "pt-BR": "Como peço um recurso?",
+    "fr": "Comment demander une fonctionnalité ?",
+    "de": "Wie wünsche ich mir eine Funktion?",
+    "it": "Come chiedo una nuova funzione?",
+    "ja": "機能をリクエストするには？",
+    "ko": "기능은 어떻게 요청하나요?",
+    "zh-Hans": "如何提出功能建议？",
+    "zh-Hant": "如何提出功能建議？",
+    "ar": "كيف أطلب ميزة؟"
+   },
+   "body": {
+    "en": "Vote for ideas or suggest a new one on the Ideas and reports page (intrapixel.com/texel/feedback), or in Texel: Settings › Help and feedback. The ideas with the most votes get looked at first.",
+    "es": "Vota ideas o sugiere una nueva en la página Ideas y reportes (intrapixel.com/texel/feedback), o en Texel: Ajustes › Ayuda y comentarios. Las ideas con más votos se revisan primero.",
+    "pt-BR": "Vote em ideias ou sugira uma nova na página Ideias e relatos (intrapixel.com/texel/feedback), ou no Texel: Ajustes › Ajuda e feedback. As ideias com mais votos são analisadas primeiro.",
+    "fr": "Votez pour des idées ou proposez-en une nouvelle sur la page Idées et retours (intrapixel.com/texel/feedback), ou dans Texel : Réglages › Aide et commentaires. Les idées qui ont le plus de votes sont étudiées en premier.",
+    "de": "Stimm für Ideen ab oder schlag eine neue vor, auf der Seite Ideen und Berichte (intrapixel.com/texel/feedback) oder in Texel: Einstellungen › Hilfe und Feedback. Die Ideen mit den meisten Stimmen schauen wir uns zuerst an.",
+    "it": "Vota le idee o proponine una nuova nella pagina Idee e segnalazioni (intrapixel.com/texel/feedback), oppure in Texel: Impostazioni › Aiuto e feedback. Le idee con più voti vengono valutate per prime.",
+    "ja": "「アイデアと動作報告」のページ（intrapixel.com/texel/feedback）、またはTexelの「設定」›「ヘルプとフィードバック」で、アイデアに投票したり、新しいアイデアを提案したりできます。投票の多いアイデアから検討します。",
+    "ko": "아이디어와 보고 페이지(intrapixel.com/texel/feedback)에서 아이디어에 투표하거나 새 아이디어를 제안하세요. Texel의 설정 › 도움말 및 피드백에서도 할 수 있습니다. 투표를 가장 많이 받은 아이디어부터 검토합니다.",
+    "zh-Hans": "在建议与反馈页面（intrapixel.com/texel/feedback）为想法投票或提出新想法，也可以在 Texel 中前往“设置 › 帮助与反馈”。得票最多的想法会最先考虑。",
+    "zh-Hant": "在建議與回報頁面（intrapixel.com/texel/feedback）為想法投票或提出新想法，也可以在 Texel 中前往「設定 › 說明與意見回饋」。得票最多的想法會最先考慮。",
+    "ar": "صوّت للأفكار أو اقترح فكرة جديدة في صفحة «الأفكار والتقارير» (intrapixel.com/texel/feedback)، أو في Texel: الإعدادات › المساعدة والملاحظات. نبدأ بالنظر في الأفكار التي تحصل على أكبر عدد من الأصوات."
+   }
+  },
+  {
+   "id": "texel-pro",
+   "console": null,
+   "keywords": [
+    "texel pro",
+    "pro",
+    "subscription",
+    "lifetime",
+    "monthly",
+    "yearly",
+    "price",
+    "what's included",
+    "free"
+   ],
+   "title": {
+    "en": "What does Texel Pro include?",
+    "es": "¿Qué incluye Texel Pro?",
+    "pt-BR": "O que o Texel Pro inclui?",
+    "fr": "Que comprend Texel Pro ?",
+    "de": "Was ist in Texel Pro enthalten?",
+    "it": "Cosa include Texel Pro?",
+    "ja": "Texel Proには何が含まれますか？",
+    "ko": "Texel Pro에는 무엇이 포함되나요?",
+    "zh-Hans": "Texel Pro 包含哪些内容？",
+    "zh-Hant": "Texel Pro 包含哪些內容？",
+    "ar": "ماذا يتضمن Texel Pro؟"
+   },
+   "body": {
+    "en": "Every console, game import, cover art and controller support are free. Texel Pro adds:\n\n- Rewind and up to 40 automatic saves\n- Fast forward up to 4×\n- Unlimited save states for each game\n- Texel Pro controller skin colours, more screen effects and app icons\n- Unlimited controller mapping profiles and a touch layout for each game\n- iCloud Sync of your saves across iPhone, iPad and Mac\n- Texel Labs: new features while they’re still being tested\n\nTexel Pro comes as a monthly or yearly subscription, or Lifetime, a one-time purchase. Prices are shown in Settings › Texel Pro.",
+    "es": "Todas las consolas, la importación de juegos, las portadas y el soporte para controles son gratis. Texel Pro agrega:\n\n- Rebobinar y hasta 40 guardados automáticos\n- Avance rápido de hasta 4×\n- Estados guardados ilimitados para cada juego\n- Colores de Texel Pro para las skins de control, más efectos de pantalla e iconos de la app\n- Perfiles de asignación de controles ilimitados y un diseño táctil para cada juego\n- Sincronización con iCloud de tus partidas guardadas entre iPhone, iPad y Mac\n- Texel Labs: funciones nuevas mientras todavía están en prueba\n\nTexel Pro está disponible como suscripción mensual o anual, o De por vida, una compra única. Los precios aparecen en Ajustes › Texel Pro.",
+    "pt-BR": "Todos os consoles, a importação de jogos, as capas e o suporte a controles são gratuitos. O Texel Pro adiciona:\n\n- Rebobinar e até 40 salvamentos automáticos\n- Avanço rápido de até 4×\n- Save states ilimitados para cada jogo\n- Cores do Texel Pro para as skins de controle, mais efeitos de tela e ícones do app\n- Perfis de mapeamento de controle ilimitados e um layout de toque para cada jogo\n- Sincronização com o iCloud dos seus saves entre iPhone, iPad e Mac\n- Texel Labs: recursos novos enquanto ainda estão em teste\n\nO Texel Pro está disponível como assinatura mensal ou anual, ou Vitalício, uma compra única. Os preços aparecem em Ajustes › Texel Pro.",
+    "fr": "Toutes les consoles, l’import de jeux, les jaquettes et la prise en charge des manettes sont gratuits. Texel Pro ajoute :\n\n- Le rembobinage et jusqu’à 40 sauvegardes automatiques\n- L’avance rapide jusqu’à 4×\n- Des sauvegardes instantanées illimitées pour chaque jeu\n- Les couleurs Texel Pro pour les skins de manette, plus d’effets d’écran et d’icônes de l’app\n- Des profils de configuration de manette illimités et une disposition tactile pour chaque jeu\n- La synchronisation iCloud de vos sauvegardes entre iPhone, iPad et Mac\n- Texel Labs : de nouvelles fonctionnalités pendant qu’elles sont encore en test\n\nTexel Pro est proposé en abonnement mensuel ou annuel, ou À vie, un achat unique. Les prix sont indiqués dans Réglages › Texel Pro.",
+    "de": "Alle Konsolen, der Import von Spielen, Cover und Controller-Unterstützung sind kostenlos. Texel Pro bietet zusätzlich:\n\n- Zurückspulen und bis zu 40 automatische Speicherstände\n- Vorspulen bis 4×\n- Unbegrenzte Speicherstände für jedes Spiel\n- Texel Pro-Farben für Controller-Skins, mehr Bildschirmeffekte und App-Symbole\n- Unbegrenzte Profile für die Controller-Belegung und ein Touch-Layout für jedes Spiel\n- iCloud-Sync deiner Spielstände zwischen iPhone, iPad und Mac\n- Texel Labs: neue Funktionen, während sie noch getestet werden\n\nTexel Pro gibt es als Monats- oder Jahresabo oder als „Lebenslang“, ein einmaliger Kauf. Die Preise stehen unter Einstellungen › Texel Pro.",
+    "it": "Tutte le console, l’importazione dei giochi, le copertine e il supporto ai controller sono gratuiti. Texel Pro aggiunge:\n\n- Riavvolgimento e fino a 40 salvataggi automatici\n- Avanti veloce fino a 4×\n- Stati salvati illimitati per ogni gioco\n- Colori delle skin del controller Texel Pro, più effetti schermo e icone dell’app\n- Profili di mappatura dei controller illimitati e un layout touch per ogni gioco\n- Sincronizzazione iCloud dei salvataggi tra iPhone, iPad e Mac\n- Texel Labs: nuove funzioni mentre sono ancora in prova\n\nTexel Pro è disponibile come abbonamento mensile o annuale, oppure A vita, un acquisto unico. I prezzi sono in Impostazioni › Texel Pro.",
+    "ja": "すべての本体、ゲームの読み込み、カバーアート、コントローラー対応は無料です。Texel Proでは次の機能が加わります。\n\n- 巻き戻しと最大40個の自動セーブ\n- 最大4倍の早送り\n- ゲームごとに無制限のステートセーブ\n- Texel Proのコントローラースキンのカラー、追加の画面エフェクトとAppアイコン\n- 無制限のコントローラー割り当てプロファイルと、ゲームごとのタッチレイアウト\n- iPhone、iPad、Mac間でセーブデータを同期するiCloud同期\n- Texel Labs：テスト中の新機能\n\nTexel Proは月額または年額のサブスクリプションのほか、一度だけの購入の「買い切り」もあります。価格は「設定」›「Texel Pro」に表示されます。",
+    "ko": "모든 콘솔, 게임 가져오기, 커버 아트, 컨트롤러 지원은 무료입니다. Texel Pro에는 다음이 추가됩니다.\n\n- 되감기와 최대 40개의 자동 세이브\n- 최대 4배 빨리 감기\n- 게임마다 무제한 세이브 스테이트\n- Texel Pro 컨트롤러 스킨 색상, 더 많은 화면 효과와 앱 아이콘\n- 무제한 컨트롤러 매핑 프로필과 게임별 터치 레이아웃\n- iPhone, iPad, Mac 간 세이브 iCloud 동기화\n- Texel Labs: 아직 테스트 중인 새로운 기능\n\nTexel Pro는 월간 또는 연간 구독, 또는 한 번만 구입하는 평생 이용으로 제공됩니다. 가격은 설정 › Texel Pro에서 볼 수 있습니다.",
+    "zh-Hans": "所有主机、游戏导入、封面图和手柄支持都是免费的。Texel Pro 增加：\n\n- 倒带和最多 40 个自动存档\n- 最高 4 倍快进\n- 每款游戏无限个即时存档\n- Texel Pro 手柄皮肤配色、更多屏幕效果和 App 图标\n- 无限个手柄映射配置，以及每款游戏单独的触控布局\n- 通过 iCloud 同步在 iPhone、iPad 和 Mac 之间同步存档\n- Texel Labs：仍在测试中的新功能\n\nTexel Pro 提供按月或按年订阅，以及一次性购买的终身版。价格显示在“设置 › Texel Pro”中。",
+    "zh-Hant": "所有主機、遊戲匯入、封面圖和控制器支援都是免費的。Texel Pro 增加：\n\n- 倒轉和最多 40 個自動存檔\n- 最高 4 倍快轉\n- 每款遊戲無限個即時存檔\n- Texel Pro 控制器面板配色、更多螢幕效果和 App 圖像\n- 無限個控制器對應設定檔，以及每款遊戲專屬的觸控配置\n- 透過 iCloud 同步在 iPhone、iPad 和 Mac 之間同步存檔\n- Texel Labs：仍在測試中的新功能\n\nTexel Pro 提供月費或年繳訂閱，以及一次性購買的終身方案。價格顯示在「設定 › Texel Pro」中。",
+    "ar": "كل الأجهزة واستيراد الألعاب وصور الأغلفة ودعم وحدات التحكم مجانية. يضيف Texel Pro:\n\n- الترجيع وما يصل إلى 40 حفظًا تلقائيًا\n- التقديم السريع حتى 4×\n- حالات محفوظة غير محدودة لكل لعبة\n- ألوان سمات وحدة التحكم من Texel Pro، والمزيد من تأثيرات الشاشة وأيقونات التطبيق\n- ملفات تعريف غير محدودة لتعيين أزرار وحدة التحكم، وتخطيط لمس لكل لعبة\n- مزامنة iCloud لبيانات الحفظ عبر iPhone وiPad وMac\n- ‏Texel Labs: ميزات جديدة لا تزال قيد الاختبار\n\nيتوفر Texel Pro كاشتراك شهري أو سنوي، أو «مدى الحياة»، وهو شراء لمرة واحدة. تظهر الأسعار في الإعدادات › Texel Pro."
+   }
+  },
+  {
+   "id": "restore-pro",
+   "console": null,
+   "keywords": [
+    "restore",
+    "restore purchases",
+    "lost pro",
+    "new iphone",
+    "purchase"
+   ],
+   "title": {
+    "en": "How do I restore Texel Pro?",
+    "es": "¿Cómo restauro Texel Pro?",
+    "pt-BR": "Como restauro o Texel Pro?",
+    "fr": "Comment restaurer Texel Pro ?",
+    "de": "Wie stelle ich Texel Pro wieder her?",
+    "it": "Come ripristino Texel Pro?",
+    "ja": "Texel Proを復元するには？",
+    "ko": "Texel Pro는 어떻게 복원하나요?",
+    "zh-Hans": "如何恢复 Texel Pro？",
+    "zh-Hant": "如何回復 Texel Pro？",
+    "ar": "كيف أستعيد Texel Pro؟"
+   },
+   "body": {
+    "en": "Open Settings › Texel Pro › Restore Purchases, signed in with the Apple Account you bought it with.",
+    "es": "Abre Ajustes › Texel Pro › Restaurar compras con la cuenta de Apple con la que lo compraste.",
+    "pt-BR": "Abra Ajustes › Texel Pro › Restaurar Compras, com a Conta Apple usada na compra.",
+    "fr": "Ouvrez Réglages › Texel Pro › Restaurer les achats, connecté au compte Apple utilisé pour l’achat.",
+    "de": "Öffne Einstellungen › Texel Pro › Käufe wiederherstellen, angemeldet mit dem Apple Account, mit dem du gekauft hast.",
+    "it": "Apri Impostazioni › Texel Pro › Ripristina acquisti, con l’Account Apple usato per l’acquisto.",
+    "ja": "購入時のApple Accountでサインインした状態で、設定 › Texel Pro › 購入を復元を開きます。",
+    "ko": "구입할 때 사용한 Apple 계정으로 로그인한 상태에서 설정 › Texel Pro › 구입 항목 복원을 여세요.",
+    "zh-Hans": "使用购买时的 Apple 账户登录，打开 设置 › Texel Pro › 恢复购买。",
+    "zh-Hant": "使用購買時的 Apple 帳號登入，打開 設定 › Texel Pro › 回復購買項目。",
+    "ar": "افتح الإعدادات › Texel Pro › استعادة المشتريات، مع تسجيل الدخول بحساب Apple الذي اشتريته به."
+   }
+  },
+  {
+   "id": "cancel-subscription",
+   "console": null,
+   "keywords": [
+    "cancel",
+    "subscription",
+    "unsubscribe",
+    "monthly",
+    "yearly",
+    "renew"
+   ],
+   "title": {
+    "en": "How do I cancel my subscription?",
+    "es": "¿Cómo cancelo mi suscripción?",
+    "pt-BR": "Como cancelo minha assinatura?",
+    "fr": "Comment résilier mon abonnement ?",
+    "de": "Wie kündige ich mein Abo?",
+    "it": "Come annullo l’abbonamento?",
+    "ja": "サブスクリプションを解約するには？",
+    "ko": "구독은 어떻게 해지하나요?",
+    "zh-Hans": "如何取消订阅？",
+    "zh-Hant": "如何取消訂閱？",
+    "ar": "كيف ألغي اشتراكي؟"
+   },
+   "body": {
+    "en": "Open the Settings app on your iPhone or iPad › your name › Subscriptions › Texel. Cancel at least 24 hours before the end of the current period. Lifetime is a one-time purchase and doesn’t renew.",
+    "es": "Abre la app Ajustes de tu iPhone o iPad › tu nombre › Suscripciones › Texel. Cancela al menos 24 horas antes de que termine el período actual. De por vida es una compra única y no se renueva.",
+    "pt-BR": "Abra o app Ajustes do iPhone ou iPad › seu nome › Assinaturas › Texel. Cancele pelo menos 24 horas antes do fim do período atual. O Vitalício é uma compra única e não se renova.",
+    "fr": "Ouvrez l’app Réglages de votre iPhone ou iPad › votre nom › Abonnements › Texel. Résiliez au moins 24 heures avant la fin de la période en cours. L’offre À vie est un achat unique qui ne se renouvelle pas.",
+    "de": "Öffne die Einstellungen-App auf deinem iPhone oder iPad › dein Name › Abonnements › Texel. Kündige spätestens 24 Stunden vor Ende des aktuellen Zeitraums. „Lebenslang“ ist ein einmaliger Kauf und verlängert sich nicht.",
+    "it": "Apri l’app Impostazioni di iPhone o iPad › il tuo nome › Abbonamenti › Texel. Annulla almeno 24 ore prima della fine del periodo in corso. A vita è un acquisto unico e non si rinnova.",
+    "ja": "iPhoneまたはiPadの「設定」App › ユーザ名 › サブスクリプション › Texelを開きます。現在の期間が終わる24時間以上前に解約してください。買い切りは一度だけの購入で、更新されません。",
+    "ko": "iPhone 또는 iPad의 설정 앱 › 사용자 이름 › 구독 › Texel을 여세요. 현재 기간이 끝나기 최소 24시간 전에 해지하세요. 평생 이용은 한 번만 구입하는 상품이며 갱신되지 않습니다.",
+    "zh-Hans": "打开 iPhone 或 iPad 上的“设置”App › 你的姓名 › 订阅 › Texel。请在当前周期结束前至少 24 小时取消。终身是一次性购买，不会续订。",
+    "zh-Hant": "打開 iPhone 或 iPad 上的「設定」App › 你的名稱 › 訂閱項目 › Texel。請在目前週期結束前至少 24 小時取消。終身方案為一次性購買，不會續訂。",
+    "ar": "افتح تطبيق الإعدادات على iPhone أو iPad › اسمك › الاشتراكات › Texel. ألغِ الاشتراك قبل نهاية الفترة الحالية بـ 24 ساعة على الأقل. «مدى الحياة» شراء لمرة واحدة ولا يتجدد."
+   }
+  },
+  {
+   "id": "refund",
+   "console": null,
+   "keywords": [
+    "refund",
+    "money back",
+    "charged",
+    "billing",
+    "purchase"
+   ],
+   "title": {
+    "en": "How do I ask for a refund?",
+    "es": "¿Cómo pido un reembolso?",
+    "pt-BR": "Como peço um reembolso?",
+    "fr": "Comment demander un remboursement ?",
+    "de": "Wie beantrage ich eine Erstattung?",
+    "it": "Come chiedo un rimborso?",
+    "ja": "返金をリクエストするには？",
+    "ko": "환불은 어떻게 요청하나요?",
+    "zh-Hans": "如何申请退款？",
+    "zh-Hant": "如何申請退款？",
+    "ar": "كيف أطلب استرداد المبلغ؟"
+   },
+   "body": {
+    "en": "Purchases are handled by Apple. Request a refund at reportaproblem.apple.com.",
+    "es": "Apple gestiona las compras. Solicita un reembolso en reportaproblem.apple.com.",
+    "pt-BR": "As compras são feitas pela Apple. Peça o reembolso em reportaproblem.apple.com.",
+    "fr": "Les achats sont gérés par Apple. Demandez un remboursement sur reportaproblem.apple.com.",
+    "de": "Käufe wickelt Apple ab. Beantrage eine Erstattung unter reportaproblem.apple.com.",
+    "it": "Gli acquisti sono gestiti da Apple. Richiedi un rimborso su reportaproblem.apple.com.",
+    "ja": "購入はAppleが管理しています。reportaproblem.apple.comから返金をリクエストしてください。",
+    "ko": "구입은 Apple이 처리합니다. reportaproblem.apple.com에서 환불을 요청하세요.",
+    "zh-Hans": "购买由 Apple 处理。请在 reportaproblem.apple.com 申请退款。",
+    "zh-Hant": "購買由 Apple 處理。請至 reportaproblem.apple.com 申請退款。",
+    "ar": "تتولى Apple عمليات الشراء. اطلب استرداد المبلغ من reportaproblem.apple.com."
+   }
+  },
+  {
+   "id": "saves-location",
+   "console": null,
+   "keywords": [
+    "saves",
+    "save files",
+    "where",
+    "files app",
+    "backup",
+    "cloud sync",
+    "lost saves"
+   ],
+   "title": {
+    "en": "Where are my saves?",
+    "es": "¿Dónde están mis partidas guardadas?",
+    "pt-BR": "Onde ficam meus jogos salvos?",
+    "fr": "Où sont mes sauvegardes ?",
+    "de": "Wo sind meine Spielstände?",
+    "it": "Dove sono i miei salvataggi?",
+    "ja": "セーブデータはどこにありますか？",
+    "ko": "세이브는 어디에 있나요?",
+    "zh-Hans": "我的存档在哪里？",
+    "zh-Hant": "我的存檔在哪裡？",
+    "ar": "أين بيانات الحفظ الخاصة بي؟"
+   },
+   "body": {
+    "en": "On your device, in Texel’s folder in the Files app. To keep a copy elsewhere, connect your own storage in Settings › Cloud Sync.",
+    "es": "En tu dispositivo, en la carpeta de Texel de la app Archivos. Para tener una copia en otro lugar, conecta tu propio almacenamiento en Ajustes › Sincronización en la nube.",
+    "pt-BR": "No seu aparelho, na pasta do Texel no app Arquivos. Para ter uma cópia em outro lugar, conecte seu próprio armazenamento em Ajustes › Sincronização na Nuvem.",
+    "fr": "Sur votre appareil, dans le dossier de Texel de l’app Fichiers. Pour en garder une copie ailleurs, connectez votre propre stockage dans Réglages › Synchronisation cloud.",
+    "de": "Auf deinem Gerät, im Texel-Ordner der App „Dateien“. Für eine Kopie an einem anderen Ort verbinde deinen eigenen Speicher unter Einstellungen › Cloud-Sync.",
+    "it": "Sul tuo dispositivo, nella cartella di Texel nell’app File. Per tenerne una copia altrove, collega il tuo spazio di archiviazione in Impostazioni › Sincronizzazione cloud.",
+    "ja": "デバイス内の、「ファイル」AppのTexelフォルダにあります。別の場所にコピーを残すには、設定 › クラウド同期でご自身のストレージを接続してください。",
+    "ko": "기기 안, 파일 앱의 Texel 폴더에 있습니다. 다른 곳에 사본을 두려면 설정 › 클라우드 동기화에서 본인의 저장 공간을 연결하세요.",
+    "zh-Hans": "在你的设备上，“文件”App 的 Texel 文件夹中。如需在别处保留一份副本，请在 设置 › 云同步 中连接你自己的存储空间。",
+    "zh-Hant": "在你的裝置上，「檔案」App 的 Texel 資料夾中。若要在別處保留一份副本，請在 設定 › 雲端同步 中連接你自己的儲存空間。",
+    "ar": "على جهازك، في مجلد Texel في تطبيق الملفات. للاحتفاظ بنسخة في مكان آخر، اربط مساحة التخزين الخاصة بك في الإعدادات › المزامنة السحابية."
+   }
+  },
+  {
+   "id": "import-saves",
+   "console": null,
+   "keywords": [
+    "import saves",
+    "export saves",
+    "transfer",
+    "other emulator",
+    "checkpoint",
+    "jksm",
+    "sav",
+    "save file"
+   ],
+   "title": {
+    "en": "Can I bring my saves from my console or another emulator?",
+    "es": "¿Puedo traer mis partidas de mi consola o de otro emulador?",
+    "pt-BR": "Posso trazer meus saves do console ou de outro emulador?",
+    "fr": "Puis-je reprendre mes sauvegardes de ma console ou d’un autre émulateur ?",
+    "de": "Kann ich Spielstände von meiner Konsole oder einem anderen Emulator übernehmen?",
+    "it": "Posso portare i salvataggi dalla mia console o da un altro emulatore?",
+    "ja": "本体や他のエミュレータのセーブデータを持ってこられますか？",
+    "ko": "콘솔이나 다른 에뮬레이터의 세이브를 가져올 수 있나요?",
+    "zh-Hans": "可以导入主机或其他模拟器的存档吗？",
+    "zh-Hant": "可以匯入主機或其他模擬器的存檔嗎？",
+    "ar": "هل يمكنني نقل بيانات الحفظ من جهاز الألعاب أو من محاكٍ آخر؟"
+   },
+   "body": {
+    "en": "Yes. Open the game’s page in Texel, tap Save files, then Import from Files. Export to Files makes a copy the other way.\n\nFor a 3DS game, import the folder of save files that Checkpoint or JKSM makes on a 3DS; some games also keep extra data, which moves the same way.",
+    "es": "Sí. Abre la página del juego en Texel, toca Archivos de guardado y luego Importar de Archivos. Exportar a Archivos hace una copia en el otro sentido. Para un juego de 3DS, importa la carpeta de archivos de guardado que crean Checkpoint o JKSM en una 3DS; algunos juegos también guardan datos extra, que se mueven igual.",
+    "pt-BR": "Sim. Abra a página do jogo no Texel, toque em Arquivos de salvamento e depois em Importar de Arquivos. Exportar para Arquivos faz uma cópia no sentido contrário. Para um jogo de 3DS, importe a pasta de saves que o Checkpoint ou o JKSM criam no 3DS; alguns jogos também guardam dados extras, que passam do mesmo jeito.",
+    "fr": "Oui. Ouvrez la page du jeu dans Texel, touchez Fichiers de sauvegarde, puis Importer depuis Fichiers. Exporter vers Fichiers fait une copie dans l’autre sens. Pour un jeu 3DS, importez le dossier de sauvegarde que Checkpoint ou JKSM crée sur une 3DS ; certains jeux ont aussi des données supplémentaires, qui se transfèrent de la même façon.",
+    "de": "Ja. Öffne die Seite des Spiels in Texel, tippe auf Spielstände und dann auf Aus „Dateien“ importieren. In „Dateien“ exportieren erstellt eine Kopie in die andere Richtung. Für ein 3DS-Spiel importierst du den Ordner mit Spielständen, den Checkpoint oder JKSM auf einem 3DS anlegt; manche Spiele haben auch Zusatzdaten, die genauso übertragen werden.",
+    "it": "Sì. Apri la pagina del gioco in Texel, tocca File di salvataggio e poi Importa da File. Esporta su File crea una copia nell’altra direzione. Per un gioco 3DS, importa la cartella dei salvataggi creata da Checkpoint o JKSM sulla 3DS; alcuni giochi hanno anche dati extra, che si spostano allo stesso modo.",
+    "ja": "はい。Texelでゲームのページを開き、セーブファイル › 「ファイル」から読み込むをタップします。「ファイル」に書き出すで逆方向のコピーも作れます。3DSのゲームでは、3DS上のCheckpointやJKSMが作るセーブフォルダを読み込みます。追加データがあるゲームも、同じ方法で移せます。",
+    "ko": "네. Texel에서 게임 페이지를 열고 세이브 파일 › 파일에서 가져오기를 탭하세요. 파일로 내보내기로 반대 방향의 사본도 만들 수 있습니다. 3DS 게임은 3DS에서 Checkpoint나 JKSM이 만든 세이브 폴더를 가져오세요. 추가 데이터가 있는 게임도 같은 방법으로 옮깁니다.",
+    "zh-Hans": "可以。在 Texel 中打开游戏页面，轻点 存档文件，然后轻点 从“文件”导入。导出到“文件”可反向复制。3DS 游戏请导入 3DS 上 Checkpoint 或 JKSM 生成的存档文件夹；部分游戏还有额外数据，也用同样方式迁移。",
+    "zh-Hant": "可以。在 Texel 中打開遊戲頁面，點一下 存檔檔案，再點一下 從「檔案」匯入。輸出至「檔案」可反向複製。3DS 遊戲請匯入 3DS 上 Checkpoint 或 JKSM 產生的存檔資料夾；部分遊戲還有額外資料，也用同樣方式轉移。",
+    "ar": "نعم. افتح صفحة اللعبة في Texel، واضغط على «ملفات الحفظ»، ثم «استيراد من الملفات». ويصنع «تصدير إلى الملفات» نسخة في الاتجاه المعاكس.\n\nللعبة 3DS، استورد مجلد ملفات الحفظ الذي يصنعه Checkpoint أو JKSM على جهاز 3DS؛ وبعض الألعاب تحتفظ أيضًا ببيانات إضافية، وتُنقل بالطريقة نفسها."
+   }
+  },
+  {
+   "id": "supported-devices",
+   "console": null,
+   "keywords": [
+    "requirements",
+    "ios 18",
+    "ipad",
+    "iphone",
+    "which devices",
+    "compatible",
+    "older device"
+   ],
+   "title": {
+    "en": "Which iPhones and iPads does Texel work on?",
+    "es": "¿En qué iPhone y iPad funciona Texel?",
+    "pt-BR": "Em quais iPhones e iPads o Texel funciona?",
+    "fr": "Sur quels iPhone et iPad Texel fonctionne-t-il ?",
+    "de": "Auf welchen iPhones und iPads läuft Texel?",
+    "it": "Su quali iPhone e iPad funziona Texel?",
+    "ja": "どのiPhoneとiPadで使えますか？",
+    "ko": "어떤 iPhone과 iPad에서 작동하나요?",
+    "zh-Hans": "Texel 支持哪些 iPhone 和 iPad？",
+    "zh-Hant": "Texel 支援哪些 iPhone 和 iPad？",
+    "ar": "على أي أجهزة iPhone وiPad يعمل Texel؟"
+   },
+   "body": {
+    "en": "Texel needs iOS 18 or later. Every console runs on the iPhone itself, without the speed-up tricks the App Store doesn’t allow, so older consoles run well on most devices, while PlayStation 2, Wii U and Switch games need a recent iPhone or iPad.\n\nThe Tested games page shows how games run on our test iPhones and what players report.",
+    "es": "Texel necesita iOS 18 o posterior. Todas las consolas funcionan en el propio iPhone, sin los trucos de velocidad que la App Store no permite, así que las consolas más antiguas van bien en la mayoría de los dispositivos, mientras que los juegos de PlayStation 2, Wii U y Switch necesitan un iPhone o iPad reciente. La página de Juegos probados muestra cómo funcionan en nuestros iPhone de prueba y lo que cuentan los jugadores.",
+    "pt-BR": "O Texel precisa do iOS 18 ou posterior. Todos os consoles rodam no próprio iPhone, sem os truques de velocidade que a App Store não permite. Por isso, consoles mais antigos rodam bem na maioria dos aparelhos, enquanto jogos de PlayStation 2, Wii U e Switch precisam de um iPhone ou iPad recente. A página Jogos testados mostra como os jogos rodam nos nossos iPhones de teste e o que os jogadores relatam.",
+    "fr": "Texel nécessite iOS 18 ou une version ultérieure. Chaque console tourne sur l’iPhone lui-même, sans les techniques d’accélération que l’App Store interdit : les consoles anciennes tournent bien sur la plupart des appareils, tandis que les jeux PlayStation 2, Wii U et Switch demandent un iPhone ou un iPad récent. La page Jeux testés montre comment les jeux tournent sur nos iPhone de test et ce que signalent les joueurs.",
+    "de": "Texel braucht iOS 18 oder neuer. Jede Konsole läuft direkt auf dem iPhone, ohne die Beschleunigungstricks, die der App Store nicht erlaubt. Ältere Konsolen laufen daher auf den meisten Geräten gut, während Spiele für PlayStation 2, Wii U und Switch ein aktuelles iPhone oder iPad brauchen. Die Seite Getestete Spiele zeigt, wie Spiele auf unseren Test-iPhones laufen und was Spieler berichten.",
+    "it": "Texel richiede iOS 18 o successivo. Ogni console gira sull’iPhone stesso, senza i trucchi di accelerazione che l’App Store non consente: le console più vecchie girano bene sulla maggior parte dei dispositivi, mentre i giochi PlayStation 2, Wii U e Switch richiedono un iPhone o un iPad recente. La pagina Giochi testati mostra come girano i giochi sui nostri iPhone di prova e cosa segnalano i giocatori.",
+    "ja": "TexelにはiOS 18以降が必要です。すべての本体をApp Storeが認めていない高速化の仕組みを使わずにiPhone上で動かすため、古い本体はほとんどのデバイスで快適に動きますが、PlayStation 2、Wii U、Switchのゲームには新しいiPhoneやiPadが必要です。テスト済みのゲームのページで、テスト用iPhoneでの動作とプレイヤーの報告を確認できます。",
+    "ko": "Texel은 iOS 18 이상이 필요합니다. 모든 콘솔이 App Store가 허용하지 않는 가속 기법 없이 iPhone에서 직접 돌아가기 때문에, 오래된 콘솔은 대부분의 기기에서 잘 돌아가지만 PlayStation 2, Wii U, Switch 게임에는 최신 iPhone이나 iPad가 필요합니다. 테스트한 게임 페이지에서 테스트용 iPhone에서의 실행 결과와 플레이어 보고를 볼 수 있습니다.",
+    "zh-Hans": "Texel 需要 iOS 18 或更高版本。所有主机都在 iPhone 本身上运行，不使用 App Store 不允许的加速手段，因此较老的主机在大多数设备上运行良好，而 PlayStation 2、Wii U 和 Switch 游戏需要较新的 iPhone 或 iPad。已测试的游戏页面列出了游戏在我们测试用 iPhone 上的表现和玩家的反馈。",
+    "zh-Hant": "Texel 需要 iOS 18 或以上版本。所有主機都在 iPhone 本身上執行，不使用 App Store 不允許的加速手法，因此較舊的主機在大多數裝置上都能順暢執行，而 PlayStation 2、Wii U 和 Switch 遊戲需要較新的 iPhone 或 iPad。已測試的遊戲頁面列出了遊戲在我們測試用 iPhone 上的表現與玩家的回報。",
+    "ar": "يتطلب Texel نظام iOS 18 أو أحدث. تعمل محاكاة كل جهاز ألعاب على iPhone نفسه، بدون حيل التسريع التي لا يسمح بها App Store، لذلك تعمل أجهزة الألعاب الأقدم جيدًا على معظم الأجهزة، بينما تحتاج ألعاب PlayStation 2 وWii U وSwitch إلى iPhone أو iPad حديث.\n\nتعرض صفحة «الألعاب المُختبرة» كيف تعمل الألعاب على أجهزة iPhone التي نختبر عليها وما يبلغ عنه اللاعبون."
+   }
+  },
+  {
+   "id": "no-keys-bios-games",
+   "console": null,
+   "keywords": [
+    "download games",
+    "roms",
+    "send keys",
+    "bios download",
+    "firmware download",
+    "where to get"
+   ],
+   "title": {
+    "en": "Can you send me keys, a BIOS, firmware or games?",
+    "es": "¿Me pueden enviar claves, un BIOS, firmware o juegos?",
+    "pt-BR": "Vocês podem me enviar chaves, BIOS, firmware ou jogos?",
+    "fr": "Pouvez-vous m’envoyer des clés, un BIOS, un firmware ou des jeux ?",
+    "de": "Könnt ihr mir Schlüssel, ein BIOS, Firmware oder Spiele schicken?",
+    "it": "Potete mandarmi chiavi, un BIOS, firmware o giochi?",
+    "ja": "キー、BIOS、ファームウェア、ゲームを送ってもらえますか？",
+    "ko": "키, BIOS, 펌웨어, 게임을 보내 줄 수 있나요?",
+    "zh-Hans": "你们能给我发密钥、BIOS、固件或游戏吗？",
+    "zh-Hant": "你們能寄金鑰、BIOS、韌體或遊戲給我嗎？",
+    "ar": "هل يمكنكم إرسال مفاتيح أو BIOS أو برنامج ثابت أو ألعاب لي؟"
+   },
+   "body": {
+    "en": "No. Texel never includes, downloads or shares them. Use the files from your own consoles, cartridges and discs.",
+    "es": "No. Texel nunca los incluye, descarga ni comparte. Usa los archivos de tus propias consolas, cartuchos y discos.",
+    "pt-BR": "Não. O Texel nunca os inclui, baixa ou compartilha. Use os arquivos dos seus próprios consoles, cartuchos e discos.",
+    "fr": "Non. Texel ne les inclut, ne les télécharge ni ne les partage jamais. Utilisez les fichiers de vos propres consoles, cartouches et disques.",
+    "de": "Nein. Texel enthält, lädt oder teilt sie nie. Nutze die Dateien deiner eigenen Konsolen, Module und Discs.",
+    "it": "No. Texel non li include, non li scarica e non li condivide mai. Usa i file delle tue console, cartucce e dischi.",
+    "ja": "いいえ。Texelがそれらを同梱、ダウンロード、共有することはありません。ご自身の本体、カートリッジ、ディスクのファイルをお使いください。",
+    "ko": "아니요. Texel은 이를 포함하거나 다운로드하거나 공유하지 않습니다. 본인의 콘솔, 카트리지, 디스크에서 만든 파일을 사용하세요.",
+    "zh-Hans": "不能。Texel 从不附带、下载或分享这些文件。请使用你自己的主机、卡带和光盘中的文件。",
+    "zh-Hant": "不能。Texel 從不附帶、下載或分享這些檔案。請使用你自己的主機、卡帶和光碟中的檔案。",
+    "ar": "لا. لا يتضمن Texel هذه الملفات ولا ينزّلها ولا يشاركها أبدًا. استخدم الملفات من أجهزتك وخراطيشك وأقراصك."
+   }
+  },
+  {
+   "id": "contact",
+   "console": null,
+   "keywords": [
+    "email",
+    "contact",
+    "privacy",
+    "billing",
+    "write to us",
+    "hello@intrapixel.com"
+   ],
+   "title": {
+    "en": "How do I contact you?",
+    "es": "¿Cómo me comunico con ustedes?",
+    "pt-BR": "Como entro em contato com vocês?",
+    "fr": "Comment vous contacter ?",
+    "de": "Wie erreiche ich euch?",
+    "it": "Come vi contatto?",
+    "ja": "お問い合わせ方法は？",
+    "ko": "어떻게 연락하나요?",
+    "zh-Hans": "如何联系你们？",
+    "zh-Hant": "如何聯絡你們？",
+    "ar": "كيف أتواصل معكم؟"
+   },
+   "body": {
+    "en": "For purchases, refunds and privacy, write to hello@intrapixel.com.\n\nFor a game or an error, Report a problem is faster: it reaches us with the details we need, and it shows the answer right away when there already is one.",
+    "es": "Para compras, reembolsos y privacidad, escribe a hello@intrapixel.com.\n\nPara un juego o un error, Reportar un problema es más rápido: nos llega con los datos que necesitamos y, si ya hay una respuesta, la muestra al instante.",
+    "pt-BR": "Para compras, reembolsos e privacidade, escreva para hello@intrapixel.com.\n\nPara um jogo ou um erro, Relatar um problema é mais rápido: chega até nós com os dados de que precisamos e mostra a resposta na hora quando ela já existe.",
+    "fr": "Pour les achats, les remboursements et la confidentialité, écrivez à hello@intrapixel.com.\n\nPour un jeu ou une erreur, Signaler un problème est plus rapide : le rapport nous arrive avec les informations dont nous avons besoin, et la réponse s’affiche tout de suite si elle existe déjà.",
+    "de": "Für Käufe, Erstattungen und Datenschutz schreib an hello@intrapixel.com.\n\nBei einem Spiel oder einem Fehler geht Problem melden schneller: Der Bericht erreicht uns mit den Angaben, die wir brauchen, und zeigt sofort die Antwort, wenn es schon eine gibt.",
+    "it": "Per acquisti, rimborsi e privacy, scrivi a hello@intrapixel.com.\n\nPer un gioco o un errore, Segnala un problema è più veloce: ci arriva con i dati che ci servono e mostra subito la risposta quando ce n’è già una.",
+    "ja": "購入、返金、プライバシーについては、hello@intrapixel.comまでご連絡ください。\n\nゲームやエラーについては、「問題を報告」のほうが早く対応できます。必要な情報と一緒に私たちに届き、すでに回答がある場合はすぐに表示されます。",
+    "ko": "구입, 환불, 개인정보 관련 문의는 hello@intrapixel.com으로 보내 주세요.\n\n게임이나 오류는 문제 보고가 더 빠릅니다. 필요한 정보와 함께 전달되고, 이미 답변이 있다면 바로 보여 줍니다.",
+    "zh-Hans": "关于购买、退款和隐私，请写信至 hello@intrapixel.com。\n\n关于游戏或错误，“报告问题”更快：它会带着我们需要的信息送达，如果已有解答，也会立即显示。",
+    "zh-Hant": "關於購買、退款和隱私，請寫信至 hello@intrapixel.com。\n\n關於遊戲或錯誤，「回報問題」更快：它會帶著我們需要的資訊送達，如果已有解答，也會立即顯示。",
+    "ar": "للمشتريات واسترداد المبالغ والخصوصية، راسلنا على hello@intrapixel.com.\n\nإذا كان الأمر يتعلق بلعبة أو بخطأ، فإن «الإبلاغ عن مشكلة» أسرع: يصلنا مع التفاصيل التي نحتاجها، ويعرض الإجابة فورًا إن كانت موجودة بالفعل."
+   }
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+diff --git a/uc.c b/uc.c
+--- a/uc.c
++++ b/uc.c
+@@ -44,7 +44,14 @@ static void hook_count_block_cb(struct uc_struct *uc, uint64_t address,
+     if (!remaining) {
+         uc_emu_stop(uc);
+     } else if (instructions > remaining) {
+-        uc->embedder_retry_limit = (uint32_t)remaining;
++        if (uc->embedder_block_exits) {
++            uc->cpu->cflags_next_tb =
++                (uc->cpu->embedder_parallel_cpus ? 0x00080000u : 0u) |
++                ((uint32_t)remaining & 0x00007fffu);
++            uc->cpu->icount_decr_ptr->u16.high = -1;
++        } else {
++            uc->embedder_retry_limit = (uint32_t)remaining;
++        }
+     } else {
+         uc->emu_counter += instructions;
+         uc->count_block_address = address;
+@@ -1218,8 +1225,8 @@ uc_err uc_emu_start(uc_engine *uc, uint64_t begin, uint64_t until,
+ 
+     uc->emu_count = count;
+     // A translation-filter owner manages its own instruction entries. Keep
+-    // the legacy counter there; ordinary A64 runs use fixed-width TB counts.
+-    bool block_count = uc->arch == UC_ARCH_ARM64 &&
++    // the legacy counter there; ordinary A64 and A32 runs use TB icounts.
++    bool block_count = (uc->arch == UC_ARCH_ARM64 || uc->arch == UC_ARCH_ARM) &&
+                        !uc->embedder_insn_filter && !uc->embedder_acct.enabled;
+     uc->count_block_instructions = 0;
+     // Remove the old counter when changing accounting mode as well.

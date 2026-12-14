@@ -1,0 +1,223 @@
+diff --git a/src/citra_libretro/citra_libretro.cpp b/src/citra_libretro/citra_libretro.cpp
+index 2c7d89c..da49d17 100644
+--- a/src/citra_libretro/citra_libretro.cpp
++++ b/src/citra_libretro/citra_libretro.cpp
+@@ -5,6 +5,7 @@
+ #include <algorithm>
+ #include <array>
+ #include <charconv>
++#include <cstring>
+ #include <list>
+ #include <numeric>
+ #include <string_view>
+@@ -435,13 +436,122 @@ static void setup_memory_maps() {
+     }
+ }
+ 
++// Texel: why the last load failed, for the frontend (texel_azahar_load_error below). Every way retro_load_game, or
++// the load it starts in context_reset, can fail sets one of these codes and a technical detail for the log.
++namespace TexelLoad {
++enum Code : int {
++    None = 0,
++    FileUnreadable = 1,     // the file can't be opened (missing, no permission, not downloaded)
++    InstallableArchive = 2, // a .cia: Azahar has no loader for it, only an installer
++    UnknownFormat = 3,      // not a 3DS program format Azahar knows
++    Encrypted = 4,          // an NCCH without NoCrypto
++    InvalidFormat = 5,      // a 3DS header, but not what it should be (a cartridge partition that isn't an NCCH)
++    GbaVirtualConsole = 6,  // a GBA Virtual Console title
++    Damaged = 7,            // the program's headers or code couldn't be read (cut short or damaged)
++    NewThreeDSOnly = 8,     // a New 3DS game with the Old 3DS model selected
++    NotAProgram = 9,        // an NCCH that isn't executable: an update or DLC's data, a manual, a system archive
++    Graphics = 10,          // the frontend refused the pixel format or the hardware renderer
++    Other = 11,             // anything else; the detail names the status
++};
++static int code = None;
++static std::string detail;
++
++static void Set(int new_code, std::string new_detail) {
++    code = new_code;
++    detail = std::move(new_detail);
++    LOG_ERROR(Frontend, "Texel load error {}: {}", code, detail);
++}
++
++static void Clear() {
++    code = None;
++    detail.clear();
++}
++
++/// GetLoader returned nothing: the file can't be opened, it's a .cia, or Azahar doesn't know the format.
++static void SetNoLoader(const std::string& path) {
++    FileUtil::IOFile file(path, "rb");
++    if (!file.IsOpen()) {
++        Set(FileUnreadable, "Can't open " + path);
++        return;
++    }
++    u32 header_size = 0;
++    if (file.ReadBytes(&header_size, sizeof(header_size)) == sizeof(header_size) && header_size == 0x2020) {
++        Set(InstallableArchive, "A .cia has no loader: " + path);
++        return;
++    }
++    std::string extension;
++    Common::SplitPath(path, nullptr, nullptr, &extension);
++    if (Loader::GuessFromExtension(extension) == Loader::FileType::CIA) {
++        Set(InstallableArchive, "A .cia has no loader: " + path);
++        return;
++    }
++    Set(UnknownFormat, "No loader for " + path + " (size " + std::to_string(file.GetSize()) + ")");
++}
++
++static void SetFromLoader(Loader::ResultStatus status, const char* step) {
++    std::string where = std::string(step) + ": loader status " + std::to_string(static_cast<int>(status));
++    switch (status) {
++    case Loader::ResultStatus::ErrorEncrypted:
++        Set(Encrypted, where);
++        break;
++    case Loader::ResultStatus::ErrorInvalidFormat:
++        Set(InvalidFormat, where);
++        break;
++    case Loader::ResultStatus::ErrorGbaTitle:
++        Set(GbaVirtualConsole, where);
++        break;
++    case Loader::ResultStatus::Error:
++        Set(Damaged, where);
++        break;
++    default:
++        Set(Other, where);
++        break;
++    }
++}
++
++static void SetFromSystem(Core::System::ResultStatus status) {
++    std::string where = "System::Load status " + std::to_string(static_cast<int>(status));
++    using Status = Core::System::ResultStatus;
++    switch (status) {
++    case Status::ErrorGetLoader:
++        SetNoLoader(LibRetro::settings.file_path);
++        break;
++    case Status::ErrorLoader_ErrorEncrypted:
++        Set(Encrypted, where);
++        break;
++    case Status::ErrorLoader_ErrorInvalidFormat:
++        Set(InvalidFormat, where);
++        break;
++    case Status::ErrorLoader_ErrorGbaTitle:
++        Set(GbaVirtualConsole, where);
++        break;
++    case Status::ErrorLoader:
++        Set(Damaged, where);
++        break;
++    case Status::ErrorN3DSApplication:
++        Set(NewThreeDSOnly, where);
++        break;
++    default:
++        Set(Other, where);
++        break;
++    }
++}
++} // namespace TexelLoad
++
+ static bool do_load_game() {
+     const Core::System::ResultStatus load_result{
+         Core::System::GetInstance().Load(*emu_instance->emu_window, LibRetro::settings.file_path)};
+ 
++    if (load_result != Core::System::ResultStatus::Success) {
++        TexelLoad::SetFromSystem(load_result);
++    }
++
+     switch (load_result) {
+     case Core::System::ResultStatus::Success:
+         break; // Expected case
++    case Core::System::ResultStatus::ErrorN3DSApplication:
++        LibRetro::DisplayMessage("This game needs a New 3DS.");
++        return false;
+     case Core::System::ResultStatus::ErrorGetLoader:
+         LibRetro::DisplayMessage("Failed to obtain loader for specified ROM!");
+         return false;
+@@ -587,6 +697,7 @@ bool retro_load_game(const struct retro_game_info* info) {
+ #endif
+ 
+     UpdateSettings();
++    TexelLoad::Clear();
+ 
+     // If using HW rendering, don't actually load the game here. azahar wants
+     // the graphics context ready and available before calling System::Load.
+@@ -600,11 +711,13 @@ bool retro_load_game(const struct retro_game_info* info) {
+     {
+         auto loader = Loader::GetLoader(LibRetro::settings.file_path);
+         if (!loader) {
++            TexelLoad::SetNoLoader(LibRetro::settings.file_path);
+             LibRetro::DisplayMessage("Failed to obtain loader for the specified ROM.");
+             return false;
+         }
+         auto [memory_mode, result] = loader->LoadKernelMemoryMode();
+         if (result != Loader::ResultStatus::Success) {
++            TexelLoad::SetFromLoader(result, "LoadKernelMemoryMode");
+             switch (result) {
+             case Loader::ResultStatus::ErrorEncrypted:
+                 LibRetro::DisplayMessage(
+@@ -622,11 +735,32 @@ bool retro_load_game(const struct retro_game_info* info) {
+             }
+             return false;
+         }
++        // Texel: two failures System::Load would only meet after the renderer is set up (on Vulkan, after this
++        // function has returned true): a file that holds no program, and a New 3DS game on an Old 3DS.
++        bool executable = true;
++        if (const auto status = loader->IsExecutable(executable);
++            status != Loader::ResultStatus::Success) {
++            TexelLoad::SetFromLoader(status, "IsExecutable");
++            LibRetro::DisplayMessage("Failed to load ROM metadata.");
++            return false;
++        }
++        if (!executable) {
++            TexelLoad::Set(TexelLoad::NotAProgram,
++                           "The NCCH isn't executable: " + LibRetro::settings.file_path);
++            LibRetro::DisplayMessage("This file holds no program.");
++            return false;
++        }
++        if (!Settings::values.is_new_3ds.GetValue() && loader->IsN3DSExclusive()) {
++            TexelLoad::Set(TexelLoad::NewThreeDSOnly, "New 3DS exclusive with the Old 3DS model");
++            LibRetro::DisplayMessage("This game needs a New 3DS.");
++            return false;
++        }
+         // Stash the loader so System::Load can reuse it instead of re-opening
+         Core::System::GetInstance().RegisterAppLoaderEarly(loader);
+     }
+ 
+     if (!LibRetro::SetPixelFormat(RETRO_PIXEL_FORMAT_XRGB8888)) {
++        TexelLoad::Set(TexelLoad::Graphics, "The frontend refused XRGB8888");
+         LibRetro::DisplayMessage("XRGB8888 is not supported.");
+         return false;
+     }
+@@ -674,6 +808,7 @@ bool retro_load_game(const struct retro_game_info* info) {
+         emu_instance->hw_render.context_destroy = context_destroy;
+         emu_instance->hw_render.cache_context = true;
+         if (!LibRetro::SetHWRenderer(&emu_instance->hw_render)) {
++            TexelLoad::Set(TexelLoad::Graphics, "The frontend refused the Vulkan renderer");
+             LibRetro::DisplayMessage("Failed to set HW renderer");
+             return false;
+         }
+@@ -919,3 +1054,15 @@ extern "C" __attribute__((visibility("default"))) int texel_azahar_install_cia(
+         };
+     return static_cast<int>(Service::AM::InstallCIA(cia_path, std::move(callback)));
+ }
++
++// Texel: why the last retro_load_game failed, or the load it started when the renderer came up (context_reset, on
++// Vulkan after retro_load_game has returned true). 0 when nothing failed; otherwise a TexelLoad::Code above. `detail`
++// (may be null) gets a technical, English description for the log, cut to `capacity` bytes.
++extern "C" __attribute__((visibility("default"))) int texel_azahar_load_error(char* detail, size_t capacity) {
++    if (detail && capacity > 0) {
++        const size_t length = std::min(capacity - 1, TexelLoad::detail.size());
++        std::memcpy(detail, TexelLoad::detail.data(), length);
++        detail[length] = 0;
++    }
++    return TexelLoad::code;
++}
+diff --git a/src/citra_libretro/libretro.osx.def b/src/citra_libretro/libretro.osx.def
+index 9fe1c85..1efb3ad 100644
+--- a/src/citra_libretro/libretro.osx.def
++++ b/src/citra_libretro/libretro.osx.def
+@@ -28,3 +28,4 @@ _retro_get_memory_size
+ _retro_texel_get_3ds_title_id
+ _retro_texel_get_3ds_screen_rects
+ _texel_azahar_install_cia
++_texel_azahar_load_error

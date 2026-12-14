@@ -1,0 +1,63 @@
+name: Build Texel IPA (ad-hoc)
+
+# Produces an unsigned/ad-hoc device IPA from the v1.0.7 source.
+# Signing is intentionally disabled: the IPA can be installed with
+# sideloading tools (Sideloadly, AltStore, etc.) without an Apple account.
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Show Xcode version
+        run: xcodebuild -version
+
+      # project.yml is the source of truth; its preGenCommand writes
+      # build/TexelArtwork.xcconfig, which the target references.
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      # The project hardcodes team LSE6GR5F2W and a Manual signing identity.
+      # Override all of it so the archive is unsigned and needs no secrets.
+      - name: Archive (unsigned)
+        run: |
+          xcodebuild archive \
+            -scheme Texel \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Texel.xcarchive" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGN_IDENTITY="" \
+            PROVISIONING_PROFILE_SPECIFIER="" \
+            DEVELOPMENT_TEAM=""
+
+      # exportArchive requires a signing identity/profile, so wrap the
+      # archived .app in the standard IPA container manually.
+      - name: Package IPA
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/Texel.xcarchive/Products/Applications/Texel.app"
+          test -d "$APP"
+          mkdir -p "$RUNNER_TEMP/Payload"
+          cp -R "$APP" "$RUNNER_TEMP/Payload/Texel.app"
+          cd "$RUNNER_TEMP"
+          zip -qry "$GITHUB_WORKSPACE/Texel-adhoc.ipa" Payload
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: Texel-adhoc-ipa
+          path: Texel-adhoc.ipa
+          if-no-files-found: error
+          retention-days: 30

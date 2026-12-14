@@ -1,0 +1,138 @@
+diff --git a/src/Ryujinx.Cpu/Interpreter/InterpreterExecutionContext.cs b/src/Ryujinx.Cpu/Interpreter/InterpreterExecutionContext.cs
+index 8de100c..2861500 100644
+--- a/src/Ryujinx.Cpu/Interpreter/InterpreterExecutionContext.cs
++++ b/src/Ryujinx.Cpu/Interpreter/InterpreterExecutionContext.cs
+@@ -170,6 +170,8 @@ namespace Ryujinx.Cpu.Interpreter
+         }
+         public void RequestDebugStep() => Interlocked.Exchange(ref _step, 1);
+ 
++        private static readonly uint _arm32Slice = uint.TryParse(Environment.GetEnvironmentVariable("TEXEL_SWITCH_ARM32_SLICE"), out uint s) && s > 0 ? s : 16384u;
++
+         internal void Execute(ulong address)
+         {
+             long mapping = -1, tracking = -1, code = -1;
+@@ -193,10 +195,11 @@ namespace Ryujinx.Cpu.Interpreter
+                     (mapping, tracking, code) = (nextMapping, nextTracking, nextCode);
+                 }
+                 bool step = Interlocked.Exchange(ref _step, 0) != 0;
+-                int error = nx_cpu_run(_cpu, address, step ? 1u : 4096u, out uint trap, out ulong fault);
++                uint slice = step ? 1u : (_a64 ? 4096u : _arm32Slice);
++                int error = nx_cpu_run(_cpu, address, slice, out uint trap, out ulong fault);
+                 ulong pc = Pc;
+                 if (_memoryError != null) throw new InvalidOperationException("Guest memory tracking failed", _memoryError);
+-                if (error != 0) throw new InvalidOperationException($"Guest CPU error {error} at PC 0x{pc:X}, address 0x{fault:X}");
++                if (error != 0) throw new InvalidOperationException($"Guest CPU error {error} at PC 0x{pc:X}, address 0x{fault:X}, op 0x{memory.Read<uint>(pc):X8}, PSTATE 0x{Pstate:X8}, LR 0x{GetX(14):X}, R0 0x{GetX(0):X}");
+                 bool thumb = !_a64 && (Pstate & 0x20) != 0;
+                 if (trap == 2)
+                 {
+diff --git a/src/Ryujinx.HLE/HOS/Kernel/Threading/KScheduler.cs b/src/Ryujinx.HLE/HOS/Kernel/Threading/KScheduler.cs
+index 330624b..ce28ca1 100644
+--- a/src/Ryujinx.HLE/HOS/Kernel/Threading/KScheduler.cs
++++ b/src/Ryujinx.HLE/HOS/Kernel/Threading/KScheduler.cs
+@@ -13,6 +13,14 @@ namespace Ryujinx.HLE.HOS.Kernel.Threading
+ 
+         private const int RoundRobinTimeQuantumMs = 10;
+ 
++        private static readonly bool _dumpThreads = Environment.GetEnvironmentVariable("TEXEL_SWITCH_DUMP_THREADS") == "1";
++        private static readonly bool _starvationYield = Environment.GetEnvironmentVariable("TEXEL_SWITCH_STARVATION_YIELD") != "0";
++        private static int _dumpCounter;
++        private static readonly int[] _starvationSlot = new int[4];
++        private static readonly int[] _starvationNext = new int[4];
++        private static readonly int[] _starvationTicks = new int[4];
++        private static readonly KThread[] _starvationTop = new KThread[4];
++
+         private static int[] _srcCoresHighestPrioThreads;
+ 
+         private readonly KernelContext _context;
+@@ -76,6 +84,19 @@ namespace Ryujinx.HLE.HOS.Kernel.Threading
+             {
+                 KThread thread = context.PriorityQueue.ScheduledThreadsFirstOrDefault(core);
+ 
++                if (_starvationYield && core < _starvationSlot.Length && _starvationSlot[core] > 0 && thread != null)
++                {
++                    KThread alt = context.PriorityQueue.ScheduledThreadsElementAtOrDefault(core, _starvationSlot[core]);
++                    if (alt != null)
++                    {
++                        thread = alt;
++                    }
++                    else
++                    {
++                        _starvationSlot[core] = 0;
++                    }
++                }
++
+                 if (thread != null &&
+                     thread.Owner != null &&
+                     thread.Owner.PinnedThreads[core] != null &&
+@@ -448,6 +469,71 @@ namespace Ryujinx.HLE.HOS.Kernel.Threading
+                 for (int core = 0; core < CpuCoresCount; core++)
+                 {
+                     RotateScheduledQueue(context, core, PreemptionPriorities(core));
++
++                    if (_starvationYield && core < _starvationSlot.Length)
++                    {
++                        int count = 0;
++                        KThread top = null;
++                        foreach (KThread t in context.PriorityQueue.ScheduledThreads(core))
++                        {
++                            if (count == 0) top = t;
++                            count++;
++                        }
++
++                        if (count > 1 && top != null)
++                        {
++                            if (_starvationSlot[core] > 0)
++                            {
++                                _starvationSlot[core] = 0;
++                                _starvationTicks[core] = 1;
++                                context.ThreadReselectionRequested = true;
++                            }
++                            else if (_starvationTop[core] == top)
++                            {
++                                if (++_starvationTicks[core] >= 2)
++                                {
++                                    int next = _starvationNext[core];
++                                    if (next < 1 || next >= count) next = 1;
++                                    _starvationSlot[core] = next;
++                                    _starvationNext[core] = (next + 1 < count) ? next + 1 : 1;
++                                    _starvationTicks[core] = 0;
++                                    context.ThreadReselectionRequested = true;
++                                }
++                            }
++                            else
++                            {
++                                _starvationTop[core] = top;
++                                _starvationTicks[core] = 1;
++                            }
++                        }
++                        else
++                        {
++                            _starvationSlot[core] = 0;
++                            _starvationNext[core] = 1;
++                            _starvationTicks[core] = 0;
++                            _starvationTop[core] = top;
++                        }
++                    }
++                }
++
++                if (_dumpThreads && (++_dumpCounter % 500) == 0)
++                {
++                    for (int core = 0; core < CpuCoresCount; core++)
++                    {
++                        var sb = new System.Text.StringBuilder();
++                        sb.Append($"[sched-dump] core={core} cur={context.Schedulers[core].CurrentThread?.GetThreadName() ?? "null"} sched=[");
++                        foreach (KThread t in context.PriorityQueue.ScheduledThreads(core))
++                        {
++                            sb.Append($"{t.GetThreadName()}(p={t.DynamicPriority},ac={t.ActiveCore},af=0x{t.AffinityMask:X},st={t.SchedFlags}) ");
++                        }
++                        sb.Append("] sugg=[");
++                        foreach (KThread t in context.PriorityQueue.SuggestedThreads(core))
++                        {
++                            sb.Append($"{t.GetThreadName()}(p={t.DynamicPriority},ac={t.ActiveCore}) ");
++                        }
++                        sb.Append(']');
++                        Console.Error.WriteLine(sb.ToString());
++                    }
+                 }
+ 
+                 context.CriticalSection.Leave();

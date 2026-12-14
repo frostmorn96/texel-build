@@ -1,0 +1,47 @@
+diff --git a/include/uc_priv.h b/include/uc_priv.h
+--- a/include/uc_priv.h
++++ b/include/uc_priv.h
+@@ -516,6 +516,9 @@ struct uc_struct {
+     uint64_t embedder_exit_counters[UC_EXIT_COUNTER_COUNT];
+     unsigned embedder_exit_site;
+     bool tci_return_pending; // TCI helper asks for an unchained return
++    // embedder: optional host callback for ARM generic timer counter reads (CNTVCT/CNTPCT).
++    uint64_t (*embedder_counter)(void *user, int frequency);
++    void *embedder_counter_user;
+ };
+ 
+ // Metadata stub for the variable-size cpu context used with uc_context_*()
+diff --git a/qemu/target/arm/helper.c b/qemu/target/arm/helper.c
+--- a/qemu/target/arm/helper.c
++++ b/qemu/target/arm/helper.c
+@@ -2271,6 +2271,9 @@ static CPAccessResult gt_stimer_access(CPUARMState *env,
+ 
+ static uint64_t gt_get_countervalue(CPUARMState *env)
+ {
++    if (env->uc && env->uc->embedder_counter) {
++        return env->uc->embedder_counter(env->uc->embedder_counter_user, 0);
++    }
+     ARMCPU *cpu = env_archcpu(env);
+ 
+     return qemu_clock_get_ns(QEMU_CLOCK_VIRTUAL) / gt_cntfrq_period_ns(cpu);
+diff --git a/uc.c b/uc.c
+--- a/uc.c
++++ b/uc.c
+@@ -3495,3 +3495,17 @@ const uint64_t *uc_embedder_exit_counters(uc_engine *uc)
+ {
+     return uc->embedder_exit_counters;
+ }
++
++// embedder: supply host counter ticks for ARM generic timer reads (CNTVCT/CNTPCT).
++UNICORN_EXPORT
++uc_err uc_embedder_set_counter(uc_engine *uc,
++                               uint64_t (*cb)(void *user, int frequency),
++                               void *user)
++{
++    if (!uc) {
++        return UC_ERR_HANDLE;
++    }
++    uc->embedder_counter = cb;
++    uc->embedder_counter_user = user;
++    return UC_ERR_OK;
++}

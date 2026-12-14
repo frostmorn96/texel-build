@@ -1,0 +1,17 @@
+diff --git a/pcsx2-libretro/Main.cpp b/pcsx2-libretro/Main.cpp
+index b0fd3c9..b338927 100644
+--- a/pcsx2-libretro/Main.cpp
++++ b/pcsx2-libretro/Main.cpp
+@@ -1538,6 +1538,12 @@ static void ApplyCoreOptions(bool startup)
+ 		// every processor runs as an interpreter on purpose; the desktop warning has nothing for the player to act on.
+ 		s_base_settings->SetBoolValue("EmuCore", "WarnAboutUnsafeSettings", false);
+ 
++		// Texel: no PCSX2 on-screen messages (for example the boot box "Current Blending Accuracy is Basic ... adjust
++		// the blending level in Game Properties"). Texel has no Game Properties, so players can't act on them. With
++		// the position set to None, ImGuiManager::AcquirePendingOSDMessages drops every posted message. The FPS
++		// overlay (armsx2_show_fps) has its own position, OsdPerformancePos, and still shows.
++		s_base_settings->SetIntValue("EmuCore/GS", "OsdMessagesPos", static_cast<int>(OsdOverlayPos::None));
++
+ 		var = {"armsx2_instant_vu1", nullptr};
+ 		if (environ_cb(RETRO_ENVIRONMENT_GET_VARIABLE, &var) && var.value)
+ 			s_base_settings->SetBoolValue("EmuCore/Speedhacks", "vu1Instant", !std::strcmp(var.value, "enabled"));

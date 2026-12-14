@@ -1,0 +1,1154 @@
+--- a/qemu/tcg/tci.c
++++ b/qemu/tcg/tci.c
+@@ -651,6 +651,222 @@
+     tci_poll_deadline(env);
+ #endif
+ 
++#if defined(TEXEL_TCI_THREADED) && defined(TEXEL_TCI_HELPER_PC) && \
++    !defined(CONFIG_TCI_WASM_TIER) && !defined(TEXEL_TCI_POLL_TIMEOUT) && \
++    (!defined(CONFIG_DEBUG_TCG) || defined(NDEBUG)) && \
++    (defined(__GNUC__) || defined(__clang__))
++#define TCI_USE_THREADED 1
++#endif
++
++#ifdef TCI_USE_THREADED
++#define TCI_LBL(op) tci_op_##op
++#define TCI_CASE(op) TCI_LBL(op)
++#define TCI_DEFAULT tci_op_default
++#define TCI_NEXT() do { \
++        opc = tb_ptr[0]; \
++        tb_ptr += 2; \
++        goto *tci_dispatch[opc]; \
++    } while (0)
++#define TCI_BRANCH_NEXT() TCI_NEXT()
++#else
++#define TCI_CASE(op) case op
++#define TCI_DEFAULT default
++#define TCI_NEXT() break
++#define TCI_BRANCH_NEXT() continue
++#endif
++#ifdef TCI_USE_THREADED
++    static const void * const tci_dispatch[256] = {
++        [0 ... 255] = &&tci_op_default,
++#ifdef CONFIG_TCI_WASM_TIER
++        [UINT8_MAX] = &&TCI_LBL(UINT8_MAX),
++#endif
++        [INDEX_op_call] = &&TCI_LBL(INDEX_op_call),
++        [INDEX_op_br] = &&TCI_LBL(INDEX_op_br),
++#ifdef TCI_INTERPRET_PAIRS
++#define TCI_TBL_PAIR(a, b) [TCI_PAIR_##a##_##b] = &&TCI_LBL(TCI_PAIR_##a##_##b),
++#define TCI_TBL_ENV(a, b) [TCI_ENV_##a##_##b] = &&TCI_LBL(TCI_ENV_##a##_##b),
++        TEXEL_TCI_PAIRS_LIST(TCI_TBL_PAIR, TCI_TBL_PAIR)
++        TEXEL_TCI_PAIRS_LIST(TCI_TBL_ENV, TCI_SKIP_PAIR)
++#undef TCI_TBL_ENV
++#undef TCI_TBL_PAIR
++        [TCI_ENV_LOAD] = &&TCI_LBL(TCI_ENV_LOAD),
++        [TCI_ENV_STORE] = &&TCI_LBL(TCI_ENV_STORE),
++#endif
++        [INDEX_op_setcond_i32] = &&TCI_LBL(INDEX_op_setcond_i32),
++#if TCG_TARGET_REG_BITS == 32
++        [INDEX_op_setcond2_i32] = &&TCI_LBL(INDEX_op_setcond2_i32),
++#elif TCG_TARGET_REG_BITS == 64
++        [INDEX_op_setcond_i64] = &&TCI_LBL(INDEX_op_setcond_i64),
++#endif
++        [INDEX_op_mov_i32] = &&TCI_LBL(INDEX_op_mov_i32),
++        [INDEX_op_movi_i32] = &&TCI_LBL(INDEX_op_movi_i32),
++        [INDEX_op_ld8u_i32] = &&TCI_LBL(INDEX_op_ld8u_i32),
++        [INDEX_op_ld8s_i32] = &&TCI_LBL(INDEX_op_ld8s_i32),
++        [INDEX_op_ld16u_i32] = &&TCI_LBL(INDEX_op_ld16u_i32),
++        [INDEX_op_ld16s_i32] = &&TCI_LBL(INDEX_op_ld16s_i32),
++        [INDEX_op_ld_i32] = &&TCI_LBL(INDEX_op_ld_i32),
++        [INDEX_op_st8_i32] = &&TCI_LBL(INDEX_op_st8_i32),
++        [INDEX_op_st16_i32] = &&TCI_LBL(INDEX_op_st16_i32),
++        [INDEX_op_st_i32] = &&TCI_LBL(INDEX_op_st_i32),
++        [INDEX_op_add_i32] = &&TCI_LBL(INDEX_op_add_i32),
++        [INDEX_op_sub_i32] = &&TCI_LBL(INDEX_op_sub_i32),
++        [INDEX_op_mul_i32] = &&TCI_LBL(INDEX_op_mul_i32),
++#if TCG_TARGET_HAS_div_i32
++        [INDEX_op_div_i32] = &&TCI_LBL(INDEX_op_div_i32),
++        [INDEX_op_divu_i32] = &&TCI_LBL(INDEX_op_divu_i32),
++        [INDEX_op_rem_i32] = &&TCI_LBL(INDEX_op_rem_i32),
++        [INDEX_op_remu_i32] = &&TCI_LBL(INDEX_op_remu_i32),
++#elif TCG_TARGET_HAS_div2_i32
++        [INDEX_op_div2_i32] = &&TCI_LBL(INDEX_op_div2_i32),
++        [INDEX_op_divu2_i32] = &&TCI_LBL(INDEX_op_divu2_i32),
++#endif
++        [INDEX_op_and_i32] = &&TCI_LBL(INDEX_op_and_i32),
++        [INDEX_op_or_i32] = &&TCI_LBL(INDEX_op_or_i32),
++        [INDEX_op_xor_i32] = &&TCI_LBL(INDEX_op_xor_i32),
++        [INDEX_op_shl_i32] = &&TCI_LBL(INDEX_op_shl_i32),
++        [INDEX_op_shr_i32] = &&TCI_LBL(INDEX_op_shr_i32),
++        [INDEX_op_sar_i32] = &&TCI_LBL(INDEX_op_sar_i32),
++#if TCG_TARGET_HAS_rot_i32
++        [INDEX_op_rotl_i32] = &&TCI_LBL(INDEX_op_rotl_i32),
++        [INDEX_op_rotr_i32] = &&TCI_LBL(INDEX_op_rotr_i32),
++#endif
++#if TCG_TARGET_HAS_deposit_i32
++        [INDEX_op_deposit_i32] = &&TCI_LBL(INDEX_op_deposit_i32),
++#endif
++        [INDEX_op_brcond_i32] = &&TCI_LBL(INDEX_op_brcond_i32),
++#if TCG_TARGET_REG_BITS == 32
++        [INDEX_op_add2_i32] = &&TCI_LBL(INDEX_op_add2_i32),
++        [INDEX_op_sub2_i32] = &&TCI_LBL(INDEX_op_sub2_i32),
++        [INDEX_op_brcond2_i32] = &&TCI_LBL(INDEX_op_brcond2_i32),
++        [INDEX_op_mulu2_i32] = &&TCI_LBL(INDEX_op_mulu2_i32),
++#endif /* TCG_TARGET_REG_BITS == 32 */
++#if TCG_TARGET_HAS_ext8s_i32
++        [INDEX_op_ext8s_i32] = &&TCI_LBL(INDEX_op_ext8s_i32),
++#endif
++#if TCG_TARGET_HAS_ext16s_i32
++        [INDEX_op_ext16s_i32] = &&TCI_LBL(INDEX_op_ext16s_i32),
++#endif
++#if TCG_TARGET_HAS_ext8u_i32
++        [INDEX_op_ext8u_i32] = &&TCI_LBL(INDEX_op_ext8u_i32),
++#endif
++#if TCG_TARGET_HAS_ext16u_i32
++        [INDEX_op_ext16u_i32] = &&TCI_LBL(INDEX_op_ext16u_i32),
++#endif
++#if TCG_TARGET_HAS_bswap16_i32
++        [INDEX_op_bswap16_i32] = &&TCI_LBL(INDEX_op_bswap16_i32),
++#endif
++#if TCG_TARGET_HAS_bswap32_i32
++        [INDEX_op_bswap32_i32] = &&TCI_LBL(INDEX_op_bswap32_i32),
++#endif
++#if TCG_TARGET_HAS_not_i32
++        [INDEX_op_not_i32] = &&TCI_LBL(INDEX_op_not_i32),
++#endif
++#if TCG_TARGET_HAS_neg_i32
++        [INDEX_op_neg_i32] = &&TCI_LBL(INDEX_op_neg_i32),
++#endif
++#if TCG_TARGET_REG_BITS == 64
++        [INDEX_op_mov_i64] = &&TCI_LBL(INDEX_op_mov_i64),
++        [INDEX_op_movi_i64] = &&TCI_LBL(INDEX_op_movi_i64),
++        [INDEX_op_ld8u_i64] = &&TCI_LBL(INDEX_op_ld8u_i64),
++        [INDEX_op_ld8s_i64] = &&TCI_LBL(INDEX_op_ld8s_i64),
++        [INDEX_op_ld16u_i64] = &&TCI_LBL(INDEX_op_ld16u_i64),
++        [INDEX_op_ld16s_i64] = &&TCI_LBL(INDEX_op_ld16s_i64),
++        [INDEX_op_ld32u_i64] = &&TCI_LBL(INDEX_op_ld32u_i64),
++        [INDEX_op_ld32s_i64] = &&TCI_LBL(INDEX_op_ld32s_i64),
++        [INDEX_op_ld_i64] = &&TCI_LBL(INDEX_op_ld_i64),
++        [INDEX_op_st8_i64] = &&TCI_LBL(INDEX_op_st8_i64),
++        [INDEX_op_st16_i64] = &&TCI_LBL(INDEX_op_st16_i64),
++        [INDEX_op_st32_i64] = &&TCI_LBL(INDEX_op_st32_i64),
++        [INDEX_op_st_i64] = &&TCI_LBL(INDEX_op_st_i64),
++        [INDEX_op_add_i64] = &&TCI_LBL(INDEX_op_add_i64),
++        [INDEX_op_sub_i64] = &&TCI_LBL(INDEX_op_sub_i64),
++        [INDEX_op_mul_i64] = &&TCI_LBL(INDEX_op_mul_i64),
++#if TCG_TARGET_HAS_div_i64
++        [INDEX_op_div_i64] = &&TCI_LBL(INDEX_op_div_i64),
++        [INDEX_op_divu_i64] = &&TCI_LBL(INDEX_op_divu_i64),
++        [INDEX_op_rem_i64] = &&TCI_LBL(INDEX_op_rem_i64),
++        [INDEX_op_remu_i64] = &&TCI_LBL(INDEX_op_remu_i64),
++#elif TCG_TARGET_HAS_div2_i64
++        [INDEX_op_div2_i64] = &&TCI_LBL(INDEX_op_div2_i64),
++        [INDEX_op_divu2_i64] = &&TCI_LBL(INDEX_op_divu2_i64),
++#endif
++        [INDEX_op_and_i64] = &&TCI_LBL(INDEX_op_and_i64),
++        [INDEX_op_or_i64] = &&TCI_LBL(INDEX_op_or_i64),
++        [INDEX_op_xor_i64] = &&TCI_LBL(INDEX_op_xor_i64),
++        [INDEX_op_shl_i64] = &&TCI_LBL(INDEX_op_shl_i64),
++        [INDEX_op_shr_i64] = &&TCI_LBL(INDEX_op_shr_i64),
++        [INDEX_op_sar_i64] = &&TCI_LBL(INDEX_op_sar_i64),
++#if TCG_TARGET_HAS_rot_i64
++        [INDEX_op_rotl_i64] = &&TCI_LBL(INDEX_op_rotl_i64),
++        [INDEX_op_rotr_i64] = &&TCI_LBL(INDEX_op_rotr_i64),
++#endif
++#if TCG_TARGET_HAS_deposit_i64
++        [INDEX_op_deposit_i64] = &&TCI_LBL(INDEX_op_deposit_i64),
++#endif
++        [INDEX_op_brcond_i64] = &&TCI_LBL(INDEX_op_brcond_i64),
++#if TCG_TARGET_HAS_ext8u_i64
++        [INDEX_op_ext8u_i64] = &&TCI_LBL(INDEX_op_ext8u_i64),
++#endif
++#if TCG_TARGET_HAS_ext8s_i64
++        [INDEX_op_ext8s_i64] = &&TCI_LBL(INDEX_op_ext8s_i64),
++#endif
++#if TCG_TARGET_HAS_ext16s_i64
++        [INDEX_op_ext16s_i64] = &&TCI_LBL(INDEX_op_ext16s_i64),
++#endif
++#if TCG_TARGET_HAS_ext16u_i64
++        [INDEX_op_ext16u_i64] = &&TCI_LBL(INDEX_op_ext16u_i64),
++#endif
++#if TCG_TARGET_HAS_ext32s_i64
++        [INDEX_op_ext32s_i64] = &&TCI_LBL(INDEX_op_ext32s_i64),
++#endif
++        [INDEX_op_ext_i32_i64] = &&TCI_LBL(INDEX_op_ext_i32_i64),
++#if TCG_TARGET_HAS_ext32u_i64
++        [INDEX_op_ext32u_i64] = &&TCI_LBL(INDEX_op_ext32u_i64),
++#endif
++        [INDEX_op_extu_i32_i64] = &&TCI_LBL(INDEX_op_extu_i32_i64),
++#if TCG_TARGET_HAS_bswap16_i64
++        [INDEX_op_bswap16_i64] = &&TCI_LBL(INDEX_op_bswap16_i64),
++#endif
++#if TCG_TARGET_HAS_bswap32_i64
++        [INDEX_op_bswap32_i64] = &&TCI_LBL(INDEX_op_bswap32_i64),
++#endif
++#if TCG_TARGET_HAS_bswap64_i64
++        [INDEX_op_bswap64_i64] = &&TCI_LBL(INDEX_op_bswap64_i64),
++#endif
++#if TCG_TARGET_HAS_not_i64
++        [INDEX_op_not_i64] = &&TCI_LBL(INDEX_op_not_i64),
++#endif
++#if TCG_TARGET_HAS_neg_i64
++        [INDEX_op_neg_i64] = &&TCI_LBL(INDEX_op_neg_i64),
++#endif
++#endif /* TCG_TARGET_REG_BITS == 64 */
++        [INDEX_op_exit_tb] = &&TCI_LBL(INDEX_op_exit_tb),
++        [INDEX_op_goto_tb] = &&TCI_LBL(INDEX_op_goto_tb),
++        [INDEX_op_qemu_ld_i32] = &&TCI_LBL(INDEX_op_qemu_ld_i32),
++        [INDEX_op_qemu_ld_i64] = &&TCI_LBL(INDEX_op_qemu_ld_i64),
++        [INDEX_op_qemu_st_i32] = &&TCI_LBL(INDEX_op_qemu_st_i32),
++        [INDEX_op_qemu_st_i64] = &&TCI_LBL(INDEX_op_qemu_st_i64),
++        [INDEX_op_mb] = &&TCI_LBL(INDEX_op_mb),
++    };
++    TCGOpcode opc;
++    tcg_target_ulong t0;
++    tcg_target_ulong t1;
++    tcg_target_ulong t2;
++    tcg_target_ulong label;
++    TCGCond condition;
++    target_ulong taddr;
++    uint8_t tmp8;
++    uint16_t tmp16;
++    uint32_t tmp32;
++    uint64_t tmp64;
++#if TCG_TARGET_REG_BITS == 32
++    uint64_t v64;
++#endif
++    TCGMemOpIdx oi;
++#define TCI_HELPER_PC() (tci_tb_ptr = (uintptr_t)tb_ptr)
++    TCI_NEXT();
++    {
++#else
+     for (;;) {
+         TCGOpcode opc = tb_ptr[0];
+ #if defined(CONFIG_DEBUG_TCG) && !defined(NDEBUG)
+@@ -688,8 +904,9 @@
+ #endif
+ 
+         switch (opc) {
++#endif
+ #ifdef CONFIG_TCI_WASM_TIER
+-        case UINT8_MAX: {
++        TCI_CASE(UINT8_MAX): {
+             TranslationBlock *tb = (TranslationBlock *)(uintptr_t)tci_read_i32(&tb_ptr);
+             tci_wasm_counters[TCI_WASM_ENTRIES]++;
+             if (tb->tci_wasm_slot) {
+@@ -703,7 +920,7 @@
+                     goto exit;
+                 }
+                 tb_ptr = (uint8_t *)(uintptr_t)(uint32_t)result;
+-                continue;
++                TCI_BRANCH_NEXT();
+             }
+             if (tb->tci_wasm_id &&
+                 tb->tci_wasm_hits < uc_embedder_tci_wasm_threshold() &&
+@@ -711,10 +928,10 @@
+                 tci_wasm_notice(env->uc, 1, tb->tci_wasm_id,
+                     &tb->tci_wasm_slot, (uint8_t *)tb->tc.ptr + 6, tb->tc.size - 6);
+             }
+-            break;
++            TCI_NEXT();
+         }
+ #endif
+-        case INDEX_op_call:
++        TCI_CASE(INDEX_op_call):
+             TCI_HELPER_PC();
+             t0 = tci_read_ri(regs, &tb_ptr);
+             {
+@@ -767,21 +984,21 @@
+ #endif
+ #endif
+             }
+-            break;
+-        case INDEX_op_br:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_br):
+             label = tci_read_label(&tb_ptr);
+             tci_assert(tb_ptr == old_code_ptr + op_size);
+             tb_ptr = (uint8_t *)label;
+-            continue;
++            TCI_BRANCH_NEXT();
+ #ifdef TCI_INTERPRET_PAIRS
+ #define TCI_RUN_DATA(id, first, second, direct)                               \
+-        case id: {                                                            \
++        TCI_CASE(id): {                                                            \
+             uint8_t *pc = tb_ptr - 2;                                         \
+             tci_data_op(INDEX_op_##first, regs, tb_ptr, (uintptr_t)env, direct); \
+             pc += tci_data_length(INDEX_op_##first, pc);                       \
+             tci_data_op(INDEX_op_##second, regs, pc + 2, (uintptr_t)env, direct); \
+             tb_ptr = pc + tci_data_length(INDEX_op_##second, pc);              \
+-            break;                                                            \
++            TCI_NEXT();                                                       \
+         }
+ #define TCI_RUN_PAIR(a, b) TCI_RUN_DATA(TCI_PAIR_##a##_##b, a, b, false)
+ #define TCI_RUN_ENV(a, b) TCI_RUN_DATA(TCI_ENV_##a##_##b, a, b, true)
+@@ -790,217 +1007,217 @@
+ #undef TCI_RUN_ENV
+ #undef TCI_RUN_PAIR
+ #undef TCI_RUN_DATA
+-        case TCI_ENV_LOAD:
++        TCI_CASE(TCI_ENV_LOAD):
+             tci_data_op(INDEX_op_ld_i32, regs, tb_ptr, (uintptr_t)env, true);
+             tb_ptr += 6;
+-            break;
+-        case TCI_ENV_STORE:
++            TCI_NEXT();
++        TCI_CASE(TCI_ENV_STORE):
+             tci_data_op(INDEX_op_st_i32, regs, tb_ptr, (uintptr_t)env, true);
+             tb_ptr += 6;
+-            break;
++            TCI_NEXT();
+ #endif
+-        case INDEX_op_setcond_i32:
++        TCI_CASE(INDEX_op_setcond_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             condition = *tb_ptr++;
+             tci_write_reg32(regs, t0, tci_compare32(t1, t2, condition));
+-            break;
++            TCI_NEXT();
+ #if TCG_TARGET_REG_BITS == 32
+-        case INDEX_op_setcond2_i32:
++        TCI_CASE(INDEX_op_setcond2_i32):
+             t0 = *tb_ptr++;
+             tmp64 = tci_read_r64(regs, &tb_ptr);
+             v64 = tci_read_ri64(regs, &tb_ptr);
+             condition = *tb_ptr++;
+             tci_write_reg32(regs, t0, tci_compare64(tmp64, v64, condition));
+-            break;
++            TCI_NEXT();
+ #elif TCG_TARGET_REG_BITS == 64
+-        case INDEX_op_setcond_i64:
++        TCI_CASE(INDEX_op_setcond_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             condition = *tb_ptr++;
+             tci_write_reg64(regs, t0, tci_compare64(t1, t2, condition));
+-            break;
++            TCI_NEXT();
+ #endif
+-        case INDEX_op_mov_i32:
++        TCI_CASE(INDEX_op_mov_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1);
+-            break;
+-        case INDEX_op_movi_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_movi_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_i32(&tb_ptr);
+             tci_write_reg32(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ 
+             /* Load/store operations (32 bit). */
+ 
+-        case INDEX_op_ld8u_i32:
++        TCI_CASE(INDEX_op_ld8u_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             tci_write_reg8(regs, t0, *(uint8_t *)(t1 + t2));
+-            break;
+-        case INDEX_op_ld8s_i32: {
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_ld8s_i32): {
+             int8_t value;
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             memcpy(&value, (const void *)(t1 + t2), sizeof(value));
+             tci_write_reg32(regs, t0, (uint32_t)(int32_t)value);
+-            break;
++            TCI_NEXT();
+         }
+-        case INDEX_op_ld16u_i32: {
++        TCI_CASE(INDEX_op_ld16u_i32): {
+             uint16_t value;
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             memcpy(&value, (const void *)(t1 + t2), sizeof(value));
+             tci_write_reg32(regs, t0, value);
+-            break;
++            TCI_NEXT();
+         }
+-        case INDEX_op_ld16s_i32: {
++        TCI_CASE(INDEX_op_ld16s_i32): {
+             int16_t value;
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             memcpy(&value, (const void *)(t1 + t2), sizeof(value));
+             tci_write_reg32(regs, t0, (uint32_t)(int32_t)value);
+-            break;
++            TCI_NEXT();
+         }
+-        case INDEX_op_ld_i32:
++        TCI_CASE(INDEX_op_ld_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             tci_write_reg32(regs, t0, *(uint32_t *)(t1 + t2));
+-            break;
+-        case INDEX_op_st8_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_st8_i32):
+             t0 = tci_read_r8(regs, &tb_ptr);
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             *(uint8_t *)(t1 + t2) = t0;
+-            break;
+-        case INDEX_op_st16_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_st16_i32):
+             t0 = tci_read_r16(regs, &tb_ptr);
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             *(uint16_t *)(t1 + t2) = t0;
+-            break;
+-        case INDEX_op_st_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_st_i32):
+             t0 = tci_read_r32(regs, &tb_ptr);
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             tci_assert(t1 != sp_value || (int32_t)t2 < 0);
+             *(uint32_t *)(t1 + t2) = t0;
+-            break;
++            TCI_NEXT();
+ 
+             /* Arithmetic operations (32 bit). */
+ 
+-        case INDEX_op_add_i32:
++        TCI_CASE(INDEX_op_add_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 + t2);
+-            break;
+-        case INDEX_op_sub_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_sub_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 - t2);
+-            break;
+-        case INDEX_op_mul_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_mul_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 * t2);
+-            break;
++            TCI_NEXT();
+ #if TCG_TARGET_HAS_div_i32
+-        case INDEX_op_div_i32:
++        TCI_CASE(INDEX_op_div_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, (int32_t)t1 / (int32_t)t2);
+-            break;
+-        case INDEX_op_divu_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_divu_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 / t2);
+-            break;
+-        case INDEX_op_rem_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_rem_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, (int32_t)t1 % (int32_t)t2);
+-            break;
+-        case INDEX_op_remu_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_remu_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 % t2);
+-            break;
++            TCI_NEXT();
+ #elif TCG_TARGET_HAS_div2_i32
+-        case INDEX_op_div2_i32:
+-        case INDEX_op_divu2_i32:
++        TCI_CASE(INDEX_op_div2_i32):
++        TCI_CASE(INDEX_op_divu2_i32):
+             TODO();
+-            break;
++            TCI_NEXT();
+ #endif
+-        case INDEX_op_and_i32:
++        TCI_CASE(INDEX_op_and_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 & t2);
+-            break;
+-        case INDEX_op_or_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_or_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 | t2);
+-            break;
+-        case INDEX_op_xor_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_xor_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 ^ t2);
+-            break;
++            TCI_NEXT();
+ 
+             /* Shift/rotate operations (32 bit). */
+ 
+-        case INDEX_op_shl_i32:
++        TCI_CASE(INDEX_op_shl_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 << (t2 & 31));
+-            break;
+-        case INDEX_op_shr_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_shr_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1 >> (t2 & 31));
+-            break;
+-        case INDEX_op_sar_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_sar_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, ((int32_t)t1 >> (t2 & 31)));
+-            break;
++            TCI_NEXT();
+ #if TCG_TARGET_HAS_rot_i32
+-        case INDEX_op_rotl_i32:
++        TCI_CASE(INDEX_op_rotl_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, rol32(t1, t2 & 31));
+-            break;
+-        case INDEX_op_rotr_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_rotr_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             t2 = tci_read_ri32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, ror32(t1, t2 & 31));
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_deposit_i32
+-        case INDEX_op_deposit_i32:
++        TCI_CASE(INDEX_op_deposit_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r32(regs, &tb_ptr);
+             t2 = tci_read_r32(regs, &tb_ptr);
+@@ -1008,9 +1225,9 @@
+             tmp8 = *tb_ptr++;
+             tmp32 = (((1 << tmp8) - 1) << tmp16);
+             tci_write_reg32(regs, t0, (t1 & ~tmp32) | ((t2 << tmp16) & tmp32));
+-            break;
++            TCI_NEXT();
+ #endif
+-        case INDEX_op_brcond_i32:
++        TCI_CASE(INDEX_op_brcond_i32):
+             t0 = tci_read_r32(regs, &tb_ptr);
+             t1 = tci_read_ri32(regs, &tb_ptr);
+             condition = *tb_ptr++;
+@@ -1018,25 +1235,25 @@
+             if (tci_compare32(t0, t1, condition)) {
+                 tci_assert(tb_ptr == old_code_ptr + op_size);
+                 tb_ptr = (uint8_t *)label;
+-                continue;
++                TCI_BRANCH_NEXT();
+             }
+-            break;
++            TCI_NEXT();
+ #if TCG_TARGET_REG_BITS == 32
+-        case INDEX_op_add2_i32:
++        TCI_CASE(INDEX_op_add2_i32):
+             t0 = *tb_ptr++;
+             t1 = *tb_ptr++;
+             tmp64 = tci_read_r64(regs, &tb_ptr);
+             tmp64 += tci_read_r64(regs, &tb_ptr);
+             tci_write_reg64(regs, t1, t0, tmp64);
+-            break;
+-        case INDEX_op_sub2_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_sub2_i32):
+             t0 = *tb_ptr++;
+             t1 = *tb_ptr++;
+             tmp64 = tci_read_r64(regs, &tb_ptr);
+             tmp64 -= tci_read_r64(regs, &tb_ptr);
+             tci_write_reg64(regs, t1, t0, tmp64);
+-            break;
+-        case INDEX_op_brcond2_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_brcond2_i32):
+             tmp64 = tci_read_r64(regs, &tb_ptr);
+             v64 = tci_read_ri64(regs, &tb_ptr);
+             condition = *tb_ptr++;
+@@ -1044,249 +1261,249 @@
+             if (tci_compare64(tmp64, v64, condition)) {
+                 tci_assert(tb_ptr == old_code_ptr + op_size);
+                 tb_ptr = (uint8_t *)label;
+-                continue;
++                TCI_BRANCH_NEXT();
+             }
+-            break;
+-        case INDEX_op_mulu2_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_mulu2_i32):
+             t0 = *tb_ptr++;
+             t1 = *tb_ptr++;
+             t2 = tci_read_r32(regs, &tb_ptr);
+             tmp64 = tci_read_r32(regs, &tb_ptr);
+             tci_write_reg64(regs, t1, t0, t2 * tmp64);
+-            break;
++            TCI_NEXT();
+ #endif /* TCG_TARGET_REG_BITS == 32 */
+ #if TCG_TARGET_HAS_ext8s_i32
+-        case INDEX_op_ext8s_i32:
++        TCI_CASE(INDEX_op_ext8s_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r8s(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_ext16s_i32
+-        case INDEX_op_ext16s_i32:
++        TCI_CASE(INDEX_op_ext16s_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r16s(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_ext8u_i32
+-        case INDEX_op_ext8u_i32:
++        TCI_CASE(INDEX_op_ext8u_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r8(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_ext16u_i32
+-        case INDEX_op_ext16u_i32:
++        TCI_CASE(INDEX_op_ext16u_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r16(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_bswap16_i32
+-        case INDEX_op_bswap16_i32:
++        TCI_CASE(INDEX_op_bswap16_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r16(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, bswap16(t1));
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_bswap32_i32
+-        case INDEX_op_bswap32_i32:
++        TCI_CASE(INDEX_op_bswap32_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, bswap32(t1));
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_not_i32
+-        case INDEX_op_not_i32:
++        TCI_CASE(INDEX_op_not_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, ~t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_neg_i32
+-        case INDEX_op_neg_i32:
++        TCI_CASE(INDEX_op_neg_i32):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r32(regs, &tb_ptr);
+             tci_write_reg32(regs, t0, -t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_REG_BITS == 64
+-        case INDEX_op_mov_i64:
++        TCI_CASE(INDEX_op_mov_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1);
+-            break;
+-        case INDEX_op_movi_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_movi_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_i64(&tb_ptr);
+             tci_write_reg64(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ 
+             /* Load/store operations (64 bit). */
+ 
+-        case INDEX_op_ld8u_i64:
++        TCI_CASE(INDEX_op_ld8u_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             tci_write_reg8(regs, t0, *(uint8_t *)(t1 + t2));
+-            break;
+-        case INDEX_op_ld8s_i64: {
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_ld8s_i64): {
+             int8_t value;
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             memcpy(&value, (const void *)(t1 + t2), sizeof(value));
+             tci_write_reg64(regs, t0, (int64_t)value);
+-            break;
++            TCI_NEXT();
+         }
+-        case INDEX_op_ld16u_i64:
++        TCI_CASE(INDEX_op_ld16u_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             tci_write_reg16(regs, t0, *(uint16_t *)(t1 + t2));
+-            break;
+-        case INDEX_op_ld16s_i64: {
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_ld16s_i64): {
+             int16_t value;
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             memcpy(&value, (const void *)(t1 + t2), sizeof(value));
+             tci_write_reg64(regs, t0, (int64_t)value);
+-            break;
++            TCI_NEXT();
+         }
+-        case INDEX_op_ld32u_i64:
++        TCI_CASE(INDEX_op_ld32u_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             tci_write_reg32(regs, t0, *(uint32_t *)(t1 + t2));
+-            break;
+-        case INDEX_op_ld32s_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_ld32s_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             tci_write_reg32s(regs, t0, *(int32_t *)(t1 + t2));
+-            break;
+-        case INDEX_op_ld_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_ld_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             tci_write_reg64(regs, t0, *(uint64_t *)(t1 + t2));
+-            break;
+-        case INDEX_op_st8_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_st8_i64):
+             t0 = tci_read_r8(regs, &tb_ptr);
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             *(uint8_t *)(t1 + t2) = t0;
+-            break;
+-        case INDEX_op_st16_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_st16_i64):
+             t0 = tci_read_r16(regs, &tb_ptr);
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             *(uint16_t *)(t1 + t2) = t0;
+-            break;
+-        case INDEX_op_st32_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_st32_i64):
+             t0 = tci_read_r32(regs, &tb_ptr);
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             *(uint32_t *)(t1 + t2) = t0;
+-            break;
+-        case INDEX_op_st_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_st_i64):
+             t0 = tci_read_r64(regs, &tb_ptr);
+             t1 = tci_read_r(regs, &tb_ptr);
+             t2 = tci_read_s32(&tb_ptr);
+             tci_assert(t1 != sp_value || (int32_t)t2 < 0);
+             *(uint64_t *)(t1 + t2) = t0;
+-            break;
++            TCI_NEXT();
+ 
+             /* Arithmetic operations (64 bit). */
+ 
+-        case INDEX_op_add_i64:
++        TCI_CASE(INDEX_op_add_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1 + t2);
+-            break;
+-        case INDEX_op_sub_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_sub_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1 - t2);
+-            break;
+-        case INDEX_op_mul_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_mul_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1 * t2);
+-            break;
++            TCI_NEXT();
+ #if TCG_TARGET_HAS_div_i64
+-        case INDEX_op_div_i64:
+-        case INDEX_op_divu_i64:
+-        case INDEX_op_rem_i64:
+-        case INDEX_op_remu_i64:
++        TCI_CASE(INDEX_op_div_i64):
++        TCI_CASE(INDEX_op_divu_i64):
++        TCI_CASE(INDEX_op_rem_i64):
++        TCI_CASE(INDEX_op_remu_i64):
+             TODO();
+-            break;
++            TCI_NEXT();
+ #elif TCG_TARGET_HAS_div2_i64
+-        case INDEX_op_div2_i64:
+-        case INDEX_op_divu2_i64:
++        TCI_CASE(INDEX_op_div2_i64):
++        TCI_CASE(INDEX_op_divu2_i64):
+             TODO();
+-            break;
++            TCI_NEXT();
+ #endif
+-        case INDEX_op_and_i64:
++        TCI_CASE(INDEX_op_and_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1 & t2);
+-            break;
+-        case INDEX_op_or_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_or_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1 | t2);
+-            break;
+-        case INDEX_op_xor_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_xor_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1 ^ t2);
+-            break;
++            TCI_NEXT();
+ 
+             /* Shift/rotate operations (64 bit). */
+ 
+-        case INDEX_op_shl_i64:
++        TCI_CASE(INDEX_op_shl_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1 << (t2 & 63));
+-            break;
+-        case INDEX_op_shr_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_shr_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1 >> (t2 & 63));
+-            break;
+-        case INDEX_op_sar_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_sar_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, ((int64_t)t1 >> (t2 & 63)));
+-            break;
++            TCI_NEXT();
+ #if TCG_TARGET_HAS_rot_i64
+-        case INDEX_op_rotl_i64:
++        TCI_CASE(INDEX_op_rotl_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, rol64(t1, t2 & 63));
+-            break;
+-        case INDEX_op_rotr_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_rotr_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             t2 = tci_read_ri64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, ror64(t1, t2 & 63));
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_deposit_i64
+-        case INDEX_op_deposit_i64:
++        TCI_CASE(INDEX_op_deposit_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r64(regs, &tb_ptr);
+             t2 = tci_read_r64(regs, &tb_ptr);
+@@ -1294,9 +1511,9 @@
+             tmp8 = *tb_ptr++;
+             tmp64 = (((1ULL << tmp8) - 1) << tmp16);
+             tci_write_reg64(regs, t0, (t1 & ~tmp64) | ((t2 << tmp16) & tmp64));
+-            break;
++            TCI_NEXT();
+ #endif
+-        case INDEX_op_brcond_i64:
++        TCI_CASE(INDEX_op_brcond_i64):
+             t0 = tci_read_r64(regs, &tb_ptr);
+             t1 = tci_read_ri64(regs, &tb_ptr);
+             condition = *tb_ptr++;
+@@ -1304,97 +1521,97 @@
+             if (tci_compare64(t0, t1, condition)) {
+                 tci_assert(tb_ptr == old_code_ptr + op_size);
+                 tb_ptr = (uint8_t *)label;
+-                continue;
++                TCI_BRANCH_NEXT();
+             }
+-            break;
++            TCI_NEXT();
+ #if TCG_TARGET_HAS_ext8u_i64
+-        case INDEX_op_ext8u_i64:
++        TCI_CASE(INDEX_op_ext8u_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r8(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_ext8s_i64
+-        case INDEX_op_ext8s_i64:
++        TCI_CASE(INDEX_op_ext8s_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r8s(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_ext16s_i64
+-        case INDEX_op_ext16s_i64:
++        TCI_CASE(INDEX_op_ext16s_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r16s(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_ext16u_i64
+-        case INDEX_op_ext16u_i64:
++        TCI_CASE(INDEX_op_ext16u_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r16(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_ext32s_i64
+-        case INDEX_op_ext32s_i64:
++        TCI_CASE(INDEX_op_ext32s_i64):
+ #endif
+-        case INDEX_op_ext_i32_i64:
++        TCI_CASE(INDEX_op_ext_i32_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r32s(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #if TCG_TARGET_HAS_ext32u_i64
+-        case INDEX_op_ext32u_i64:
++        TCI_CASE(INDEX_op_ext32u_i64):
+ #endif
+-        case INDEX_op_extu_i32_i64:
++        TCI_CASE(INDEX_op_extu_i32_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r32(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, t1);
+-            break;
++            TCI_NEXT();
+ #if TCG_TARGET_HAS_bswap16_i64
+-        case INDEX_op_bswap16_i64:
++        TCI_CASE(INDEX_op_bswap16_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r16(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, bswap16(t1));
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_bswap32_i64
+-        case INDEX_op_bswap32_i64:
++        TCI_CASE(INDEX_op_bswap32_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r32(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, bswap32(t1));
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_bswap64_i64
+-        case INDEX_op_bswap64_i64:
++        TCI_CASE(INDEX_op_bswap64_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, bswap64(t1));
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_not_i64
+-        case INDEX_op_not_i64:
++        TCI_CASE(INDEX_op_not_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, ~t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #if TCG_TARGET_HAS_neg_i64
+-        case INDEX_op_neg_i64:
++        TCI_CASE(INDEX_op_neg_i64):
+             t0 = *tb_ptr++;
+             t1 = tci_read_r64(regs, &tb_ptr);
+             tci_write_reg64(regs, t0, -t1);
+-            break;
++            TCI_NEXT();
+ #endif
+ #endif /* TCG_TARGET_REG_BITS == 64 */
+ 
+             /* QEMU specific operations. */
+ 
+-        case INDEX_op_exit_tb:
++        TCI_CASE(INDEX_op_exit_tb):
+             ret = *(uint64_t *)tb_ptr;
+             goto exit;
+-            break;
+-        case INDEX_op_goto_tb:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_goto_tb):
+ #ifdef TEXEL_TCI_POLL_TIMEOUT
+             tci_poll_deadline(env);
+ #endif
+@@ -1404,8 +1621,8 @@
+             tb_ptr += sizeof(int32_t);
+             tci_assert(tb_ptr == old_code_ptr + op_size);
+             tb_ptr += (int32_t)t0;
+-            continue;
+-        case INDEX_op_qemu_ld_i32:
++            TCI_BRANCH_NEXT();
++        TCI_CASE(INDEX_op_qemu_ld_i32):
+             TCI_HELPER_PC();
+             t0 = *tb_ptr++;
+             taddr = tci_read_ulong(regs, &tb_ptr);
+@@ -1439,8 +1656,8 @@
+                 tcg_abort();
+             }
+             tci_write_reg(regs, t0, tmp32);
+-            break;
+-        case INDEX_op_qemu_ld_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_qemu_ld_i64):
+             TCI_HELPER_PC();
+             t0 = *tb_ptr++;
+             if (TCG_TARGET_REG_BITS == 32) {
+@@ -1492,8 +1709,8 @@
+             if (TCG_TARGET_REG_BITS == 32) {
+                 tci_write_reg(regs, t1, tmp64 >> 32);
+             }
+-            break;
+-        case INDEX_op_qemu_st_i32:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_qemu_st_i32):
+             TCI_HELPER_PC();
+             t0 = tci_read_r(regs, &tb_ptr);
+             taddr = tci_read_ulong(regs, &tb_ptr);
+@@ -1517,8 +1734,8 @@
+             default:
+                 tcg_abort();
+             }
+-            break;
+-        case INDEX_op_qemu_st_i64:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_qemu_st_i64):
+             TCI_HELPER_PC();
+             tmp64 = tci_read_r64(regs, &tb_ptr);
+             taddr = tci_read_ulong(regs, &tb_ptr);
+@@ -1548,17 +1765,26 @@
+             default:
+                 tcg_abort();
+             }
+-            break;
+-        case INDEX_op_mb:
++            TCI_NEXT();
++        TCI_CASE(INDEX_op_mb):
+             /* Ensure ordering for all kinds */
+             smp_mb();
+-            break;
+-        default:
++            TCI_NEXT();
++        TCI_DEFAULT:
+             TODO();
+-            break;
++            TCI_NEXT();
++#ifdef TCI_USE_THREADED
++    }
++#else
+         }
+         tci_assert(tb_ptr == old_code_ptr + op_size);
+     }
++#endif
++#undef TCI_CASE
++#undef TCI_DEFAULT
++#undef TCI_NEXT
++#undef TCI_BRANCH_NEXT
++#undef TCI_USE_THREADED
+ exit:
+ #undef TCI_HELPER_PC
+     return ret;

@@ -1,0 +1,310 @@
+From: Texel
+Subject: [PATCH] Texel Switch: texel_switch_game_info reads a game's title and icon for its library cover
+
+Players saw no cover art for Switch games: no catalog has Switch box scans, and file names such as "TMNT Shredders
+Revenge" don't match SteamGridDB's titles. texel_switch_game_info(game, data root, MoltenVK path, output folder) reads
+the control NCA's NACP (title, publisher, display version) and icon from an .nsp or .xci, with the update Texel
+installed for it applied, or the NRO asset section of homebrew, and writes info.json and icon.jpg into the folder.
+It uses the player's keys in the data root and returns 1 on success, 0 when the file or its keys can't be read and
+-1 while a game is running or about to start (it takes the engine lock and never touches a running game). Ported
+from MeloNX's Ryujinx.Library/GameInfo.cs, which Texel's engine doesn't build.
+---
+diff --git a/src/Texel.Switch/Core.cs b/src/Texel.Switch/Core.cs
+index 22e9b80..d9741af 100644
+--- a/src/Texel.Switch/Core.cs
++++ b/src/Texel.Switch/Core.cs
+@@ -26,7 +26,7 @@ namespace Texel.SwitchCore
+ {
+     // The native caller owns the render thread and retains its CAMetalLayer
+     // until Run returns. Controller samples can arrive from the main thread.
+-    public static unsafe class Core
++    public static unsafe partial class Core
+     {
+         private static readonly object Sync = new();
+         private static bool _active;
+diff --git a/src/Texel.Switch/GameInfo.cs b/src/Texel.Switch/GameInfo.cs
+new file mode 100644
+index 0000000..c0588c7
+--- /dev/null
++++ b/src/Texel.Switch/GameInfo.cs
+@@ -0,0 +1,280 @@
++using System;
++using System.IO;
++using System.Runtime.InteropServices;
++using System.Text;
++using System.Text.Json;
++using LibHac.Common;
++using LibHac.Fs;
++using LibHac.Fs.Fsa;
++using LibHac.FsSystem;
++using LibHac.Ns;
++using LibHac.Tools.Fs;
++using LibHac.Tools.FsSystem;
++using LibHac.Tools.FsSystem.NcaUtils;
++using Ryujinx.Common.Logging;
++using Ryujinx.HLE.FileSystem;
++using Ryujinx.HLE.HOS.SystemState;
++using MissingKeyException = LibHac.Common.Keys.MissingKeyException;
++using Path = System.IO.Path;
++
++namespace Texel.SwitchCore
++{
++    // Texel: a game's own title, publisher, version and icon for its library cover, read from the control NCA's NACP
++    // (or an NRO's embedded assets), with the update Texel installed for it applied. Ported from MeloNX's
++    // Ryujinx.Library/GameInfo.cs (GameInfoLoader.GetGameInfo), which Texel's engine doesn't build.
++    public static unsafe partial class Core
++    {
++        /// Writes <output>/info.json ({"titleName","titleId","developer","version"}) and, when the game has one,
++        /// <output>/icon.jpg. Returns 1 on success, 0 when the file can't be read (missing keys included) and -1 while
++        /// a game is running or about to start: it never touches a running game.
++        [UnmanagedCallersOnly(EntryPoint = "texel_switch_game_info")]
++        public static int GameInfo(nint gamePath, nint dataPath, nint vulkanPath, nint outputPath)
++        {
++            lock (Sync)
++            {
++                if (_active || _reserved) return -1;
++                try
++                {
++                    string game = Marshal.PtrToStringUTF8(gamePath);
++                    string root = Marshal.PtrToStringUTF8(dataPath);
++                    string output = Marshal.PtrToStringUTF8(outputPath);
++                    if (string.IsNullOrEmpty(game) || string.IsNullOrEmpty(root) || string.IsNullOrEmpty(output)) return 0;
++                    InitializeStorage(root, Marshal.PtrToStringUTF8(vulkanPath));
++                    TexelGameInfo info = TexelGameInfo.Read(_fs, root, game);
++                    if (info == null || string.IsNullOrWhiteSpace(info.TitleName)) return 0;
++                    info.Write(output);
++                    return 1;
++                }
++                catch (Exception exception)
++                {
++                    Logger.Warning?.Print(LogClass.Application, $"Texel: could not read the game's information: {exception.GetType().Name}");
++                    return 0;
++                }
++            }
++        }
++    }
++
++    internal sealed class TexelGameInfo
++    {
++        public string TitleName;
++        public string TitleId = "0000000000000000";
++        public string Developer = "";
++        public string Version = "";
++        public byte[] Icon;
++
++        private const TitleLanguage PreferredLanguage = TitleLanguage.AmericanEnglish;
++
++        public void Write(string folder)
++        {
++            Directory.CreateDirectory(folder);
++            string iconPath = Path.Combine(folder, "icon.jpg");
++            if (Icon is { Length: > 0 }) File.WriteAllBytes(iconPath, Icon);
++            else File.Delete(iconPath);
++            using var buffer = new MemoryStream();
++            using (var writer = new Utf8JsonWriter(buffer))
++            {
++                writer.WriteStartObject();
++                writer.WriteString("titleName", TitleName);
++                writer.WriteString("titleId", TitleId);
++                writer.WriteString("developer", Developer ?? "");
++                writer.WriteString("version", Version ?? "");
++                writer.WriteEndObject();
++            }
++            string target = Path.Combine(folder, "info.json");
++            File.WriteAllBytes(target + ".tmp", buffer.ToArray());
++            File.Move(target + ".tmp", target, true);
++        }
++
++        /// Null when the file isn't a Switch program Texel can read (or its keys are missing).
++        public static TexelGameInfo Read(VirtualFileSystem fs, string root, string path)
++        {
++            string extension = Path.GetExtension(path).ToLowerInvariant();
++            try
++            {
++                using FileStream stream = new(path, FileMode.Open, FileAccess.Read, FileShare.Read);
++                return extension switch
++                {
++                    ".nsp" or ".pfs0" => ReadPackage(fs, root, OpenNsp(stream)),
++                    ".xci" => ReadPackage(fs, root, OpenXci(fs, stream)),
++                    ".nro" => ReadNro(stream),
++                    _ => null,
++                };
++            }
++            catch (MissingKeyException exception)
++            {
++                Logger.Warning?.Print(LogClass.Application, $"Texel game info: the key set is missing {exception.Name}");
++            }
++            catch (InvalidDataException)
++            {
++                Logger.Warning?.Print(LogClass.Application, "Texel game info: the header key is missing or wrong");
++            }
++            return null;
++        }
++
++        private static IFileSystem OpenNsp(Stream stream)
++        {
++            var pfs = new PartitionFileSystem();
++            pfs.Initialize(stream.AsStorage()).ThrowIfFailure();
++            return pfs;
++        }
++
++        private static IFileSystem OpenXci(VirtualFileSystem fs, Stream stream)
++        {
++            Xci xci = new(fs.KeySet, stream.AsStorage());
++            return xci.HasPartition(XciPartitionType.Secure) ? xci.OpenPartition(XciPartitionType.Secure) : null;
++        }
++
++        private static TexelGameInfo ReadPackage(VirtualFileSystem fs, string root, IFileSystem pfs)
++        {
++            if (pfs == null) return null;
++            var info = new TexelGameInfo();
++            fs.ImportTickets(pfs);
++            Nca control = null;
++            bool hasNca = false;
++            foreach (DirectoryEntryEx entry in pfs.EnumerateEntries("/", "*.nca"))
++            {
++                hasNca = true;
++                using var file = new UniqueRef<IFile>();
++                pfs.OpenFile(ref file.Ref, entry.FullPath.ToU8Span(), OpenMode.Read).ThrowIfFailure();
++                Nca nca = new(fs.KeySet, file.Release().AsStorage());
++                // Program index 0 only: the first program of a multi-program game.
++                if ((nca.Header.TitleId & 0xF) != 0 || nca.Header.ContentType != NcaContentType.Control) continue;
++                // A cartridge can carry an update; prefer the base game's own control data, the update's comes below.
++                if (control == null || (nca.Header.TitleId & 0x800) == 0) control = nca;
++            }
++            if (!hasNca)
++            {
++                // An ExeFS packed as an NSP: only the NPDM's name and program id.
++                using var npdmFile = new UniqueRef<IFile>();
++                if (pfs.OpenFile(ref npdmFile.Ref, "/main.npdm".ToU8Span(), OpenMode.Read).IsFailure()) return null;
++                var npdm = new Ryujinx.HLE.Loaders.Npdm.Npdm(npdmFile.Get.AsStream());
++                info.TitleName = npdm.TitleName;
++                info.TitleId = npdm.Aci0.TitleId.ToString("x16");
++                return info;
++            }
++            if (control == null) return null;
++            ulong baseId = control.Header.TitleId & ~0x1FFFUL;
++            info.TitleId = baseId.ToString("x16");
++            IFileSystem controlFs = UpdateControl(fs, root, baseId) ?? control.OpenFileSystem(NcaSectionType.Data, IntegrityCheckLevel.None);
++            var nacp = new BlitStruct<ApplicationControlProperty>(1);
++            using (var nacpFile = new UniqueRef<IFile>())
++            {
++                controlFs.OpenFile(ref nacpFile.Ref, "/control.nacp".ToU8Span(), OpenMode.Read).ThrowIfFailure();
++                nacpFile.Get.Read(out _, 0, nacp.ByteSpan, ReadOption.None).ThrowIfFailure();
++            }
++            info.ReadNacp(ref nacp.Value);
++            info.Icon = ReadIcon(controlFs);
++            return info;
++        }
++
++        // The control data of the update Texel installed for this game (<data>/games/<id>/updates.json, written by
++        // SwitchPackage.installUpdate), whose title and icon are the ones the game shows once updated.
++        private static IFileSystem UpdateControl(VirtualFileSystem fs, string root, ulong baseId)
++        {
++            try
++            {
++                string metadata = Path.Combine(root, "games", baseId.ToString("x16"), "updates.json");
++                if (!File.Exists(metadata)) return null;
++                using JsonDocument json = JsonDocument.Parse(File.ReadAllBytes(metadata));
++                if (!json.RootElement.TryGetProperty("selected", out JsonElement selected) || selected.ValueKind != JsonValueKind.String)
++                    return null;
++                string update = Path.Combine(root, selected.GetString());
++                if (!File.Exists(update)) return null;
++                // The update's storage stays open for the returned file system; the garbage collector closes it.
++                var file = new FileStream(update, FileMode.Open, FileAccess.Read, FileShare.Read);
++                var pfs = new PartitionFileSystem();
++                pfs.Initialize(file.AsStorage()).ThrowIfFailure();
++                fs.ImportTickets(pfs);
++                foreach (DirectoryEntryEx entry in pfs.EnumerateEntries("/", "*.nca"))
++                {
++                    using var ncaFile = new UniqueRef<IFile>();
++                    pfs.OpenFile(ref ncaFile.Ref, entry.FullPath.ToU8Span(), OpenMode.Read).ThrowIfFailure();
++                    Nca nca = new(fs.KeySet, ncaFile.Release().AsStorage());
++                    if ((nca.Header.TitleId & ~0x1FFFUL) == baseId && (nca.Header.TitleId & 0xF) == 0
++                        && nca.Header.ContentType == NcaContentType.Control)
++                        return nca.OpenFileSystem(NcaSectionType.Data, IntegrityCheckLevel.None);
++                }
++            }
++            catch (Exception exception)
++            {
++                Logger.Warning?.Print(LogClass.Application, $"Texel game info: the update's control data can't be read ({exception.GetType().Name})");
++            }
++            return null;
++        }
++
++        private static byte[] ReadIcon(IFileSystem controlFs)
++        {
++            using (var icon = new UniqueRef<IFile>())
++            {
++                if (controlFs.OpenFile(ref icon.Ref, $"/icon_{PreferredLanguage}.dat".ToU8Span(), OpenMode.Read).IsSuccess())
++                    return ReadAll(icon.Get);
++            }
++            // Games without an American English icon: the first other language's.
++            foreach (DirectoryEntryEx entry in controlFs.EnumerateEntries("/", "icon_*.dat"))
++            {
++                using var icon = new UniqueRef<IFile>();
++                if (controlFs.OpenFile(ref icon.Ref, entry.FullPath.ToU8Span(), OpenMode.Read).IsFailure()) continue;
++                byte[] data = ReadAll(icon.Get);
++                if (data.Length > 0) return data;
++            }
++            return null;
++        }
++
++        private static byte[] ReadAll(IFile file)
++        {
++            using var buffer = new MemoryStream();
++            file.AsStream().CopyTo(buffer);
++            return buffer.ToArray();
++        }
++
++        // Homebrew: the NRO's asset section holds the icon and the NACP.
++        private static TexelGameInfo ReadNro(Stream stream)
++        {
++            var reader = new BinaryReader(stream);
++            byte[] Read(long position, int size)
++            {
++                stream.Seek(position, SeekOrigin.Begin);
++                return reader.ReadBytes(size);
++            }
++            if (stream.Length < 0x80 || Encoding.ASCII.GetString(Read(0x10, 4)) != "NRO0") return null;
++            stream.Seek(0x18, SeekOrigin.Begin);
++            long assetOffset = reader.ReadUInt32();
++            if (assetOffset + 0x38 > stream.Length || Encoding.ASCII.GetString(Read(assetOffset, 4)) != "ASET") return null;
++            byte[] sections = Read(assetOffset + 8, 0x20);
++            long iconOffset = BitConverter.ToInt64(sections, 0), iconSize = BitConverter.ToInt64(sections, 8);
++            long nacpOffset = BitConverter.ToInt64(sections, 0x10), nacpSize = BitConverter.ToInt64(sections, 0x18);
++            var info = new TexelGameInfo();
++            if (iconSize > 0 && iconSize <= 4 << 20 && assetOffset + iconOffset + iconSize <= stream.Length)
++                info.Icon = Read(assetOffset + iconOffset, (int)iconSize);
++            var nacp = new BlitStruct<ApplicationControlProperty>(1);
++            if (nacpSize <= 0 || assetOffset + nacpOffset + nacpSize > stream.Length) return null;
++            byte[] nacpBytes = Read(assetOffset + nacpOffset, (int)Math.Min(nacpSize, nacp.ByteSpan.Length));
++            nacpBytes.AsSpan().CopyTo(nacp.ByteSpan);
++            info.ReadNacp(ref nacp.Value);
++            return info;
++        }
++
++        private void ReadNacp(ref ApplicationControlProperty nacp)
++        {
++            int preferred = (int)PreferredLanguage;
++            if (nacp.Title.Length > preferred)
++            {
++                TitleName = nacp.Title[preferred].NameString.ToString();
++                Developer = nacp.Title[preferred].PublisherString.ToString();
++            }
++            if (string.IsNullOrWhiteSpace(TitleName))
++            {
++                foreach (ApplicationControlProperty.ApplicationTitle title in nacp.Title)
++                    if (!title.NameString.IsEmpty()) { TitleName = title.NameString.ToString(); break; }
++            }
++            if (string.IsNullOrWhiteSpace(Developer))
++            {
++                foreach (ApplicationControlProperty.ApplicationTitle title in nacp.Title)
++                    if (!title.PublisherString.IsEmpty()) { Developer = title.PublisherString.ToString(); break; }
++            }
++            // Homebrew has no control NCA; its NACP's presence group id is the program id when one is set.
++            if (TitleId == "0000000000000000" && nacp.PresenceGroupId != 0) TitleId = nacp.PresenceGroupId.ToString("x16");
++            Version = nacp.DisplayVersionString.ToString();
++        }
++    }
++}

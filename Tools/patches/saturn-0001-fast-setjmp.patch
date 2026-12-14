@@ -1,0 +1,16 @@
+diff --git a/mednafen/jump.h b/mednafen/jump.h
+index a18fa87..3cf7ed2 100644
+--- a/mednafen/jump.h
++++ b/mednafen/jump.h
+@@ -46,6 +46,11 @@
+ 
+ // Don't use __builtin_*jmp() if SJLJ exception handling is in use, as it's more likely
+ // to expose compiler bugs, and only use on x86_64 for now.
++#if defined(__APPLE__) && !defined(HAVE_SIGLONGJMP) && !defined(HAVE__LONGJMP)
++ // On Darwin/iOS, setjmp() saves the POSIX signal mask and alternate stack (sigprocmask +
++ // __sigaltstack syscalls on every SOUND_Update). _setjmp()/_longjmp() skip both syscalls.
++ #define HAVE__LONGJMP 1
++#endif
+ #if defined(__USING_SJLJ_EXCEPTIONS__) || (!defined(__clang__) && !defined(__GNUC__)) || !defined(__x86_64__)
+  #if defined(HAVE_SIGLONGJMP)
+   #define MDFN_setjmp(b) sigsetjmp(b, 0)

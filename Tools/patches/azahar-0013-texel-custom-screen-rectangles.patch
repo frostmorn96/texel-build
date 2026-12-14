@@ -1,0 +1,119 @@
+diff --git a/src/citra_libretro/core_settings.cpp b/src/citra_libretro/core_settings.cpp
+index deae3dd..32b9878 100644
+--- a/src/citra_libretro/core_settings.cpp
++++ b/src/citra_libretro/core_settings.cpp
+@@ -2,6 +2,7 @@
+ // Licensed under GPLv3 or any later version
+ // Refer to the LICENSE.txt file included.
+ 
++#include <cstdio>
+ #include <cstdlib>
+ #include <cstring>
+ #include <boost/hana/string.hpp>
+@@ -1054,6 +1055,8 @@ static Settings::LayoutOption GetLayoutOption(const std::string& name) {
+         return Settings::LayoutOption::LargeScreen;
+     if (name == "side_by_side" || name == "Side by Side")
+         return Settings::LayoutOption::SideScreen;
++    if (name == "texel_custom")
++        return Settings::LayoutOption::CustomLayout;
+     return Settings::LayoutOption::Default;
+ }
+ 
+@@ -1073,9 +1076,36 @@ static Settings::StereoRenderOption GetStereoRenderOption(const std::string& nam
+     return Settings::StereoRenderOption::Off;
+ }
+ 
++// Texel: where the frontend draws the two screens (an opened handheld, an imported skin), as
++// "aspect,top x,y,width,height,bottom x,y,width,height" in ten-thousandths: the picture's
++// width / height, then each rectangle normalized to the picture. Integers keep the parse
++// independent of the C locale. Returns false for anything malformed.
++static bool ParseTexelCustomLayout(const std::string& spec, float* out) {
++    int v[9];
++    char tail = 0;
++    if (std::sscanf(spec.c_str(), "%d,%d,%d,%d,%d,%d,%d,%d,%d%c", &v[0], &v[1], &v[2], &v[3],
++                    &v[4], &v[5], &v[6], &v[7], &v[8], &tail) != 9)
++        return false;
++    if (v[0] < 1000 || v[0] > 100000)
++        return false;
++    for (int rect = 0; rect < 2; rect++) {
++        const int* r = v + 1 + 4 * rect;
++        if (r[0] < 0 || r[1] < 0 || r[2] < 100 || r[3] < 100 || r[0] + r[2] > 10000 ||
++            r[1] + r[3] > 10000)
++            return false;
++    }
++    for (int i = 0; i < 9; i++)
++        out[i] = v[i] / 10000.f;
++    return true;
++}
++
+ static void ParseLayoutOptions(void) {
+     Settings::values.layout_option =
+         GetLayoutOption(LibRetro::FetchVariable(config::layout::layout_option, "default"));
++    if (Settings::values.layout_option.GetValue() == Settings::LayoutOption::CustomLayout &&
++        !ParseTexelCustomLayout(LibRetro::FetchVariable("citra_texel_custom_layout", ""),
++                                LibRetro::settings.texel_custom_layout))
++        Settings::values.layout_option = Settings::LayoutOption::Default;
+ 
+     Settings::values.render_3d =
+         GetStereoRenderOption(LibRetro::FetchVariable(config::layout::render_3d, "off"));
+diff --git a/src/citra_libretro/core_settings.h b/src/citra_libretro/core_settings.h
+index ecb695f..98b206e 100644
+--- a/src/citra_libretro/core_settings.h
++++ b/src/citra_libretro/core_settings.h
+@@ -33,6 +33,10 @@ struct CoreSettings {
+ 
+     float motion_sensitivity;
+ 
++    /// Texel's custom layout (layout option "texel_custom"): the picture's aspect (width / height),
++    /// then the top and the bottom screen as x, y, width and height, all normalized to the picture.
++    float texel_custom_layout[9] = {};
++
+ } extern settings;
+ 
+ void RegisterCoreOptions(void);
+diff --git a/src/citra_libretro/emu_window/libretro_window.cpp b/src/citra_libretro/emu_window/libretro_window.cpp
+index 8958236..5bc5200 100644
+--- a/src/citra_libretro/emu_window/libretro_window.cpp
++++ b/src/citra_libretro/emu_window/libretro_window.cpp
+@@ -274,6 +274,41 @@ LayoutGeometry ComputeLayoutGeometry() {
+         baseX *= scaling;
+         baseY *= scaling;
+         break;
++    case Settings::LayoutOption::CustomLayout: {
++        // Texel: a picture of the frontend's shape with each screen where the frontend draws it,
++        // large enough that both screens keep at least the internal resolution, and never under
++        // the 400 x 480 minimum the common layout code enforces.
++        const float* c = LibRetro::settings.texel_custom_layout;
++        const float aspect = c[0];
++        float w = std::max({Core::kScreenTopWidth * scaling / c[3],
++                            Core::kScreenTopHeight * scaling * aspect / c[4],
++                            Core::kScreenBottomWidth * scaling / c[7],
++                            Core::kScreenBottomHeight * scaling * aspect / c[8],
++                            static_cast<float>(Core::kScreenTopWidth),
++                            (Core::kScreenTopHeight + Core::kScreenBottomHeight) * aspect});
++        // Keep the output image within what the renderers handle comfortably.
++        w = std::min({w, 4096.f, 4096.f * aspect});
++        baseX = static_cast<unsigned>(std::ceil(w));
++        baseY = static_cast<unsigned>(std::ceil(w / aspect));
++        baseX = std::max<unsigned>(baseX, Core::kScreenTopWidth);
++        baseY = std::max<unsigned>(baseY, Core::kScreenTopHeight + Core::kScreenBottomHeight);
++        const auto place = [&](const float* r, Settings::Setting<u16>& x, Settings::Setting<u16>& y,
++                               Settings::Setting<u16>& width, Settings::Setting<u16>& height) {
++            const u32 left = std::min<u32>(std::lround(r[0] * baseX), baseX - 1);
++            const u32 top = std::min<u32>(std::lround(r[1] * baseY), baseY - 1);
++            x = static_cast<u16>(left);
++            y = static_cast<u16>(top);
++            width = static_cast<u16>(
++                std::clamp<long>(std::lround(r[2] * baseX), 1, static_cast<long>(baseX - left)));
++            height = static_cast<u16>(
++                std::clamp<long>(std::lround(r[3] * baseY), 1, static_cast<long>(baseY - top)));
++        };
++        place(c + 1, Settings::values.custom_top_x, Settings::values.custom_top_y,
++              Settings::values.custom_top_width, Settings::values.custom_top_height);
++        place(c + 5, Settings::values.custom_bottom_x, Settings::values.custom_bottom_y,
++              Settings::values.custom_bottom_width, Settings::values.custom_bottom_height);
++        break;
++    }
+     case Settings::LayoutOption::Default:
+     default:
+         baseX = Core::kScreenTopWidth;

@@ -1,0 +1,480 @@
+diff --git a/src/Cafe/CafeSystem.cpp b/src/Cafe/CafeSystem.cpp
+index d0aeff2a..7703a7ea 100644
+--- a/src/Cafe/CafeSystem.cpp
++++ b/src/Cafe/CafeSystem.cpp
+@@ -703,40 +703,79 @@ namespace CafeSystem
+         fsc_unmount("/cemuBossStorage/", FSC_PRIORITY_BASE);
+     }
+ 
++	// Texel: which step of the last LoadAndMountForegroundTitle() failed. UNABLE_TO_MOUNT alone can't tell the
++	// player whether the game, its update or its DLC is the problem, so the iOS bridge reads this right after a
++	// failed prepare (IOSTitleLaunch.cpp). The values are mirrored there.
++	enum class MountFailure : int
++	{
++		NONE = 0,
++		NO_BASE_TITLE = 1,   // no base title with this id in the title list (an update or DLC was launched on its own)
++		BASE_INVALID = 2,
++		BASE_META = 3,       // meta/meta.xml, code/app.xml or code/cos.xml missing or unreadable
++		BASE_MOUNT = 4,      // the game's files couldn't be opened
++		UPDATE_META = 5,
++		UPDATE_MOUNT = 6,
++		AOC_META = 7,
++		AOC_MOUNT = 8,
++		STANDALONE_CONTENT = 9, // a loose .rpx whose content folder couldn't be mounted
++	};
++	static MountFailure sLastMountFailure = MountFailure::NONE;
++	static std::string sLastMountFailurePath;
++
++	int GetLastMountFailure()
++	{
++		return (int)sLastMountFailure;
++	}
++
++	const char* GetLastMountFailurePath()
++	{
++		return sLastMountFailurePath.c_str();
++	}
++
++	static PREPARE_STATUS_CODE MountFailed(MountFailure reason, const TitleInfo* title)
++	{
++		sLastMountFailure = reason;
++		sLastMountFailurePath = (title && title->IsValid()) ? _pathToUtf8(title->GetPath()) : std::string();
++		cemuLog_log(LogType::Force, "Mounting failed at step {} ({})", (int)reason, sLastMountFailurePath);
++		return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
++	}
++
+ 	PREPARE_STATUS_CODE LoadAndMountForegroundTitle(TitleId titleId)
+ 	{
++		sLastMountFailure = MountFailure::NONE;
++		sLastMountFailurePath.clear();
+         cemuLog_log(LogType::Force, "Mounting title {:016x}", (uint64)titleId);
+ 		sGameInfo_ForegroundTitle = CafeTitleList::GetGameInfo(titleId);
+ 		if (!sGameInfo_ForegroundTitle.IsValid())
+ 		{
+ 			cemuLog_log(LogType::Force, "Mounting failed: Game meta information is either missing, inaccessible or not valid (missing or invalid .xml files in code and meta folder)");
+-			return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
++			return MountFailed(MountFailure::NO_BASE_TITLE, nullptr);
+ 		}
+ 		// check base
+ 		TitleInfo& titleBase = sGameInfo_ForegroundTitle.GetBase();
+ 		if (!titleBase.IsValid())
+-			return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
++			return MountFailed(MountFailure::BASE_INVALID, nullptr);
+ 		if(!titleBase.ParseXmlInfo())
+-			return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
++			return MountFailed(MountFailure::BASE_META, &titleBase);
+ 		cemuLog_log(LogType::Force, "Base: {}", titleBase.GetPrintPath());
+ 		// mount base
+ 		if (!titleBase.Mount("/vol/content", "content", FSC_PRIORITY_BASE) || !titleBase.Mount(GetInternalVirtualCodeFolder(), "code", FSC_PRIORITY_BASE))
+ 		{
+ 			cemuLog_log(LogType::Force, "Mounting failed");
+-			return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
++			return MountFailed(MountFailure::BASE_MOUNT, &titleBase);
+ 		}
+ 		// check update
+ 		TitleInfo& titleUpdate = sGameInfo_ForegroundTitle.GetUpdate();
+ 		if (titleUpdate.IsValid())
+ 		{
+ 			if (!titleUpdate.ParseXmlInfo())
+-				return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
++				return MountFailed(MountFailure::UPDATE_META, &titleUpdate);
+ 			cemuLog_log(LogType::Force, "Update: {}", titleUpdate.GetPrintPath());
+ 			// mount update
+ 			if (!titleUpdate.Mount("/vol/content", "content", FSC_PRIORITY_PATCH) || !titleUpdate.Mount(GetInternalVirtualCodeFolder(), "code", FSC_PRIORITY_PATCH))
+ 			{
+ 				cemuLog_log(LogType::Force, "Mounting failed");
+-				return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
++				return MountFailed(MountFailure::UPDATE_MOUNT, &titleUpdate);
+ 			}
+ 		}
+ 		else
+@@ -748,14 +787,14 @@ namespace CafeSystem
+ 			// todo - support for multi-title AOC
+ 			TitleInfo& titleAOC = aocList[0];
+ 			if (!titleAOC.ParseXmlInfo())
+-				return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
++				return MountFailed(MountFailure::AOC_META, &titleAOC);
+ 			cemu_assert_debug(titleAOC.IsValid());
+ 			cemuLog_log(LogType::Force, "DLC: {}", titleAOC.GetPrintPath());
+ 			// mount AOC
+ 			if (!titleAOC.Mount(fmt::format("/vol/aoc{:016x}", titleAOC.GetAppTitleId()), "content", FSC_PRIORITY_PATCH))
+ 			{
+ 				cemuLog_log(LogType::Force, "Mounting failed");
+-				return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
++				return MountFailed(MountFailure::AOC_MOUNT, &titleAOC);
+ 			}
+ 		}
+ 		else
+@@ -903,6 +942,8 @@ namespace CafeSystem
+ 		CaptureFscBaseline();
+ 		sLaunchModeIsStandalone = true;
+ 		sPreparedTitleMounted = true;
++		sLastMountFailure = MountFailure::NONE;
++		sLastMountFailurePath.clear();
+ 		cemuLog_log(LogType::Force, "Launching executable in standalone mode due to incorrect layout or missing meta files");
+ 		fs::path executablePath = path;
+ 		std::string dirName = _pathToUtf8(executablePath.parent_path().filename());
+@@ -919,6 +960,8 @@ namespace CafeSystem
+ 				{
+ 					cemuLog_log(LogType::Force, "Failed to mount {}", _pathToUtf8(contentPath));
+ 					AbortPreparedTitle();
++					sLastMountFailure = MountFailure::STANDALONE_CONTENT;
++					sLastMountFailurePath = _pathToUtf8(contentPath);
+ 					return PREPARE_STATUS_CODE::UNABLE_TO_MOUNT;
+ 				}
+ 				sStandaloneContentMounted = true;
+diff --git a/src/ios/Bridge/CemuBridge.h b/src/ios/Bridge/CemuBridge.h
+index 85299cbd..8aa32674 100644
+--- a/src/ios/Bridge/CemuBridge.h
++++ b/src/ios/Bridge/CemuBridge.h
+@@ -33,6 +33,16 @@ typedef enum {
+     CEMU_BRIDGE_BAD_TITLE_TIK   = 8,   // encrypted game folder whose title.tik can't be read
+     CEMU_BRIDGE_TITLE_KEY_INVALID = 9, // ticket read, but it (and keys.txt) don't decrypt the .app files
+     CEMU_BRIDGE_MISSING_CONTENT = 10,  // a .app file listed in title.tmd is not in the folder
++    // Texel patch 0006: what UNABLE_TO_MOUNT (2) used to cover, told apart. 2 remains only for a loose .rpx whose
++    // content folder couldn't be mounted. cemu_bridge_last_boot_detail() names the file or folder involved.
++    CEMU_BRIDGE_GAME_META_MISSING = 12, // meta/meta.xml, code/app.xml or code/cos.xml missing or unreadable
++    CEMU_BRIDGE_GAME_UNREADABLE = 13,   // the game's file or folder is missing, incomplete, damaged or not downloaded
++    CEMU_BRIDGE_UPDATE_UNREADABLE = 14, // the game opened, its update couldn't be read
++    CEMU_BRIDGE_DLC_UNREADABLE = 15,    // the game opened, its DLC couldn't be read
++    CEMU_BRIDGE_NOT_ENOUGH_MEMORY = 16, // too little free memory left to bring the renderer up
++    CEMU_BRIDGE_RENDERER_FAILED = 17,   // the title was prepared, the graphics renderer couldn't be created
++    CEMU_BRIDGE_INTERNAL_ERROR = 18,    // preparing the title threw (an exception inside the core)
++    CEMU_BRIDGE_TITLE_NOT_INSTALLED = 19, // boot by title id: that title isn't installed in the MLC
+     CEMU_BRIDGE_CORE_NOT_BUILT  = 100, // real engine not linked into this build yet (never returned by current builds)
+     CEMU_BRIDGE_BAD_ARG         = 101, // null/empty path etc.
+ } CemuBridgeStatus;
+@@ -56,6 +66,10 @@ void cemu_bridge_initialize(const char* mlcPath);
+ /// keys.txt imported mid-session is only used after the app is relaunched.
+ CemuBridgeStatus cemu_bridge_boot_title(const char* path);
+ 
++/// Texel patch 0006: the file or folder the last failed boot was about (the game, or its update or DLC), or "" when
++/// there is none. Valid until the next boot.
++const char* cemu_bridge_last_boot_detail(void);
++
+ /// Boot a title that is installed in the MLC (Documents/mlc/mlc01/{sys,usr}/title/...) by
+ /// its 64-bit title id, e.g. the Wii U Menu: 0005001010040000 (JPN), ...0100 (USA),
+ /// ...0200 (EUR). Returns CEMU_BRIDGE_UNABLE_TO_MOUNT with a status text when the title
+diff --git a/src/ios/Bridge/CemuBridge.mm b/src/ios/Bridge/CemuBridge.mm
+index b97dc5a0..9f9310b3 100644
+--- a/src/ios/Bridge/CemuBridge.mm
++++ b/src/ios/Bridge/CemuBridge.mm
+@@ -3438,7 +3438,14 @@ void cemu_bridge_log_line(const char* message) {
+ static void ios_report_renderer_fallback();
+ 
+ // A C++ exception leaving this function would unwind through Swift frames and end the app, so anything the
+-// prepare step throws (a filesystem error, a failed allocation, a bad number in an .xml file) becomes status 13.
++// prepare step throws (a filesystem error, a failed allocation, a bad number in an .xml file) becomes
++// CEMU_BRIDGE_INTERNAL_ERROR (it was 13, which IOSTitleLaunch.cpp now uses for an unreadable game).
++static std::string g_lastBootDetail;
++
++const char* cemu_bridge_last_boot_detail(void) {
++    return g_lastBootDetail.c_str();
++}
++
+ static int IOSTitleLaunch_PrepareForegroundTitle_Guarded(const char* path) {
+     try
+     {
+@@ -3448,7 +3455,7 @@ static int IOSTitleLaunch_PrepareForegroundTitle_Guarded(const char* path) {
+     {
+         cemu_bridge_log_checkpoint(("boot_title: preparing the title threw: " + cemu_describe_current_exception()).c_str());
+         CafeSystem::AbortPreparedTitle();
+-        return 13;
++        return CEMU_BRIDGE_INTERNAL_ERROR;
+     }
+ }
+ 
+@@ -3491,7 +3498,7 @@ CemuBridgeStatus cemu_bridge_boot_title_id(uint64_t titleId) {
+         return CEMU_BRIDGE_CORE_NOT_BUILT;
+     }
+     cemu_bridge_log_checkpoint("boot_title_id: about to prepare title");
+-    int prepared = 13;
++    int prepared = CEMU_BRIDGE_INTERNAL_ERROR;
+     try
+     {
+         prepared = IOSTitleLaunch_PrepareForegroundTitleById(titleId);
+@@ -3508,6 +3515,8 @@ CemuBridgeStatus cemu_bridge_boot_title_id(uint64_t titleId) {
+ // Everything after the title has been prepared: report a failed prepare, otherwise bring up
+ // the surfaces and start the title thread. Shared by the path and title-id launches.
+ static CemuBridgeStatus ios_boot_prepared_title(int prepared) {
++    // Read on the thread that ran the prepare step: the launch detail is thread-local there.
++    g_lastBootDetail = prepared == 0 ? std::string() : std::string(IOSTitleLaunch_LastErrorDetail());
+     switch (prepared) {
+         case 0:
+             break;
+@@ -3517,6 +3526,18 @@ static CemuBridgeStatus ios_boot_prepared_title(int prepared) {
+         case 2:
+             setStatus("Unable to mount title (bad/outdated path).");
+             return CEMU_BRIDGE_UNABLE_TO_MOUNT;
++        case CEMU_BRIDGE_GAME_META_MISSING:
++            setStatus(("The game's meta files (meta/meta.xml, code/app.xml, code/cos.xml) are missing or unreadable: " + g_lastBootDetail).c_str());
++            return CEMU_BRIDGE_GAME_META_MISSING;
++        case CEMU_BRIDGE_GAME_UNREADABLE:
++            setStatus(("The game's files couldn't be read (missing, incomplete, damaged or not downloaded): " + g_lastBootDetail).c_str());
++            return CEMU_BRIDGE_GAME_UNREADABLE;
++        case CEMU_BRIDGE_UPDATE_UNREADABLE:
++            setStatus(("The game's update couldn't be read: " + g_lastBootDetail).c_str());
++            return CEMU_BRIDGE_UPDATE_UNREADABLE;
++        case CEMU_BRIDGE_DLC_UNREADABLE:
++            setStatus(("The game's DLC couldn't be read: " + g_lastBootDetail).c_str());
++            return CEMU_BRIDGE_DLC_UNREADABLE;
+         case 3:
+             setStatus("This game is encrypted and no key in keys.txt opens it. Put the keys.txt you dumped from your own Wii U in MuffinEMU's \"keys\" folder in the Files app (or import it in Settings), then relaunch MuffinEMU and try again.");
+             return CEMU_BRIDGE_NO_DISC_KEY;
+@@ -3542,10 +3563,10 @@ static CemuBridgeStatus ios_boot_prepared_title(int prepared) {
+             return CEMU_BRIDGE_BASE_NOT_FOUND;
+         case 11:
+             setStatus("That system title isn't installed. Import it in Settings > Wii U Menu.");
+-            return CEMU_BRIDGE_UNABLE_TO_MOUNT;
+-        case 13:
++            return CEMU_BRIDGE_TITLE_NOT_INSTALLED;
++        case CEMU_BRIDGE_INTERNAL_ERROR:
+             setStatus("MuffinEMU hit an internal error while opening this game. The files may be damaged. Details are in the crash log.");
+-            return CEMU_BRIDGE_UNABLE_TO_MOUNT;
++            return CEMU_BRIDGE_INTERNAL_ERROR;
+         default:
+             setStatus("Not a Wii U title this build can launch.");
+             return CEMU_BRIDGE_UNSUPPORTED;
+@@ -3565,7 +3586,7 @@ static CemuBridgeStatus ios_boot_prepared_title(int prepared) {
+             cemu_bridge_log_checkpoint((std::string("boot_title: not enough memory - ") + message).c_str());
+             CafeSystem::AbortPreparedTitle();
+             setStatus(message);
+-            return CEMU_BRIDGE_UNABLE_TO_MOUNT;
++            return CEMU_BRIDGE_NOT_ENOUGH_MEMORY;
+         }
+     }
+ 
+@@ -3595,7 +3616,7 @@ static CemuBridgeStatus ios_boot_prepared_title(int prepared) {
+         CafeSystem::AbortPreparedTitle();
+         g_renderer.reset();
+         setStatus("The title failed to start: the graphics renderer could not be created. Try the other renderer in Settings > Graphics. Details are in the crash log.");
+-        return CEMU_BRIDGE_UNABLE_TO_MOUNT;
++        return CEMU_BRIDGE_RENDERER_FAILED;
+     }
+     cemu_bridge_log_checkpoint("boot_title: CemuRun() returned");
+     ios_report_renderer_fallback();
+diff --git a/src/ios/Bridge/Core/IOSTitleLaunch.cpp b/src/ios/Bridge/Core/IOSTitleLaunch.cpp
+index 7bff7030..8505d373 100644
+--- a/src/ios/Bridge/Core/IOSTitleLaunch.cpp
++++ b/src/ios/Bridge/Core/IOSTitleLaunch.cpp
+@@ -22,6 +22,8 @@
+ #include "Cafe/CafeSystem.h"
+ #include "Cafe/TitleList/TitleInfo.h"
+ #include "Cafe/TitleList/TitleList.h"
++#include "Cafe/TitleList/TitleId.h"
++#include "zarchive/zarchivereader.h"
+ #include "Cafe/Filesystem/FST/KeyCache.h"
+ #include "Cafe/Filesystem/FST/FST.h"
+ #include <cctype>
+@@ -32,7 +34,9 @@
+ #include "config/ActiveSettings.h"
+ #include "Cemu/Logging/CemuLogging.h"
+ 
++#include <algorithm>
+ #include <atomic>
++#include <boost/algorithm/string.hpp>
+ #include <filesystem>
+ #include <iterator>
+ #include <string>
+@@ -55,8 +59,27 @@ enum
+ 	IOS_TITLE_LAUNCH_TITLE_KEY_INVALID = 9,
+ 	IOS_TITLE_LAUNCH_MISSING_CONTENT_FILE = 10,
+ 	IOS_TITLE_LAUNCH_TITLE_NOT_INSTALLED = 11,
++	// Texel: what UNABLE_TO_MOUNT used to cover, told apart (CafeSystem::GetLastMountFailure()).
++	IOS_TITLE_LAUNCH_GAME_META_MISSING = 12,   // meta/meta.xml, code/app.xml or code/cos.xml missing or unreadable
++	IOS_TITLE_LAUNCH_GAME_UNREADABLE = 13,     // the game's file or folder couldn't be read: missing, incomplete, damaged
++	IOS_TITLE_LAUNCH_UPDATE_UNREADABLE = 14,   // the game is fine, its update couldn't be read
++	IOS_TITLE_LAUNCH_DLC_UNREADABLE = 15,      // the game is fine, its DLC couldn't be read
+ };
+ 
++// Defined in CafeSystem.cpp (Texel patch 0006): which step of the last LoadAndMountForegroundTitle() failed,
++// and the path of the title that failed it.
++namespace CafeSystem
++{
++	int GetLastMountFailure();
++	const char* GetLastMountFailurePath();
++}
++
++static bool IOSTitleLaunch_IsUpdateOrDlc(uint64 titleId)
++{
++	const TitleIdParser::TITLE_TYPE type = TitleIdParser(titleId).GetType();
++	return type == TitleIdParser::TITLE_TYPE::AOC || type == TitleIdParser::TITLE_TYPE::BASE_TITLE_UPDATE;
++}
++
+ // Extra detail for the last failure, e.g. the name of the missing .app file. Read by the
+ // bridge right after IOSTitleLaunch_PrepareForegroundTitle() returns, on the same thread.
+ static thread_local std::string sLastLaunchDetail;
+@@ -66,6 +89,75 @@ const char* IOSTitleLaunch_LastErrorDetail()
+ 	return sLastLaunchDetail.c_str();
+ }
+ 
++// PrepareForegroundTitle() said UNABLE_TO_MOUNT: turn the step that failed into a reason the player can act on.
++// `launchedTitleId` is the title the player picked, which may be an update or DLC rather than the game.
++static int IOSTitleLaunch_UnableToMountReason(uint64 launchedTitleId)
++{
++	const int step = CafeSystem::GetLastMountFailure();
++	sLastLaunchDetail = CafeSystem::GetLastMountFailurePath();
++	int reason = IOS_TITLE_LAUNCH_UNABLE_TO_MOUNT;
++	switch (step)
++	{
++	case 1: // no base title in the list: the player picked an update or DLC without its game
++		reason = IOSTitleLaunch_IsUpdateOrDlc(launchedTitleId) ? IOS_TITLE_LAUNCH_BASE_NOT_FOUND : IOS_TITLE_LAUNCH_GAME_UNREADABLE;
++		break;
++	case 2:
++	case 4:
++		reason = IOS_TITLE_LAUNCH_GAME_UNREADABLE;
++		break;
++	case 3:
++		reason = IOS_TITLE_LAUNCH_GAME_META_MISSING;
++		break;
++	case 5:
++	case 6:
++		reason = IOS_TITLE_LAUNCH_UPDATE_UNREADABLE;
++		break;
++	case 7:
++	case 8:
++		reason = IOS_TITLE_LAUNCH_DLC_UNREADABLE;
++		break;
++	default:
++		break;
++	}
++	cemuLog_log(LogType::Force, "iOS: the title could not be mounted (step {}, title {:016x}) - launch status {} {}", step, launchedTitleId, reason, sLastLaunchDetail);
++	return reason;
++}
++
++// A .wua the title list can't use as a game: either it doesn't open as a Wii U archive at all (an incomplete copy, a
++// damaged file, or an iCloud file that isn't downloaded), or it holds only an update or DLC.
++static int IOSTitleLaunch_DescribeUnusableWua(const fs::path& path)
++{
++	ZArchiveReader* zar = ZArchiveReader::OpenFromFile(path);
++	if (!zar)
++	{
++		cemuLog_log(LogType::Force, "iOS: {} is not a complete Wii U archive (incomplete, damaged or not downloaded)", _pathToUtf8(path));
++		return IOS_TITLE_LAUNCH_GAME_UNREADABLE;
++	}
++	bool hasAddOn = false;
++	ZArchiveNodeHandle rootDir = zar->LookUp("", false, true);
++	if (rootDir != ZARCHIVE_INVALID_NODE)
++	{
++		for (uint32 i = 0; i < zar->GetDirEntryCount(rootDir); i++)
++		{
++			ZArchiveReader::DirEntry dirEntry;
++			TitleId parsedId;
++			uint16 parsedVersion;
++			if (zar->GetDirEntry(rootDir, i, dirEntry) && dirEntry.isDirectory
++				&& TitleInfo::ParseWuaTitleFolderName(dirEntry.name, parsedId, parsedVersion)
++				&& IOSTitleLaunch_IsUpdateOrDlc((uint64)parsedId))
++				hasAddOn = true;
++		}
++	}
++	delete zar;
++	if (hasAddOn)
++	{
++		cemuLog_log(LogType::Force, "iOS: {} holds only an update or DLC, not a game", _pathToUtf8(path));
++		return IOS_TITLE_LAUNCH_BASE_NOT_FOUND;
++	}
++	cemuLog_log(LogType::Force, "iOS: {} holds no Wii U game", _pathToUtf8(path));
++	return IOS_TITLE_LAUNCH_GAME_UNREADABLE;
++}
++
+ // Defined in IOSDlcUpdateImport.cpp
+ bool IOSDlcUpdateImport_ReadTmdTitleId(const char* tmdPath, uint64* titleIdOut);
+ uint64 IOSDlcUpdateImport_DeriveBaseTitleId(uint64 titleId);
+@@ -198,6 +290,7 @@ static std::vector<fs::path> IOSTitleLaunch_FindWuaCompanions(TitleId baseTitleI
+ 
+ int IOSTitleLaunch_PrepareForegroundTitleById(uint64 titleId)
+ {
++	sLastLaunchDetail.clear();
+ 	IOSTitleLaunch_AdoptDroppedKeys();
+ 	KeyCache_Prepare();
+ 	IOSTitleLaunch_InitializeTitleList();
+@@ -254,7 +347,7 @@ int IOSTitleLaunch_PrepareForegroundTitleById(uint64 titleId)
+ 	case CafeSystem::PREPARE_STATUS_CODE::INVALID_RPX:
+ 		return IOS_TITLE_LAUNCH_INVALID_RPX;
+ 	default:
+-		return IOS_TITLE_LAUNCH_UNABLE_TO_MOUNT;
++		return IOSTitleLaunch_UnableToMountReason(titleId);
+ 	}
+ }
+ 
+@@ -272,6 +365,18 @@ static std::vector<fs::path> IOSTitleLaunch_FindWuaCompanions(TitleId baseTitleI
+ 		if (fs::is_regular_file(candidate, ec))
+ 			found.push_back(candidate);
+ 	}
++	// Texel keeps a game's updates and DLC in <mlc>/texel-addons/<base title id>/, one entry per title as the player
++	// imported it: a .wua, an unpacked folder (code, content, meta) or an encrypted folder (title.tmd). The title list
++	// reads each the same way it reads the game, so every format works next to every format of the game.
++	std::vector<fs::path> addOns;
++	for (auto& entry : fs::directory_iterator(ActiveSettings::GetMlcPath() / "texel-addons" / fmt::format("{:016x}", (uint64)baseTitleId), ec))
++	{
++		const std::string name = _pathToUtf8(entry.path().filename());
++		if (!name.empty() && name[0] != '.')
++			addOns.push_back(entry.path());
++	}
++	std::sort(addOns.begin(), addOns.end());
++	found.insert(found.end(), addOns.begin(), addOns.end());
+ 	return found;
+ }
+ 
+@@ -337,6 +442,18 @@ int IOSTitleLaunch_PrepareForegroundTitle(const char* pathStr)
+ 		return IOS_TITLE_LAUNCH_UNSUPPORTED_FORMAT;
+ 	fs::path launchPath = fs::path(pathStr);
+ 
++	// A library entry whose file is gone (moved, deleted, or an iCloud file that was removed from the device) is not
++	// "not a Wii U game": say it can't be read.
++	{
++		std::error_code existsEc;
++		if (!fs::exists(launchPath, existsEc))
++		{
++			sLastLaunchDetail = _pathToUtf8(launchPath);
++			cemuLog_log(LogType::Force, "iOS: {} does not exist ({})", sLastLaunchDetail, existsEc.message());
++			return IOS_TITLE_LAUNCH_GAME_UNREADABLE;
++		}
++	}
++
+ 	// Adopt a keys.txt dropped into Documents/keys/ before the key cache first reads it.
+ 	IOSTitleLaunch_AdoptDroppedKeys();
+ 	// The core's key cache is load-once (KeyCache_Prepare() latches after its first
+@@ -396,7 +513,7 @@ int IOSTitleLaunch_PrepareForegroundTitle(const char* pathStr)
+ 		case CafeSystem::PREPARE_STATUS_CODE::INVALID_RPX:
+ 			return IOS_TITLE_LAUNCH_INVALID_RPX;
+ 		default:
+-			return IOS_TITLE_LAUNCH_UNABLE_TO_MOUNT;
++			return IOSTitleLaunch_UnableToMountReason((uint64)launchTitle.GetAppTitleId());
+ 		}
+ 	}
+ 
+@@ -416,10 +533,18 @@ int IOSTitleLaunch_PrepareForegroundTitle(const char* pathStr)
+ 		case CafeSystem::PREPARE_STATUS_CODE::INVALID_RPX:
+ 			return IOS_TITLE_LAUNCH_INVALID_RPX;
+ 		default:
++			sLastLaunchDetail = CafeSystem::GetLastMountFailurePath();
+ 			return IOS_TITLE_LAUNCH_UNABLE_TO_MOUNT;
+ 		}
+ 	}
+ 
++	if (launchPath.has_extension() && boost::iequals(_pathToUtf8(launchPath.extension()), ".wua")
++		&& launchTitle.GetInvalidReason() != TitleInfo::InvalidReason::MISSING_XML_FILES)
++	{
++		sLastLaunchDetail = _pathToUtf8(launchPath);
++		return IOSTitleLaunch_DescribeUnusableWua(launchPath);
++	}
++
+ 	switch (launchTitle.GetInvalidReason())
+ 	{
+ 	case TitleInfo::InvalidReason::NO_DISC_KEY:
+@@ -441,6 +566,14 @@ int IOSTitleLaunch_PrepareForegroundTitle(const char* pathStr)
+ 		sLastLaunchDetail = FSTVolume::GetLastMissingContentFile();
+ 		cemuLog_log(LogType::Force, "iOS: {} is missing content file {}", _pathToUtf8(launchPath), sLastLaunchDetail);
+ 		return IOS_TITLE_LAUNCH_MISSING_CONTENT_FILE;
++	case TitleInfo::InvalidReason::MISSING_XML_FILES:
++		sLastLaunchDetail = _pathToUtf8(launchPath);
++		cemuLog_log(LogType::Force, "iOS: {} is missing meta/meta.xml, code/app.xml or code/cos.xml", sLastLaunchDetail);
++		return IOS_TITLE_LAUNCH_GAME_META_MISSING;
++	case TitleInfo::InvalidReason::BAD_PATH_OR_INACCESSIBLE:
++		sLastLaunchDetail = _pathToUtf8(launchPath);
++		cemuLog_log(LogType::Force, "iOS: {} could not be read", sLastLaunchDetail);
++		return IOS_TITLE_LAUNCH_GAME_UNREADABLE;
+ 	default:
+ 		cemuLog_log(LogType::Force, "iOS: {} is not a title this build can launch (invalid reason {})", _pathToUtf8(launchPath), (int)launchTitle.GetInvalidReason());
+ 		return IOS_TITLE_LAUNCH_UNSUPPORTED_FORMAT;
