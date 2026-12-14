@@ -870,14 +870,7 @@ struct BuiltInPlayArea<Screen: View>: View {
     /// screen). iOS 27.1 reports them; before it, the strips of the screen left and right of `safeArea` stand in for them
     /// (the Dynamic Island in landscape).
     private static func cutouts(in proxy: GeometryProxy, safeArea: CGRect) -> [CGRect] {
-        if #available(iOS 27.1, *) {
-            return proxy.reservedRegions(kind: .occlusion).map { region in
-                let frame = region.frame, margins = region.margins
-                return CGRect(x: frame.minX + margins.leading, y: frame.minY + margins.top,
-                              width: frame.width - margins.leading - margins.trailing,
-                              height: frame.height - margins.top - margins.bottom)
-            }
-        }
+        
         let size = proxy.size
         return [CGRect(x: 0, y: 0, width: safeArea.minX, height: size.height),
                 CGRect(x: safeArea.maxX, y: 0, width: size.width - safeArea.maxX, height: size.height)]
